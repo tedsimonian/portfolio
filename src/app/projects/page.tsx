@@ -3,47 +3,38 @@ import Image from 'next/image'
 
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
-import logoAnimaginary from '@/images/logos/animaginary.svg'
-import logoCosmos from '@/images/logos/cosmos.svg'
-import logoHelioStream from '@/images/logos/helio-stream.svg'
-import logoOpenShuttle from '@/images/logos/open-shuttle.svg'
-import logoPlanetaria from '@/images/logos/planetaria.svg'
+
 
 const projects = [
   {
-    name: 'Planetaria',
+    name: 'CargoSprout',
     description:
-      'Creating technology to empower civilians to explore space on their own terms.',
-    link: { href: 'http://planetaria.tech', label: 'planetaria.tech' },
-    logo: logoPlanetaria,
+      'Optimizing the global supply chain by using A.I automation to connect Freight Forwards with trusted transportation companies.',
+    link: { href: 'https://cargosprout.com', label: 'cargosprout.com' },
   },
   {
-    name: 'Animaginary',
+    name: 'Fundmeister',
     description:
-      'High performance web animation library, hand-written in optimized WASM.',
-    link: { href: '#', label: 'github.com' },
-    logo: logoAnimaginary,
+      'A personal project of mine. Fundmeister is a crowdfunding application focuses heavily on community decisions. The goal is to create a platform where the transparency and accountability of the project is the main focus.',
+    link: { href: 'https://fundmeister.yudaelabs.com', label: 'fundmeister.yudaelabs.com' },
   },
   {
-    name: 'HelioStream',
+    name: 'Racing Edge by Wildbunch Software',
     description:
-      'Real-time video streaming library, optimized for interstellar transmission.',
-    link: { href: '#', label: 'github.com' },
-    logo: logoHelioStream,
+      'Racing Edge connects the global motoring market by introducing key software solutions. Our Paddock software powers the marketplaces of race tracks and car clubs worldwide.',
+    link: { href: 'https://racingedge.com', label: 'racingedge.com' },
   },
   {
-    name: 'cosmOS',
+    name: 'Agreement Express',
     description:
-      'The operating system that powers our Planetaria space shuttles.',
-    link: { href: '#', label: 'github.com' },
-    logo: logoCosmos,
+      'Digitizing the onboarding process and reducing risk in underwriting with powerful custom solutions that fit your needs',
+    link: { href: 'https://agreementexpress.com/', label: 'agreementexpress.com' },
   },
   {
-    name: 'OpenShuttle',
+    name: 'Classed Up',
     description:
-      'The schematics for the first rocket I designed that successfully made it to orbit.',
-    link: { href: '#', label: 'github.com' },
-    logo: logoOpenShuttle,
+      'An interactive and innovative way to learn and teach. Classed Up is a platform that allows teachers to create and share interactive lessons with their students.',
+    link: { href: 'https://www.classedup.com/', label: 'classedup.com' },
   },
 ]
 
@@ -60,14 +51,14 @@ function LinkIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: 'Things I’ve made trying to put my dent in the universe.',
+  description: 'Things I’ve worked on during my life-time as a developer.',
 }
 
 export default function Projects() {
   return (
     <SimpleLayout
-      title="Things I’ve made trying to put my dent in the universe."
-      intro="I’ve worked on tons of little projects over the years but these are the ones that I’m most proud of. Many of them are open-source, so if you see something that piques your interest, check out the code and contribute if you have ideas for how it can be improved."
+      title="Things I’ve worked on during my life-time as a developer."
+      intro="I’ve worked on tons of little projects over the years but these are the most recent or professional projects I have worked on."
     >
       <ul
         role="list"
@@ -75,14 +66,14 @@ export default function Projects() {
       >
         {projects.map((project) => (
           <Card as="li" key={project.name}>
-            <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
+            {/* <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
               <Image
                 src={project.logo}
                 alt=""
                 className="h-8 w-8"
                 unoptimized
               />
-            </div>
+            </div> */}
             <h2 className="mt-6 text-base font-semibold text-zinc-800 dark:text-zinc-100">
               <Card.Link href={project.link.href}>{project.name}</Card.Link>
             </h2>

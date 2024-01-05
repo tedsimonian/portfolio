@@ -1,12 +1,14 @@
-import typographyPlugin from '@tailwindcss/typography'
 import { type Config } from 'tailwindcss'
 
 import typographyStyles from './typography'
 
+/** @type {import('tailwindcss').Config} */
 export default {
   content: ['./src/**/*.{js,jsx,ts,tsx}'],
   darkMode: 'class',
-  plugins: [typographyPlugin],
+  plugins: [
+    require('@tailwindcss/typography'),
+  ],
   theme: {
     fontSize: {
       xs: ['0.8125rem', { lineHeight: '1.5rem' }],
