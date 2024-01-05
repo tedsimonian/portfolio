@@ -72,9 +72,9 @@ export default function About() {
           </h1>
           <div className="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">
             <p>
-              I’ve loved making things for as long as I can remember. I started off with lego's like
+              I’ve loved making things for as long as I can remember. I started off with lego like
               any boy would and then wrote my first program when I was in highschool. I used my knowledge to gain
-              advantages on online games (I was a kid, don't judge me). Then the rest is history, I fell in love 
+              advantages on online games (I was a kid, don’t judge me). Then the rest is history, I fell in love 
               with programming and continued on to where I am today.
             </p>
             <p>
@@ -82,7 +82,7 @@ export default function About() {
               When I was 6, I was introduced to the world of Mario. I was hooked.
               I spent every waking moment playing new games and falling in love with the stories
               and characters. It was at this point I knew I wanted to be a developer. In hindsight, I
-              probably should have been a game developer, but I'm happy with where I am today.
+              probably should have been a game developer, but I’m happy with where I am today.
             </p>
             <p>
               Today, I spend my time helping others kick start their ideas and learn from them.
