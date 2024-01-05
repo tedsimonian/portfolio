@@ -10,7 +10,7 @@ const projects = [
     name: 'CargoSprout',
     description:
       'Optimizing the global supply chain by using A.I automation to connect Freight Forwards with trusted transportation companies.',
-    link: { href: 'https://cargosprout.com', label: 'cargosprout.com' },
+    link: { href: 'https://cargosprout.com', label: 'cargosprout.com', disabled: true },
   },
   {
     name: 'Fundmeister',
@@ -75,12 +75,18 @@ export default function Projects() {
               />
             </div> */}
             <h2 className="mt-6 text-base font-semibold text-zinc-800 dark:text-zinc-100">
-              <Card.Link href={project.link.href} target='_blank'>{project.name}</Card.Link>
+              <Card.Link href={project.link.href} disabled={project.link.disabled} target='_blank'>{project.name}</Card.Link>
             </h2>
             <Card.Description>{project.description}</Card.Description>
             <p className="relative z-10 mt-6 flex text-sm font-medium text-zinc-400 transition group-hover:text-teal-500 dark:text-zinc-200">
-              <LinkIcon className="h-6 w-6 flex-none" />
-              <span className="ml-2">{project.link.label}</span>
+              {
+                !project.link.disabled && (
+                  <>
+                    <LinkIcon className="h-6 w-6 flex-none" />
+                    <span className="ml-2">{project.link.label}</span>
+                  </>
+                )
+              }
             </p>
           </Card>
         ))}
