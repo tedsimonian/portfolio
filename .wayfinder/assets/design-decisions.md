@@ -208,7 +208,9 @@ pnpm only — delete the stray `package-lock.json`. The pre-existing install had
 - LinkedIn URL → `https://www.linkedin.com/in/ted-simonian-kordolia-51426465`
 - CargoSprout end date: Oct 2023 → **Nov 2023**
 - Site name: **"Ted Simonian"** (not "Ted Simonian Kordolia", despite LinkedIn/résumé)
-- **Do not put Ted's phone number on the site** (it is in the résumé PDF; that is fine)
+- **Ted's phone number appears nowhere** — not on the site, and not in the résumé either.
+  The vaulted `resume-2026.pdf` is **v3**, which Ted supplied specifically to remove it.
+  If a future résumé revision arrives, check it before vaulting.
 - Wildermarch: **link the live demo only** — the repo is private
 - Necromaster and Fractured Isles: **keep on `/play`, unlinked** (private, empty READMEs)
 - Delete template debris: 5 stock photos, 3 fake company logos (Airbnb/Facebook/Starbucks),
