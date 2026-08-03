@@ -24,6 +24,6 @@
     // Opt-in API-hygiene check, off by default. Worth having while the content
     // data layer is designed: a public signature leaking a same-file private type
     // is a real break for every page that imports it.
-    "private-type-leaks": "warn"
-  }
+    "private-type-leaks": "warn",
+  },
 }
