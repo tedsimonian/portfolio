@@ -2,9 +2,12 @@
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
 
   // No `entry` on purpose. `fallow recommend` proposes src/index.* and src/main.*,
-  // neither of which exists here - this is a Next App Router app. Fallow's next
-  // plugin already resolves the 9 real entrypoints (app/**/page.tsx, layout.tsx,
-  // not-found.tsx, providers.tsx), so hand-written globs would only narrow it.
+  // neither of which exists here - this is a Next App Router app. Fallow's plugins
+  // already resolve the 9 real entrypoints without help: the five App Router files
+  // under src/app/, plus mdx-components.tsx and next.config.mjs from the next plugin
+  // and eslint.config.mjs and prettier.config.js from the eslint plugin. Re-derive
+  // the current list with `fallow list --entry-points`; hand-written globs would
+  // only narrow it.
 
   "rules": {
     // The site is being rebuilt foundation-first: the typed content data layer
