@@ -38,9 +38,17 @@ also what makes the site indexable and viable on mobile.
 ## 6. Board fidelity
 
 **SVG/CSS, richly animated** — tiles lift/flip on hover, reveal on entry, subtle
-idle drift, keyboard-navigable, real anchors underneath. No WebGL on the landing
-page. The genuinely playable PixiJS board is embedded on the **Wildermarch** page,
-where it doubles as evidence rather than a landing-page tax.
+idle drift, keyboard-navigable, real anchors underneath. **No WebGL anywhere in
+this repo.**
+
+> **AMENDED 3 Aug 2026 (issue #13).** This originally traded "SVG in the hero"
+> against "the real PixiJS board embedded on the Wildermarch page." Ted has since
+> ruled **no embed** — Wildermarch links out to <https://wildermarch.vercel.app>
+> and no game runtime ships with the portfolio. The SVG-hero choice stands on its
+> own merits (load speed, accessibility, mobile) and never depended on the embed.
+>
+> Consequence to keep in view: combined with §18, the site now contains **no real
+> visual of any built thing**. Tracked on issue #14.
 
 ## 7. Page structure
 
@@ -52,7 +60,7 @@ where it doubles as evidence rather than a landing-page tax.
 | `/work` | full tiered timeline + all four case studies |
 | `/work/[slug]` | the four case studies |
 | `/builds` | tier 1 project cards + tier 2 credibility strip |
-| `/play` | Wildermarch playable + Godot games |
+| `/play` | Wildermarch (linked out, not embedded) + Godot games |
 | `/about` | origin arc landing in the present |
 | Résumé tile | links straight to the PDF, no intermediate page |
 
@@ -183,7 +191,12 @@ board game.
 
 **Designed abstractions, no screenshots.** Each project gets a generated hex-motif
 card. Ted chose this with the downside stated (abstractions prove less than
-screenshots). The Wildermarch playable demo is the one real visual.
+screenshots).
+
+> **AMENDED 3 Aug 2026 (issue #13).** This originally ended "the Wildermarch playable
+> demo is the one real visual." There is no longer an embed, so there is no such
+> visual. Whether `/play` gets a recording, a data-driven board render, or stays
+> text-only is open on issue #14 and is a question for Ted.
 
 ## 19. Contact
 
