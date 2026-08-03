@@ -15,7 +15,7 @@ function SocialLink({
 }) {
   return (
     <Link className="group -m-1 p-1" {...props}>
-      <Icon className="h-6 w-6 fill-neutral-500 transition group-hover:fill-neutral-900 dark:fill-neutral-400 dark:group-hover:fill-neutral-100" />
+      <Icon className="fill-ink-muted group-hover:fill-ink ease-quest h-6 w-6 transition-colors duration-(--duration-quick)" />
     </Link>
   )
 }
@@ -24,10 +24,10 @@ export default function Home() {
   return (
     <Container className="mt-16 sm:mt-24">
       <div className="max-w-2xl">
-        <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl dark:text-neutral-100">
+        <h1 className="text-title text-ink">
           Ted Simonian
         </h1>
-        <p className="mt-6 text-base text-neutral-600 dark:text-neutral-400">
+        <p className="text-lead text-ink-muted mt-6">
           Full-stack engineer and technical lead, based in Goyang, South Korea,
           working remotely.
         </p>
@@ -46,13 +46,13 @@ export default function Home() {
           />
           <a
             href="mailto:tedsimonian@gmail.com"
-            className="text-sm font-medium text-neutral-600 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+            className="text-small text-accent hover:text-accent-hover ease-quest font-medium transition-colors duration-(--duration-quick)"
           >
             tedsimonian@gmail.com
           </a>
           <a
             href="/ted-simonian-resume.pdf"
-            className="text-sm font-medium text-neutral-600 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+            className="text-small text-accent hover:text-accent-hover ease-quest font-medium transition-colors duration-(--duration-quick)"
           >
             Résumé
           </a>

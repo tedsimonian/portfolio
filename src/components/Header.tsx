@@ -1,5 +1,6 @@
 'use client'
 
+import { useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTheme } from 'next-themes'
@@ -39,20 +40,30 @@ function MoonIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
+// The store never changes, so the subscribe callback is a no-op unsubscribe.
+const subscribeToNothing = () => () => {}
+
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
   const otherTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
-  // next-themes only resolves a theme on the client, so this doubles as the
-  // hydration guard for the label. The icons swap on the `dark` class instead,
-  // which needs no guard at all.
-  const mounted = resolvedTheme !== undefined
+  // next-themes can resolve a theme during the first client render, so the
+  // label has to wait until after hydration — otherwise the hydrated
+  // aria-label disagrees with the server's and React bails on patching it.
+  // useSyncExternalStore gives that flag with no setState-in-effect: the server
+  // snapshot is false, the client snapshot is true. The icons swap on the
+  // `dark` class instead, which needs no guard at all.
+  const hydrated = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  )
 
   return (
     <button
       type="button"
-      aria-label={mounted ? `Switch to ${otherTheme} theme` : 'Toggle theme'}
+      aria-label={hydrated ? `Switch to ${otherTheme} theme` : 'Toggle theme'}
       onClick={() => setTheme(otherTheme)}
-      className="-m-1 rounded p-1 text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+      className="-m-1 rounded p-1 text-ink-muted transition-colors duration-(--duration-quick) ease-quest hover:text-ink"
     >
       <SunIcon className="h-6 w-6 fill-none stroke-current dark:hidden" />
       <MoonIcon className="hidden h-6 w-6 fill-current dark:block" />
@@ -73,10 +84,8 @@ function NavLink({
     <Link
       href={href}
       className={clsx(
-        'transition',
-        isActive
-          ? 'text-neutral-900 dark:text-neutral-100'
-          : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100',
+        'transition-colors duration-(--duration-quick) ease-quest',
+        isActive ? 'text-ink' : 'text-ink-muted hover:text-ink',
       )}
     >
       {children}
@@ -89,13 +98,10 @@ export function Header() {
     <header className="py-8">
       <Container>
         <div className="flex items-center justify-between">
-          <Link
-            href="/"
-            className="text-sm font-medium text-neutral-900 dark:text-neutral-100"
-          >
+          <Link href="/" className="text-small font-medium text-ink">
             Ted Simonian
           </Link>
-          <nav className="flex items-center gap-6 text-sm font-medium">
+          <nav className="flex items-center gap-6 text-small font-medium">
             <NavLink href="/about">About</NavLink>
             <ThemeToggle />
           </nav>
