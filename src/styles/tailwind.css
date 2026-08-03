@@ -369,7 +369,7 @@
    moving it back into `@utility` would mean a second copy of the five
    formulas, and two copies that drift apart put the page default and a scaled
    board on different geometry with no warning. Unlayered, so it outranks the
-   utilities layer the way `.prose` above does; nothing else declares these. */
+   utilities layer the way `.prose` in §7 does; nothing else declares these. */
 :root,
 .hex-scale {
   --hex-w: calc(var(--hex-r) * 2);
