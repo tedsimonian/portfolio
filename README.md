@@ -1,39 +1,41 @@
 # Portfolio
 
-This portfolio is based on the [Tailwind UI](https://tailwindui.com) Spotlight site template from Tailwind CSS.
+[tedsimonian.dev](https://tedsimonian.dev) — Next.js App Router, Tailwind CSS, deployed on Vercel.
+
+The rebuild is planned as a wayfinder map: [Rebuild tedsimonian.dev as a hex quest board](https://github.com/tedsimonian/portfolio/issues/1).
+Its locked design decisions and source assets live in `.wayfinder/assets/`.
+
+> This repo began life as the Tailwind UI *Spotlight* template. No Spotlight code remains
+> in the working tree — it was removed in [Strip Spotlight to a bare shell and install the
+> new assets](https://github.com/tedsimonian/portfolio/issues/3).
 
 ## Getting started
 
-To get started, first install the npm dependencies:
+Install dependencies with pnpm — it is the only supported package manager and the only
+lockfile in the repo:
 
 ```bash
-npm install
+pnpm install
 ```
 
-Next, create a `.env.local` file in the root of your project and set the `NEXT_PUBLIC_SITE_URL` variable to your site's public URL:
+Create a `.env.local` and set the site's public URL:
 
 ```
-NEXT_PUBLIC_SITE_URL=https://example.com
+NEXT_PUBLIC_SITE_URL=https://tedsimonian.dev
 ```
 
-Next, run the development server:
+Then run the dev server and open [http://localhost:3000](http://localhost:3000):
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
-Finally, open [http://localhost:3000](http://localhost:3000) in your browser to view the website.
+## Scripts
 
-
-## License
-
-This site template is a commercial product and is licensed under the [Tailwind UI license](https://tailwindui.com/license).
-
-## Learn more
-
-To learn more about the tech-stack used in this site, see the following resources:
-
-- [Tailwind CSS](https://tailwindcss.com/docs) - the official Tailwind CSS documentation
-- [Next.js](https://nextjs.org/docs) - the official Next.js documentation
-- [Headless UI](https://headlessui.dev) - the official Headless UI documentation
-- [MDX](https://mdxjs.com) - the MDX documentation
+| Script | What it does |
+|---|---|
+| `pnpm dev` | Dev server |
+| `pnpm build` | Production build |
+| `pnpm start` | Serve the production build |
+| `pnpm lint` | ESLint 9 flat config (`eslint .`) |
+| `pnpm typecheck` | `tsc --noEmit` |

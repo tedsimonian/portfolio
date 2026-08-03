@@ -5,14 +5,15 @@ import { Layout } from '@/components/Layout'
 
 import '@/styles/tailwind.css'
 
+// Placeholder metadata — factual only. Titles, descriptions, OG images, sitemap
+// and favicon are owned by the metadata ticket.
 export const metadata: Metadata = {
   title: {
     template: '%s - Ted Simonian',
-    default:
-      'Ted Simonian - Full Stack Developer, founder, and professional casual gamer',
+    default: 'Ted Simonian - Full-stack engineer and technical lead',
   },
   description:
-    'I’m Ted, a Full stack developer based in Vancouver, British Columbia. I’m the founder and CEO of Yudae Labs Inc, where we develop applications using bleeding edge technology to improve everyone’s lives',
+    'Ted Simonian is a full-stack engineer and technical lead based in Goyang, South Korea, working remotely.',
 }
 
 export default function RootLayout({
@@ -22,11 +23,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
-      <body className="flex h-full bg-zinc-50 dark:bg-black">
+      <body className="flex min-h-full bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
         <Providers>
-          <div className="flex w-full">
-            <Layout>{children}</Layout>
-          </div>
+          <Layout>{children}</Layout>
         </Providers>
       </body>
     </html>

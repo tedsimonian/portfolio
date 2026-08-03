@@ -1,43 +1,21 @@
 import Link from 'next/link'
 
-import { ContainerInner, ContainerOuter } from '@/components/Container'
-
-function NavLink({
-  href,
-  children,
-}: {
-  href: string
-  children: React.ReactNode
-}) {
-  return (
-    <Link
-      href={href}
-      className="transition hover:text-teal-500 dark:hover:text-teal-400"
-    >
-      {children}
-    </Link>
-  )
-}
+import { Container } from '@/components/Container'
 
 export function Footer() {
   return (
-    <footer className="mt-32 flex-none">
-      <ContainerOuter>
-        <div className="border-t border-zinc-100 pb-16 pt-10 dark:border-zinc-700/40">
-          <ContainerInner>
-            <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-              <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
-                <NavLink href="/about">About</NavLink>
-                <NavLink href="/projects">Projects</NavLink>
-              </div>
-              <p className="text-sm text-zinc-400 dark:text-zinc-500">
-                &copy; {new Date().getFullYear()} Ted Simonian. All rights
-                reserved.
-              </p>
-            </div>
-          </ContainerInner>
+    <footer className="mt-24 py-8 text-sm text-neutral-500 dark:text-neutral-400">
+      <Container>
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-neutral-200 pt-8 sm:flex-row sm:items-center dark:border-neutral-800">
+          <Link
+            href="/about"
+            className="font-medium transition hover:text-neutral-900 dark:hover:text-neutral-100"
+          >
+            About
+          </Link>
+          <p>&copy; {new Date().getFullYear()} Ted Simonian</p>
         </div>
-      </ContainerOuter>
+      </Container>
     </footer>
   )
 }
