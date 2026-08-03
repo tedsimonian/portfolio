@@ -13,7 +13,7 @@ export default function About() {
   return (
     <Container className="mt-16 sm:mt-24">
       <div className="max-w-2xl">
-        <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl dark:text-neutral-100">
+        <h1 className="text-title text-ink">
           About
         </h1>
       </div>

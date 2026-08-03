@@ -6,5 +6,604 @@
    that class rather than the OS preference. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* The design tokens for the parchment/ink dual mode land here as `@theme`
-   when the design-system ticket runs. */
+/* ==========================================================================
+   PARCHMENT / INK — the design system
+   ==========================================================================
+
+   Read this header before adding a colour, size or duration anywhere else.
+
+   Four families, two of which swap roles between the modes:
+
+     parchment  warm paper   — the LIGHT ground, and the DARK foreground
+     ink        warm black   — the LIGHT foreground
+     obsidian   cool black   — the DARK ground; sampled from the backdrop of
+                               ted-portrait.png, oklch(21.4% 0.010 276)
+     magenta    the brand    — magenta-400 is #ff7bf9, the exact fill of the
+                               circle in ted-portrait.png
+
+   So the portrait is in-palette in both modes: its magenta is the accent, its
+   backdrop is the dark ground.
+
+   Components should use the SEMANTIC tokens (`bg-ground`, `text-ink-muted`,
+   `border-edge`, …), which resolve per mode on their own. A `dark:` variant is
+   almost never needed — reach for a raw ramp step only when you deliberately
+   want the same colour in both modes.
+
+   Every foreground/background pair below was checked against WCAG 2.1; the
+   ratio is noted where it is the reason a step was chosen.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Palette ramps — fixed values, identical in both modes.
+   `static` so every step is emitted even when only referenced indirectly.
+   -------------------------------------------------------------------------- */
+
+@theme static {
+  /* Brand magenta. 400 is the portrait's magenta, untouched. */
+  --color-magenta-50: oklch(97.2% 0.028 329.16);
+  --color-magenta-100: oklch(94.5% 0.055 329.16);
+  --color-magenta-200: oklch(89.8% 0.098 329.16);
+  --color-magenta-300: oklch(84.5% 0.155 329.16);
+  --color-magenta-400: oklch(77.8% 0.2168 329.16); /* #ff7bf9 — the brand */
+  --color-magenta-500: oklch(70% 0.238 329.16);
+  --color-magenta-600: oklch(61.5% 0.248 329.16);
+  --color-magenta-700: oklch(53% 0.226 329.16);
+  --color-magenta-800: oklch(45.2% 0.192 329.16);
+  --color-magenta-900: oklch(38% 0.156 329.16);
+  --color-magenta-950: oklch(26.2% 0.112 329.16);
+
+  /* Warm paper. Light ground; dark foreground. */
+  --color-parchment-50: oklch(98.7% 0.0055 88);
+  --color-parchment-100: oklch(96.8% 0.0125 88);
+  --color-parchment-200: oklch(94% 0.02 88);
+  --color-parchment-300: oklch(90% 0.028 88);
+  --color-parchment-400: oklch(84.8% 0.034 88);
+  --color-parchment-500: oklch(78.8% 0.0375 88);
+  --color-parchment-600: oklch(70.6% 0.039 88);
+  --color-parchment-700: oklch(61% 0.038 88);
+
+  /* Warm black. Light foreground. Browner than neutral on purpose — it reads
+     as ink on paper rather than text on a screen. */
+  --color-ink-300: oklch(76% 0.018 66);
+  --color-ink-400: oklch(64% 0.0225 66);
+  --color-ink-500: oklch(54.8% 0.025 66);
+  --color-ink-600: oklch(47% 0.0265 66);
+  --color-ink-700: oklch(39.8% 0.0265 66);
+  --color-ink-800: oklch(32.2% 0.025 66);
+  --color-ink-900: oklch(25.2% 0.0225 66);
+  --color-ink-950: oklch(18% 0.018 66);
+
+  /* Cool black. Dark ground. 900 is the portrait's own backdrop. */
+  --color-obsidian-500: oklch(52% 0.0135 276);
+  --color-obsidian-600: oklch(43% 0.013 276);
+  --color-obsidian-700: oklch(35.2% 0.0125 276);
+  --color-obsidian-800: oklch(28.8% 0.0115 276);
+  --color-obsidian-850: oklch(24.8% 0.011 276);
+  --color-obsidian-900: oklch(21.4% 0.01 276); /* the portrait's backdrop */
+  --color-obsidian-950: oklch(16.6% 0.009 276);
+  --color-obsidian-975: oklch(12.8% 0.008 276);
+}
+
+/* --------------------------------------------------------------------------
+   2. Mode assignment — the only place a token changes between light and dark.
+   -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* grounds */
+  --ground: var(--color-parchment-100);
+  --surface: var(
+    --color-parchment-50
+  ); /* card: paper on a desk, lighter than the desk */
+  --surface-sunken: var(--color-parchment-200);
+  --surface-raised: var(--color-parchment-50);
+
+  /* foreground */
+  --ink: var(--color-ink-900); /* 14.5:1 */
+  --ink-muted: var(--color-ink-600); /* 6.3:1 */
+  --ink-faint: var(--color-ink-500); /* 4.5:1 */
+
+  /* lines. `edge` is the only one rated for an interactive boundary — use it
+     for anything whose outline is the sole indicator that it is a control
+     (hex tiles, cards, inputs). WCAG 1.4.11 wants 3:1 there. */
+  --rule: var(--color-parchment-300);
+  --rule-strong: var(--color-parchment-400);
+  --edge: var(--color-ink-400); /* 3.1:1 on ground, 3.3:1 on surface */
+
+  /* accent. `brand` is the portrait magenta and never changes; `accent` is the
+     text-safe sibling, darkened here because #ff7bf9 cannot clear 4.5:1 on
+     paper. Fills, strokes, glows and dots use `brand`; link and label text
+     uses `accent`. */
+  --brand: var(--color-magenta-400);
+  --brand-hover: var(--color-magenta-500); /* on-brand text stays 6.7:1 */
+  --accent: var(--color-magenta-700); /* 5.5:1 */
+  --accent-hover: var(--color-magenta-800); /* 7.5:1 */
+  --accent-quiet: var(
+    --color-magenta-100
+  ); /* highlighter swatch; ink on it is 13.3:1 */
+  --on-brand: var(--color-obsidian-975); /* 9.1:1 on brand */
+  --focus: var(--color-magenta-600); /* 3.9:1 */
+
+  /* the hex field glowing under the dark ground; in light it is a warm shadow
+     colour instead, so the same token stays meaningful in both modes */
+  --glow: color-mix(in oklab, var(--color-ink-900) 12%, transparent);
+
+  --elev-paper:
+    0 1px 2px color-mix(in oklab, var(--color-ink-900) 6%, transparent),
+    0 4px 12px -4px color-mix(in oklab, var(--color-ink-900) 10%, transparent);
+  --elev-paper-lift:
+    0 2px 4px color-mix(in oklab, var(--color-ink-900) 7%, transparent),
+    0 12px 28px -8px color-mix(in oklab, var(--color-ink-900) 16%, transparent);
+  --elev-hex-glow:
+    0 0 0 1px color-mix(in oklab, var(--brand) 35%, transparent),
+    0 6px 20px -6px color-mix(in oklab, var(--brand) 30%, transparent);
+
+  /* clip-path clips a box-shadow away, so anything hex-clipped needs the glow
+     as a filter on an unclipped parent instead */
+  --elev-hex-glow-filter: drop-shadow(
+    0 2px 6px color-mix(in oklab, var(--color-ink-900) 20%, transparent)
+  );
+}
+
+.dark {
+  color-scheme: dark;
+
+  --ground: var(--color-obsidian-950);
+  --surface: var(--color-obsidian-900);
+  --surface-sunken: var(--color-obsidian-975);
+  --surface-raised: var(--color-obsidian-850);
+
+  --ink: var(--color-parchment-100); /* 17.6:1 */
+  --ink-muted: var(--color-parchment-600); /* 7.4:1 */
+  --ink-faint: var(--color-parchment-700); /* 5.1:1 */
+
+  --rule: var(--color-obsidian-800);
+  --rule-strong: var(--color-obsidian-700);
+  --edge: var(--color-obsidian-500); /* 3.5:1 on ground, 3.2:1 on surface */
+
+  /* on obsidian the brand magenta clears 8.7:1, so accent === brand here.
+     This is the mode where the palette's promise is literally true. */
+  --brand: var(--color-magenta-400);
+  --brand-hover: var(--color-magenta-300); /* on-brand text stays 11.9:1 */
+  --accent: var(--color-magenta-400); /* 8.7:1 */
+  --accent-hover: var(--color-magenta-300); /* 11.4:1 */
+  --accent-quiet: color-mix(
+    in oklab,
+    var(--color-magenta-400) 14%,
+    var(--surface)
+  );
+  --on-brand: var(--color-obsidian-975);
+  --focus: var(--color-magenta-400);
+
+  --glow: color-mix(
+    in oklab,
+    var(--brand) calc(var(--glow-strength) * 40%),
+    transparent
+  );
+
+  /* shadows do nothing on near-black; depth comes from the glow instead */
+  --elev-paper: 0 1px 0
+    color-mix(in oklab, var(--color-parchment-100) 5%, transparent) inset;
+  --elev-paper-lift:
+    0 1px 0 color-mix(in oklab, var(--color-parchment-100) 8%, transparent)
+      inset,
+    0 12px 32px -12px color-mix(in oklab, var(--brand) 22%, transparent);
+  --elev-hex-glow:
+    0 0 0 1px color-mix(in oklab, var(--brand) 45%, transparent),
+    0 0 calc(var(--glow-strength) * 2.5rem)
+      color-mix(
+        in oklab,
+        var(--brand) calc(var(--glow-strength) * 42%),
+        transparent
+      );
+  --elev-hex-glow-filter: drop-shadow(
+    0 0 calc(var(--glow-strength) * 1.25rem)
+      color-mix(
+        in oklab,
+        var(--brand) calc(var(--glow-strength) * 55%),
+        transparent
+      )
+  );
+}
+
+/* --------------------------------------------------------------------------
+   3. Semantic tokens — what components actually use.
+   `inline` so the utilities emit `var(--ground)` and pick up the mode.
+   -------------------------------------------------------------------------- */
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-raised: var(--surface-raised);
+
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-edge: var(--edge);
+
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-quiet: var(--accent-quiet);
+  --color-on-brand: var(--on-brand);
+  --color-focus: var(--focus);
+  --color-glow: var(--glow);
+
+  --shadow-paper: var(--elev-paper);
+  --shadow-paper-lift: var(--elev-paper-lift);
+  --shadow-hex-glow: var(--elev-hex-glow);
+  --drop-shadow-hex-glow: var(--elev-hex-glow-filter);
+}
+
+/* --------------------------------------------------------------------------
+   4. Type — Fraunces for display, Inter for reading, IBM Plex Mono for labels
+   and numbers. The scale is named by role, not by size, and each step carries
+   its own leading, tracking and weight so a step is a decision, not a number.
+
+   The --font-* families come from next/font in src/styles/fonts.ts, whose
+   `.variable` classes are set on <html>.
+   -------------------------------------------------------------------------- */
+
+@theme static {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  /* hero only — one per page at most */
+  --text-display: clamp(2.75rem, 1.55rem + 5.3vw, 5rem);
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.032em;
+  --text-display--font-weight: 600;
+
+  /* page h1 */
+  --text-title: clamp(2.125rem, 1.6rem + 2.3vw, 3.25rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.026em;
+  --text-title--font-weight: 600;
+
+  /* section h2 */
+  --text-heading: clamp(1.625rem, 1.35rem + 1.2vw, 2.125rem);
+  --text-heading--line-height: 1.16;
+  --text-heading--letter-spacing: -0.02em;
+  --text-heading--font-weight: 600;
+
+  /* h3, card titles */
+  --text-subheading: 1.375rem;
+  --text-subheading--line-height: 1.3;
+  --text-subheading--letter-spacing: -0.014em;
+  --text-subheading--font-weight: 600;
+
+  /* standfirst under a title */
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.65;
+  --text-lead--letter-spacing: -0.008em;
+
+  /* long-form body — the case studies live here */
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.7;
+  --text-body--letter-spacing: -0.004em;
+
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.55;
+
+  /* mono, wide-tracked; hex tile labels, eyebrows, metric captions */
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.35;
+  --text-label--letter-spacing: 0.08em;
+  --text-label--font-weight: 500;
+
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.45;
+  --text-micro--letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   5. Hex geometry — one set of numbers for the board hero and the project
+   cards, so the two are the same object at two scales.
+
+   Flat-top hexagons: width 2R, height √3R, so a tile is 1.155 : 1. Neighbour
+   centres sit √3R apart; a column advances 1.5R. Change --hex-r and the whole
+   board rescales.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --hex-r: clamp(2.5rem, 5.5vw, 4rem); /* circumradius: centre → vertex */
+  --hex-aspect: 1.1547; /* 2 / √3 */
+  --hex-w: calc(var(--hex-r) * 2);
+  --hex-h: calc(var(--hex-r) * 1.7320508);
+  --hex-gap: clamp(0.25rem, 0.6vw, 0.5rem);
+  --hex-step-x: calc(var(--hex-r) * 1.5 + var(--hex-gap) * 0.8660254);
+  --hex-step-y: calc(var(--hex-h) + var(--hex-gap));
+  --hex-neighbour: var(--hex-step-y); /* centre-to-centre in the ring */
+  --hex-stroke: 1.5px;
+  --hex-stroke-active: 2.5px;
+  --hex-corner: 0.375rem; /* vertex rounding for SVG tile paths */
+  --hex-clip: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+
+  /* the decorative hex field printed behind cards — same shape, smaller */
+  --hex-field-r: 1.25rem;
+  --hex-field-w: calc(var(--hex-field-r) * 3);
+  --hex-field-h: calc(var(--hex-field-r) * 1.7320508);
+}
+
+/* --------------------------------------------------------------------------
+   6. Motion — named primitives. Nothing animated anywhere in this codebase
+   should carry a literal duration, easing or distance; take them from here.
+   The reduced-motion contract in §9 only works because of that.
+   -------------------------------------------------------------------------- */
+
+@theme static {
+  --ease-quest: cubic-bezier(0.22, 1, 0.36, 1); /* the default decel */
+  --ease-lift: cubic-bezier(
+    0.34,
+    1.36,
+    0.64,
+    1
+  ); /* small overshoot: a tile lifting */
+  --ease-settle: cubic-bezier(
+    0.65,
+    0,
+    0.35,
+    1
+  ); /* in-out, for reversible state */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1); /* accel, for leaving */
+
+  --animate-tile-in: tile-in var(--duration-reveal) var(--ease-quest) both;
+  --animate-rise-in: rise-in var(--duration-reveal) var(--ease-quest) both;
+  --animate-drift: drift var(--duration-drift) var(--ease-settle) infinite;
+  --animate-glow-pulse: glow-pulse var(--duration-glow) var(--ease-settle)
+    infinite;
+}
+
+:root {
+  /* durations. Tailwind has no --duration-* namespace, so use these as
+     `duration-(--duration-base)` or in bespoke CSS. */
+  --duration-instant: 90ms;
+  --duration-quick: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+  --duration-reveal: 620ms;
+  --duration-drift: 11s;
+  --duration-glow: 6s;
+
+  /* stagger between members of a set */
+  --stagger-tile: 55ms;
+  --stagger-row: 90ms;
+  --stagger-line: 40ms;
+
+  /* travel distances — set to 0 under reduced motion, which is what makes the
+     degrade automatic */
+  --lift-tile: 6px;
+  --lift-card: 3px;
+  --rise-reveal: 14px;
+  --drift-amplitude: 3px;
+  --scale-in: 0.94;
+}
+
+/* Registered so it can be animated and so `animation: none` lands on a
+   sensible static value — 0.55 is the midpoint of the pulse, i.e. exactly what
+   reduced motion should freeze the glow at. */
+@property --glow-strength {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.55;
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-reveal)) scale(var(--scale-in));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-reveal));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(calc(var(--drift-amplitude) * -1));
+  }
+  50% {
+    transform: translateY(var(--drift-amplitude));
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    --glow-strength: 0.35;
+  }
+  50% {
+    --glow-strength: 0.8;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Base
+   -------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--brand) 30%, transparent);
+    color: var(--ink);
+  }
+
+  :where(
+    a,
+    button,
+    [role='button'],
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex]
+  ):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  hr {
+    border-color: var(--rule);
+  }
+}
+
+/* Long-form case studies. The typography plugin reads these, so MDX inherits
+   the palette and the reading measure without per-page overrides.
+
+ Unlayered on purpose: the plugin's own `.prose` block sits in the utilities
+ layer, which beats anything declared in @layer base — the light-theme
+ defaults would win and bold text would vanish on obsidian. Unlayered CSS
+ outranks every layer, so these hold. */
+.prose {
+  --tw-prose-body: var(--ink-muted);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--ink-muted);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--ink-faint);
+  --tw-prose-bullets: var(--rule-strong);
+  --tw-prose-hr: var(--rule);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--brand);
+  --tw-prose-captions: var(--ink-faint);
+  --tw-prose-code: var(--ink);
+  --tw-prose-pre-code: var(--ink);
+  --tw-prose-pre-bg: var(--surface-sunken);
+  --tw-prose-th-borders: var(--rule-strong);
+  --tw-prose-td-borders: var(--rule);
+
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+.prose :where(h1, h2, h3, h4):not(:where(.not-prose *)) {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.prose :where(code):not(:where(.not-prose *)) {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* --------------------------------------------------------------------------
+   8. Utilities
+   -------------------------------------------------------------------------- */
+
+/* The hex motif, tiled. The board draws real SVG tiles; cards print this
+   behind their content. Same flat-top geometry, so they read as one system.
+   Tint it by setting `text-*` — the grid is a mask over currentColor. */
+@utility hex-field {
+  background-color: currentColor;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 17.321' fill='none' stroke='black' stroke-width='1'%3E%3Cpolygon points='10,0 5,8.66 -5,8.66 -10,0 -5,-8.66 5,-8.66'/%3E%3Cpolygon points='10,17.321 5,25.981 -5,25.981 -10,17.321 -5,8.66 5,8.66'/%3E%3Cpolygon points='40,0 35,8.66 25,8.66 20,0 25,-8.66 35,-8.66'/%3E%3Cpolygon points='40,17.321 35,25.981 25,25.981 20,17.321 25,8.66 35,8.66'/%3E%3Cpolygon points='25,8.66 20,17.321 10,17.321 5,8.66 10,0 20,0'/%3E%3Cpolygon points='25,-8.66 20,0 10,0 5,-8.66 10,-17.321 20,-17.321'/%3E%3Cpolygon points='25,25.981 20,34.641 10,34.641 5,25.981 10,17.321 20,17.321'/%3E%3C/svg%3E");
+  mask-size: var(--hex-field-w) var(--hex-field-h);
+  mask-repeat: repeat;
+}
+
+/* Clip any box to a flat-top hexagon at the canonical aspect ratio. */
+@utility hex-tile {
+  aspect-ratio: var(--hex-aspect);
+  clip-path: var(--hex-clip);
+}
+
+/* Tabular figures — every metric on the site, so columns of numbers line up. */
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* A phrase marked up as if with a highlighter, per the reference sites: the
+   number lives inside the sentence rather than in a stat bar. */
+@utility marked {
+  background-color: var(--accent-quiet);
+  box-decoration-break: clone;
+  border-radius: 0.2em;
+  padding-inline: 0.28em;
+  padding-block: 0.06em;
+}
+
+/* --------------------------------------------------------------------------
+   9. Reduced motion — the degrade is a design decision, so it is defined once,
+   here, at the token layer rather than per component.
+
+     • travel and scale collapse to zero — no translation, no zoom
+     • opacity survives, compressed to --duration-instant, so nothing ever
+       appears out of nowhere and nothing is ever left invisible
+     • idle loops (board drift) are cancelled outright — no substitute; this is
+       the one that actually causes vestibular trouble
+     • the dark-mode glow is part of the palette, not an animation, so it
+       freezes lit at the midpoint of its pulse rather than disappearing
+     • hover feedback survives as colour and stroke weight, which components
+       get for free because only the travel token is zeroed
+
+   Unlayered on purpose: it must outrank the `animate-*` utilities.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --lift-tile: 0px;
+    --lift-card: 0px;
+    --rise-reveal: 0px;
+    --drift-amplitude: 0px;
+    --scale-in: 1;
+
+    --duration-slow: var(--duration-instant);
+    --duration-reveal: var(--duration-instant);
+    --stagger-tile: 0ms;
+    --stagger-row: 0ms;
+    --stagger-line: 0ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-drift,
+  .animate-glow-pulse {
+    animation: none;
+  }
+}

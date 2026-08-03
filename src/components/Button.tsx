@@ -1,11 +1,14 @@
 import Link from 'next/link'
 import clsx from 'clsx'
 
+// No `dark:` variants anywhere: the semantic tokens resolve per mode already.
 const variantStyles = {
-  primary:
-    'bg-neutral-900 font-semibold text-neutral-50 hover:bg-neutral-700 active:bg-neutral-900 active:text-neutral-50/70 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300 dark:active:bg-neutral-100 dark:active:text-neutral-900/70',
+  // The brand magenta as a fill is byte-identical in both modes — this is the
+  // one element that is literally the same colour on parchment and on obsidian.
+  primary: 'bg-brand text-on-brand font-semibold hover:bg-brand-hover',
   secondary:
-    'bg-neutral-100 font-medium text-neutral-900 hover:bg-neutral-200 active:bg-neutral-200 active:text-neutral-900/60 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700 dark:hover:text-neutral-50 dark:active:bg-neutral-800 dark:active:text-neutral-50/70',
+    'bg-surface text-ink border border-edge font-medium hover:bg-surface-raised',
+  ghost: 'text-ink-muted font-medium hover:text-ink',
 }
 
 type ButtonProps = {
@@ -21,7 +24,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   className = clsx(
-    'inline-flex items-center gap-2 justify-center rounded-md py-2 px-3 text-sm outline-offset-2 transition active:transition-none',
+    'text-small ease-quest inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 transition-colors duration-(--duration-quick)',
     variantStyles[variant],
     className,
   )

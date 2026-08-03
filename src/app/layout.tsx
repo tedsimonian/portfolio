@@ -2,6 +2,7 @@ import { type Metadata } from 'next'
 
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
+import { fontVariables } from '@/styles/fonts'
 
 import '@/styles/tailwind.css'
 
@@ -22,8 +23,13 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
-      <body className="flex min-h-full bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
+    <html
+      lang="en"
+      className={`h-full antialiased ${fontVariables}`}
+      suppressHydrationWarning
+    >
+      {/* Ground and ink come from the base layer, which reads the mode tokens. */}
+      <body className="flex min-h-full">
         <Providers>
           <Layout>{children}</Layout>
         </Providers>
