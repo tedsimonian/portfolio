@@ -314,18 +314,27 @@
    Flat-top hexagons: width 2R, height √3R, so a tile is 1.155 : 1. Neighbour
    centres sit √3R apart; a column advances 1.5R.
 
-   `--hex-r` and `--hex-field-r` are the two knobs; every other length here is
-   derived from one of them. But a custom property's `var()`s are substituted
-   where the property is *declared*, so the derivations below resolve against
-   the `:root` radius once and descendants inherit plain lengths. Setting
-   `--hex-r` on a component therefore does nothing by itself — the derived set
-   has to be redeclared next to it, on the same element.
+   `--hex-r` and `--hex-field-r` are the two radii. What comes off them is the
+   board's `--hex-w`, `--hex-h`, `--hex-step-x`, `--hex-step-y` and
+   `--hex-neighbour`, plus the field's tile size derived inside `hex-field`.
+   Nothing else here scales with a radius: `--hex-gap` is viewport-clamped on
+   its own, the two strokes are flat pixel values and `--hex-corner` is a fixed
+   rem. The gap is folded into both steps, so a board taken down to 2.75rem
+   keeps the page-level gutter and the same 1.5px stroke; its tile spacing is
+   not proportional to `--hex-r`.
 
-   Both utilities that do that live in §8:
+   A custom property's `var()`s are substituted where the property is
+   *declared*, so a derivation written at `:root` resolves against the `:root`
+   radius once and descendants inherit plain lengths. Setting `--hex-r` on a
+   component therefore does nothing by itself, and the derived set has to be
+   redeclared next to it, on the same element.
 
-     • the board's five — put `hex-scale` on the element that sets `--hex-r`.
-     • the field's two — nothing to do. `hex-field` re-derives them itself, so
-       `--hex-field-r` alone is enough, on the field or on any ancestor.
+     • the board's five: put `hex-scale` on the element that sets `--hex-r`.
+       The second rule below declares them for `:root` and for that class at
+       once, so there is only ever one copy of the formulas.
+     • the field's two: nothing to do. `hex-field` (§8) re-derives them
+       itself, so `--hex-field-r` alone is enough, on the field or on any
+       ancestor.
 
    What follows is the page-level default, i.e. the board at its unscaled size.
    -------------------------------------------------------------------------- */
@@ -333,12 +342,7 @@
 :root {
   --hex-r: clamp(2.5rem, 5.5vw, 4rem); /* circumradius: centre → vertex */
   --hex-aspect: 1.1547; /* 2 / √3 */
-  --hex-w: calc(var(--hex-r) * 2);
-  --hex-h: calc(var(--hex-r) * 1.7320508);
   --hex-gap: clamp(0.25rem, 0.6vw, 0.5rem);
-  --hex-step-x: calc(var(--hex-r) * 1.5 + var(--hex-gap) * 0.8660254);
-  --hex-step-y: calc(var(--hex-h) + var(--hex-gap));
-  --hex-neighbour: var(--hex-step-y); /* centre-to-centre in the ring */
   --hex-stroke: 1.5px;
   --hex-stroke-active: 2.5px;
   --hex-corner: 0.375rem; /* vertex rounding for SVG tile paths */
@@ -348,6 +352,31 @@
      tile size is derived inside `hex-field` rather than here, so this is the
      whole of the field's geometry at the page level. */
   --hex-field-r: 1.25rem;
+}
+
+/* The board's five derived lengths, written once for both consumers: `:root`
+   is the page default, and `.hex-scale` re-derives them from the `--hex-r`
+   sitting on the element that carries it. It has to be the same element,
+   since these substitute here and an `--hex-r` set further down the tree
+   arrives too late to be read.
+
+   `hex-scale` is a plain class and not a Tailwind `@utility` on purpose. A
+   utility buys variant support this system does not use: the board is scaled
+   by the single clamp() on `--hex-r` rather than by breakpoints, which is
+   what lets it be a server component with no client JavaScript, so
+   `hex-scale` never needs a responsive or state variant. Rescaling works by
+   setting `--hex-r` on the element whichever layer the rule sits in, whereas
+   moving it back into `@utility` would mean a second copy of the five
+   formulas, and two copies that drift apart put the page default and a scaled
+   board on different geometry with no warning. Unlayered, so it outranks the
+   utilities layer the way `.prose` above does; nothing else declares these. */
+:root,
+.hex-scale {
+  --hex-w: calc(var(--hex-r) * 2);
+  --hex-h: calc(var(--hex-r) * 1.7320508);
+  --hex-step-x: calc(var(--hex-r) * 1.5 + var(--hex-gap) * 0.8660254);
+  --hex-step-y: calc(var(--hex-h) + var(--hex-gap));
+  --hex-neighbour: var(--hex-step-y); /* centre-to-centre in the ring */
 }
 
 /* --------------------------------------------------------------------------
@@ -573,26 +602,13 @@
    8. Utilities
    -------------------------------------------------------------------------- */
 
-/* Re-derive the board's five lengths from the `--hex-r` on this same element,
-   which is what makes --hex-r the knob §5 says it is.
-
-   It has to be the same element: these are substituted here, so an `--hex-r`
-   set further down the tree arrives too late to be read. */
-@utility hex-scale {
-  --hex-w: calc(var(--hex-r) * 2);
-  --hex-h: calc(var(--hex-r) * 1.7320508);
-  --hex-step-x: calc(var(--hex-r) * 1.5 + var(--hex-gap) * 0.8660254);
-  --hex-step-y: calc(var(--hex-h) + var(--hex-gap));
-  --hex-neighbour: var(--hex-step-y);
-}
-
 /* The hex motif, tiled. The board draws real SVG tiles; cards print this
    behind their content. Same flat-top geometry, so they read as one system.
    Tint it by setting `text-*` — the grid is a mask over currentColor.
 
    Resize it with `--hex-field-r` alone, on this element or on any ancestor:
-   unlike the board's tokens the tile size is derived here rather than at
-   `:root`, so it re-resolves per field (§5).
+   unlike the board's five the tile size is derived here rather than at
+   `:root`, so it re-resolves per field with no extra class to remember (§5).
 
    The field cannot be faded in place. This utility owns `mask-image` *and*
    `mask-size`, so a second mask on the same element replaces the hexagons

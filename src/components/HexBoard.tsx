@@ -187,7 +187,7 @@ export function HexBoard() {
     <div
       // `hex-scale` is what makes --hex-r take effect below this element —
       // tailwind.css §5 says why setting the radius alone is not enough.
-      className="relative shrink-0 hex-scale"
+      className="hex-scale relative shrink-0"
       style={
         {
           '--hex-r': BOARD_SCALE,
