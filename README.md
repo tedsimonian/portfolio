@@ -5,7 +5,7 @@
 The rebuild is planned as a wayfinder map: [Rebuild tedsimonian.dev as a hex quest board](https://github.com/tedsimonian/portfolio/issues/1).
 Its locked design decisions and source assets live in `.wayfinder/assets/`.
 
-> This repo began life as the Tailwind UI *Spotlight* template. No Spotlight code remains
+> This repo began life as the Tailwind UI _Spotlight_ template. No Spotlight code remains
 > in the working tree — it was removed in [Strip Spotlight to a bare shell and install the
 > new assets](https://github.com/tedsimonian/portfolio/issues/3).
 
@@ -30,12 +30,27 @@ Then run the dev server and open [http://localhost:3000](http://localhost:3000):
 pnpm dev
 ```
 
+### Commit gate
+
+[fallow](https://github.com/fallow-rs/fallow) is this repo's pre-commit gate, configured by `.fallowrc.jsonc` at the repo root.
+
+The hook is not tracked in git and `pnpm install` does not install it, so a fresh clone has no gate until you run this once:
+
+```bash
+fallow hooks install --target git
+```
+
+On commit the hook runs `fallow audit` against the merge-base and fails the commit when the change introduces an error-severity finding.
+
+Four structural rules are advisory rather than blocking for the duration of the rebuild.
+The comments in `.fallowrc.jsonc` name those rules and explain why, and they go back to blocking at [Verify the whole site](https://github.com/tedsimonian/portfolio/issues/18).
+
 ## Scripts
 
-| Script | What it does |
-|---|---|
-| `pnpm dev` | Dev server |
-| `pnpm build` | Production build |
-| `pnpm start` | Serve the production build |
-| `pnpm lint` | ESLint 9 flat config (`eslint .`) |
-| `pnpm typecheck` | `tsc --noEmit` |
+| Script           | What it does                      |
+| ---------------- | --------------------------------- |
+| `pnpm dev`       | Dev server                        |
+| `pnpm build`     | Production build                  |
+| `pnpm start`     | Serve the production build        |
+| `pnpm lint`      | ESLint 9 flat config (`eslint .`) |
+| `pnpm typecheck` | `tsc --noEmit`                    |
