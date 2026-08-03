@@ -140,10 +140,15 @@
     0 6px 20px -6px color-mix(in oklab, var(--brand) 30%, transparent);
 
   /* clip-path clips a box-shadow away, so anything hex-clipped needs the glow
-     as a filter on an unclipped parent instead */
-  --elev-hex-glow-filter: drop-shadow(
-    0 2px 6px color-mix(in oklab, var(--color-ink-900) 20%, transparent)
-  );
+     as a filter on an unclipped parent instead.
+
+     Held as the drop-shadow *parameters*, not a complete `drop-shadow()`
+     function: Tailwind's `--drop-shadow-*` namespace wraps the token value in
+     `drop-shadow()` itself, so a pre-wrapped value emits the invalid
+     `drop-shadow(drop-shadow(…))` and the entire filter is discarded — the
+     glow then renders nowhere, silently. */
+  --elev-hex-glow-filter: 0 2px 6px
+    color-mix(in oklab, var(--color-ink-900) 20%, transparent);
 }
 
 .dark {
@@ -197,14 +202,13 @@
         var(--brand) calc(var(--glow-strength) * 42%),
         transparent
       );
-  --elev-hex-glow-filter: drop-shadow(
-    0 0 calc(var(--glow-strength) * 1.25rem)
-      color-mix(
-        in oklab,
-        var(--brand) calc(var(--glow-strength) * 55%),
-        transparent
-      )
-  );
+  /* parameters only — see the light-mode note above */
+  --elev-hex-glow-filter: 0 0 calc(var(--glow-strength) * 1.25rem)
+    color-mix(
+      in oklab,
+      var(--brand) calc(var(--glow-strength) * 55%),
+      transparent
+    );
 }
 
 /* --------------------------------------------------------------------------
@@ -437,6 +441,27 @@
   }
 }
 
+/* `drift` covers 2 × --drift-amplitude over --duration-drift — about 1px per
+   second. That is far below one device pixel per frame, so without its own
+   compositing layer the translation snaps to integer pixels and the motion
+   reads as a stutter rather than a drift. Promotion also means any SVG inside
+   (a hex tile's `vector-effect: non-scaling-stroke` path, say) is rasterized
+   once instead of re-resolved against the viewport every frame.
+
+   Paired with the animation itself so nothing has to remember it, and released
+   in §9 where the animation is cancelled — a permanent layer for an element
+   that no longer moves is pure cost.
+
+   Unlayered on purpose, to match the `animate-*` utilities it modifies. */
+.animate-drift {
+  will-change: transform;
+}
+
+/* Animating a registered custom property is a main-thread style recalculation
+   for every element that inherits it, every frame. `--glow-strength` inherits,
+   so put `animate-glow-pulse` on the smallest subtree that actually consumes
+   the glow — never on a wrapper with the whole board underneath it. */
+
 /* --------------------------------------------------------------------------
    7. Base
    -------------------------------------------------------------------------- */
@@ -605,5 +630,10 @@
   .animate-drift,
   .animate-glow-pulse {
     animation: none;
+  }
+
+  /* nothing moves any more, so drop the compositing layer with it */
+  .animate-drift {
+    will-change: auto;
   }
 }
