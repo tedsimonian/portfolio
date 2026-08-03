@@ -1,4 +1,10 @@
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import './prism.css';
-@import 'tailwindcss/utilities';
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/typography';
+
+/* next-themes toggles a `dark` class on <html>, so the dark variant keys off
+   that class rather than the OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The design tokens for the parchment/ink dual mode land here as `@theme`
+   when the design-system ticket runs. */
