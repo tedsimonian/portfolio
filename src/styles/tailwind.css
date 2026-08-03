@@ -312,8 +312,22 @@
    cards, so the two are the same object at two scales.
 
    Flat-top hexagons: width 2R, height √3R, so a tile is 1.155 : 1. Neighbour
-   centres sit √3R apart; a column advances 1.5R. Change --hex-r and the whole
-   board rescales.
+   centres sit √3R apart; a column advances 1.5R.
+
+   `--hex-r` and `--hex-field-r` are the two knobs; every other length here is
+   derived from one of them. But a custom property's `var()`s are substituted
+   where the property is *declared*, so the derivations below resolve against
+   the `:root` radius once and descendants inherit plain lengths. Setting
+   `--hex-r` on a component therefore does nothing by itself — the derived set
+   has to be redeclared next to it, on the same element.
+
+   Both utilities that do that live in §8:
+
+     • the board's five — put `hex-scale` on the element that sets `--hex-r`.
+     • the field's two — nothing to do. `hex-field` re-derives them itself, so
+       `--hex-field-r` alone is enough, on the field or on any ancestor.
+
+   What follows is the page-level default, i.e. the board at its unscaled size.
    -------------------------------------------------------------------------- */
 
 :root {
@@ -330,10 +344,10 @@
   --hex-corner: 0.375rem; /* vertex rounding for SVG tile paths */
   --hex-clip: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
 
-  /* the decorative hex field printed behind cards — same shape, smaller */
+  /* the decorative hex field printed behind cards — same shape, smaller. Its
+     tile size is derived inside `hex-field` rather than here, so this is the
+     whole of the field's geometry at the page level. */
   --hex-field-r: 1.25rem;
-  --hex-field-w: calc(var(--hex-field-r) * 3);
-  --hex-field-h: calc(var(--hex-field-r) * 1.7320508);
 }
 
 /* --------------------------------------------------------------------------
@@ -559,10 +573,35 @@
    8. Utilities
    -------------------------------------------------------------------------- */
 
+/* Re-derive the board's five lengths from the `--hex-r` on this same element,
+   which is what makes --hex-r the knob §5 says it is.
+
+   It has to be the same element: these are substituted here, so an `--hex-r`
+   set further down the tree arrives too late to be read. */
+@utility hex-scale {
+  --hex-w: calc(var(--hex-r) * 2);
+  --hex-h: calc(var(--hex-r) * 1.7320508);
+  --hex-step-x: calc(var(--hex-r) * 1.5 + var(--hex-gap) * 0.8660254);
+  --hex-step-y: calc(var(--hex-h) + var(--hex-gap));
+  --hex-neighbour: var(--hex-step-y);
+}
+
 /* The hex motif, tiled. The board draws real SVG tiles; cards print this
    behind their content. Same flat-top geometry, so they read as one system.
-   Tint it by setting `text-*` — the grid is a mask over currentColor. */
+   Tint it by setting `text-*` — the grid is a mask over currentColor.
+
+   Resize it with `--hex-field-r` alone, on this element or on any ancestor:
+   unlike the board's tokens the tile size is derived here rather than at
+   `:root`, so it re-resolves per field (§5).
+
+   The field cannot be faded in place. This utility owns `mask-image` *and*
+   `mask-size`, so a second mask on the same element replaces the hexagons
+   outright and then inherits their tile — a gradient repeating every
+   --hex-field-h, which reads as horizontal stripes rather than a fade. Put
+   the fade on a wrapper and this on a child of it, as HexBoard does. */
 @utility hex-field {
+  --hex-field-w: calc(var(--hex-field-r) * 3);
+  --hex-field-h: calc(var(--hex-field-r) * 1.7320508);
   background-color: currentColor;
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 17.321' fill='none' stroke='black' stroke-width='1'%3E%3Cpolygon points='10,0 5,8.66 -5,8.66 -10,0 -5,-8.66 5,-8.66'/%3E%3Cpolygon points='10,17.321 5,25.981 -5,25.981 -10,17.321 -5,8.66 5,8.66'/%3E%3Cpolygon points='40,0 35,8.66 25,8.66 20,0 25,-8.66 35,-8.66'/%3E%3Cpolygon points='40,17.321 35,25.981 25,25.981 20,17.321 25,8.66 35,8.66'/%3E%3Cpolygon points='25,8.66 20,17.321 10,17.321 5,8.66 10,0 20,0'/%3E%3Cpolygon points='25,-8.66 20,0 10,0 5,-8.66 10,-17.321 20,-17.321'/%3E%3Cpolygon points='25,25.981 20,34.641 10,34.641 5,25.981 10,17.321 20,17.321'/%3E%3C/svg%3E");
   mask-size: var(--hex-field-w) var(--hex-field-h);

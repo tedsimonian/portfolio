@@ -64,35 +64,16 @@ const TILE_PATH =
   }).join(' ') + ' Z'
 
 /**
- * `--hex-r` alone does not rescale the board, despite what tailwind.css §5
- * suggests: `--hex-w`, `--hex-h` and the two steps are `calc()`d against it at
- * `:root`, so they are substituted once and inherited as fixed lengths. All
- * five have to be redeclared together.
- */
-function hexScale(r: string): React.CSSProperties {
-  return {
-    '--hex-r': r,
-    '--hex-w': `calc(${r} * 2)`,
-    '--hex-h': `calc(${r} * 1.7320508)`,
-    '--hex-step-x': `calc(${r} * 1.5 + var(--hex-gap) * 0.8660254)`,
-    '--hex-step-y': `calc(${r} * 1.7320508 + var(--hex-gap))`,
-  } as React.CSSProperties
-}
-
-/** Same bug, same fix, for the decorative field. */
-function hexFieldScale(r: string): React.CSSProperties {
-  return {
-    '--hex-field-r': r,
-    '--hex-field-w': `calc(${r} * 3)`,
-    '--hex-field-h': `calc(${r} * 1.7320508)`,
-  } as React.CSSProperties
-}
-
-/**
  * The ring is 5R + 1.73·gap across, so 17vw keeps it inside a 320px phone while
  * capping at 4.5rem once there is room — one continuous function, no breakpoint.
  */
 const BOARD_SCALE = 'clamp(2.75rem, 17vw, 4.5rem)'
+
+/**
+ * Twice the stock --hex-field-r: at the stock size a field this large reads as
+ * busy rather than as texture.
+ */
+const FIELD_SCALE = '2.5rem'
 
 /**
  * Clockwise from the top, in units of (--hex-step-x, --hex-step-y): the six
@@ -183,7 +164,7 @@ function BoardTile({ index, tile }: { index: number; tile: Tile }) {
                 strokeLinejoin="round"
                 // `edge`, not `rule`: the outline is the only thing marking
                 // this as a control, which WCAG 1.4.11 wants at 3:1.
-                className="fill-surface stroke-edge transition-[stroke,fill] duration-(--duration-base) ease-quest [stroke-width:var(--hex-stroke)] group-hover:stroke-brand group-hover:[stroke-width:var(--hex-stroke-active)] group-focus-visible:stroke-brand"
+                className="fill-surface stroke-edge [stroke-width:var(--hex-stroke)] transition-[stroke,fill] duration-(--duration-base) ease-quest group-hover:stroke-brand group-hover:[stroke-width:var(--hex-stroke-active)] group-focus-visible:stroke-brand"
               />
             </svg>
             <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 px-3 text-center">
@@ -204,32 +185,34 @@ function BoardTile({ index, tile }: { index: number; tile: Tile }) {
 export function HexBoard() {
   return (
     <div
-      className="relative shrink-0"
-      style={{
-        ...hexScale(BOARD_SCALE),
-        width: 'calc(var(--hex-step-x) * 2 + var(--hex-w))',
-        height: 'calc(var(--hex-step-y) * 2 + var(--hex-h))',
-      }}
+      // `hex-scale` is what makes --hex-r take effect below this element —
+      // tailwind.css §5 says why setting the radius alone is not enough.
+      className="relative shrink-0 hex-scale"
+      style={
+        {
+          '--hex-r': BOARD_SCALE,
+          width: 'calc(var(--hex-step-x) * 2 + var(--hex-w))',
+          height: 'calc(var(--hex-step-y) * 2 + var(--hex-h))',
+        } as React.CSSProperties
+      }
     >
       {/* The field belongs to the board, not to the page: a halo that pools
-          behind the ring and dissolves outward, with no edge to notice. Cells
-          run at twice the stock size, because at the stock size a field this
-          large reads as busy rather than as texture.
+          behind the ring and dissolves outward, with no edge to notice.
 
-          The radial fade has to live on a wrapper — `hex-field` already owns
-          `mask-image` and `mask-size`, so a second mask on the same element
-          replaces the hexagons and inherits their ~21px tile, which renders as
-          horizontal stripes. */}
+          The radial fade lives on the wrapper rather than on the field itself,
+          which is a constraint of `hex-field` and not a layout choice — the
+          utility's own comment in tailwind.css §8 explains it. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-[38%]"
         style={{
-          maskImage: 'radial-gradient(closest-side, black 28%, transparent 80%)',
+          maskImage:
+            'radial-gradient(closest-side, black 28%, transparent 80%)',
         }}
       >
         <div
-          className="hex-field absolute inset-0 text-rule"
-          style={hexFieldScale('2.5rem')}
+          className="absolute inset-0 hex-field text-rule"
+          style={{ '--hex-field-r': FIELD_SCALE } as React.CSSProperties}
         />
       </div>
 
@@ -249,7 +232,7 @@ export function HexBoard() {
         }}
       >
         <div className="animate-glow-pulse drop-shadow-hex-glow">
-          <div className="hex-tile relative bg-obsidian-900">
+          <div className="relative hex-tile bg-obsidian-900">
             <Image
               src={portrait}
               alt="Ted Simonian"
