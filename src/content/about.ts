@@ -14,26 +14,28 @@ import { careerYears } from '@/content/roles'
  * at six, the years of shipping, and then the present; the games beat now lands
  * last instead of third, which is Ted's own reorder and is item 4 below.
  *
- * The prose is Ted's. He read it twice, marked it up line by line both times
- * and sent back rewrites rather than tweaks, so every string here is `fromTed`
- * and none of it is self-certified. The register he settled on is
+ * The prose is Ted's. He has read it three times now, marked it up line by line
+ * every time and sent back rewrites rather than tweaks, so every string here is
+ * `fromTed` and none of it is self-certified. The register he settled on is
  * **professional, with charm** — his phrase, and the test every sentence below
  * was held against. Warmer than that reads as a personal blog; colder reads as
  * a CV.
  *
- * **Two passages are his own text, used as written.** The games paragraph from
- * its second sentence on, and the sentence about software being the thing he
- * could keep iterating on without cost. Only mechanics were fixed in the first:
- * tense, spelling, hyphenation, and the preposition that made him live inside
- * deep stories rather than inside worlds that had them. Do not tighten either
- * one. The games paragraph is what turns the childhood material into where his
- * taste came from, which is the whole reason §17 keeps it, and the software
- * line is the bridge from Lego into the career — a bridge the reorder makes
- * literal, since the career paragraph now follows it directly.
+ * **Four passages are his own text, used as written.** The games paragraph from
+ * its second sentence on; the sentence about software being the thing he could
+ * keep iterating on without cost; the career paragraph's opening sentence; and
+ * the first sentence of the closer. Only mechanics were fixed in any of them:
+ * in the games paragraph, tense, spelling, hyphenation, and the preposition that
+ * made him live inside deep stories rather than inside worlds that had them.
+ * Do not tighten them. The games paragraph is what turns the childhood material
+ * into where his taste came from, which is the whole reason §17 keeps it, and
+ * the software line is the bridge from Lego into the career — a bridge the
+ * reorder makes literal, since the career paragraph now follows it directly.
  *
  * The games paragraph's *first* sentence is the exception, and always was: it
  * is a hinge rather than his material, so it is worded for whatever precedes
- * it. It has been rewritten once already, on the reorder.
+ * it. It has been rewritten twice, once on the reorder and once when he read
+ * that rewrite and called it awkward.
  *
  * ## What those reads changed, and two things they overruled
  *
@@ -62,6 +64,16 @@ import { careerYears } from '@/content/roles'
  *    "nothing as simple as a score to chase", one sentence apart instead of two
  *    paragraphs. The three joins below were rewritten for the new order; a
  *    reorder on its own would have left three dangling references.
+ * 5. **The page says what the agent work buys.** Ted's addition on the same
+ *    read: the closer now names why a project the size of Wildermarch is
+ *    reachable by one person. The reorder is what made it sayable — the agent
+ *    paragraph and the game were four paragraphs apart before it, and are two
+ *    apart now — so the strongest idea on the page exists because of the move
+ *    rather than in spite of it.
+ * 6. **"These days" is gone from the remote sentence.** Also his, and a hiring
+ *    signal rather than a style note: it read as a phase that could end, and he
+ *    is not open to hybrid. The note on that paragraph has the bound this puts
+ *    on how far the claim may go.
  *
  * Two of the prior page's assertions are gone rather than reworded: it said he
  * lives in Vancouver, which §21 corrects, and it framed him as someone who
@@ -151,41 +163,76 @@ export const about: AboutContent = {
     // claims. The two years at LottieFiles is a literal, and "acting" is not
     // optional — he never held the title, and the landing page says the same.
     //
-    // The opening sentence is the reorder's first join. It used to read "That
-    // taste followed me into the work", pointing back at a games paragraph that
-    // is now two places later; it picks up the line above it instead, so the
-    // career arrives as the thing that pays for the iterating rather than as a
-    // consequence of a paragraph the reader has not met yet. What it no longer
-    // says is that the *taste* followed him into the work — the games hinge
-    // below now carries that claim, later and in reverse.
+    // The opening sentence is the reorder's first join, and it is Ted's own
+    // wording from his read of the draft. It used to read "That taste followed
+    // me into the work", pointing back at a games paragraph that is now two
+    // places later. His replacement states the appetite plainly instead of
+    // inheriting it from a paragraph the reader has not met yet.
+    //
+    // It deliberately does not pick up a word from the sentence above it, so
+    // the hook into the software line is looser than a drafted version that
+    // echoed "iterating". That was his call. Do not add a connective to
+    // compensate.
     fromTed(
-      `Getting paid to keep iterating turned out to suit me. In ${careerYears}+ years that has meant building features for an enterprise CRM that handled merchant onboarding for banks, leading the development of a racing marketplace with a real-time auction house, and spearheading an AI automation platform for freight logistics. Most recently I spent two years acting technical lead for LottieFiles' plugins team.`,
+      `Getting paid to build and make things better turned out to suit me. In ${careerYears}+ years that has meant building features for an enterprise CRM that handled merchant onboarding for banks, leading the development of a racing marketplace with a real-time auction house, and spearheading an AI automation platform for freight logistics. Most recently I spent two years acting technical lead for LottieFiles' plugins team.`,
     ),
+    // "Remote is how I work" replaced "These days I work remotely" on Ted's
+    // instruction, and the reason is a hiring signal rather than a style
+    // preference: "These days" reads as a phase that could end, which invites a
+    // recruiter to ask about hybrid, and he is not open to it. So the clause
+    // states remote as a fact about how he works — once, and not as a condition
+    // he is imposing, which on this page would read as a term sheet.
+    //
+    // It does not say how long it has been true, and must not: `roles.ts` has
+    // three `Hybrid` arrangements in the timeline this site renders, so any
+    // "always" or "for years" would contradict the résumé two pages over.
     fromTed(
-      'These days I work remotely, and most of my attention goes to agent infrastructure: instruction architecture, skills libraries, and the autonomous loops that let a team hand real work to an agent and get back something worth reviewing.',
+      'Remote is how I work, and most of my attention goes to agent infrastructure: instruction architecture, skills libraries, and the autonomous loops that let a team hand real work to an agent and get back something worth reviewing.',
     ),
     // Ted's own words from the second sentence on, mechanics only. Do not
     // tighten those; the last one is what makes the paragraph a design
     // sensibility rather than a childhood anecdote, and the closer now answers
     // it across a single paragraph break.
     //
-    // The first sentence is the hinge and is not his material. It has to turn
-    // out of present-tense agent work and into being six, so it does two things
-    // at once: it keeps his equation of the two loves, which is what licenses
-    // reading the childhood as taste rather than trivia, and "the games came
-    // earlier" makes the jump backwards deliberate instead of a stumble.
+    // The first sentence is the hinge and is not his material. It has three
+    // jobs: turn out of present-tense agent work and into being six years old
+    // without whiplash, keep his equation of the two loves, which is what
+    // licenses reading the childhood as taste rather than trivia, and make the
+    // jump backwards deliberate so "at six years old" lands as a reveal.
+    //
+    // The past perfect is what does the third job here. An earlier draft did it
+    // with an explicit timestamp bolted to a second clause and Ted rejected the
+    // result as awkward, which it was: the seam between a hook and a timestamp
+    // is the thing you hear. One clause, one movement.
     fromTed(
-      'The work runs on the same love I have for games, and the games came earlier. Mario is what first got me started, at six years old, and that quickly escalated into other genres. I spent most of my childhood living in carefully crafted worlds, with deep stories and well-thought-out characters. I came to appreciate these qualities more than just the scores the games provided.',
+      'I fell for computers the way I had already fallen for games. Mario is what first got me started, at six years old, and that quickly escalated into other genres. I spent most of my childhood living in carefully crafted worlds, with deep stories and well-thought-out characters. I came to appreciate these qualities more than just the scores the games provided.',
     ),
   ],
 
   closer: {
-    // "The rest of it" used to divide his attention with the agent-infrastructure
-    // paragraph directly above. That paragraph is now two back, so the reference
-    // is gone and the sentence lands off the games one instead: he spent a
-    // childhood in worlds somebody else had built, and then wanted one. It keeps
-    // "a world of my own" because that phrase was the good half of the original.
-    before: fromTed('Eventually I wanted a world of my own. '),
+    // Two sentences, and the split is deliberate.
+    //
+    // The first is Ted's, chosen off the draft. "The rest of it" used to divide
+    // his attention with the agent-infrastructure paragraph directly above; that
+    // paragraph is now two back, so the reference is gone and the sentence lands
+    // off the games one instead — a childhood spent in worlds somebody else had
+    // built, and then one of his own.
+    //
+    // The second is his idea too, and it is what the reorder was for. The agent
+    // work now sits two paragraphs above the game, so the page can say the thing
+    // that connects them: what he does professionally is why a project this size
+    // is reachable by one person at all. It is a claim about reach, never about
+    // authorship — `after` says he is building it "end to end from the rules
+    // engine out", which is a claim about his own hands, and nothing here may
+    // undercut that.
+    //
+    // It says "spend my days on" rather than "build for work" because his
+    // sentence before it and `after` after it both carry a form of *build*, and
+    // three of them in three sentences is audible in the rendered paragraph.
+    // His two are fixed, so this one moved.
+    before: fromTed(
+      'So eventually I built a world of my own. The agents I spend my days on are a large part of why one person can now take on what I only imagined as a kid. ',
+    ),
     linkLabel: 'Wildermarch',
     linkHref: WILDERMARCH_DEMO,
     // "still building" is an accuracy fix, not a hedge: the game is in active
