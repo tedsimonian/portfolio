@@ -1,22 +1,32 @@
 /**
  * Who the site is about, and every way to reach him.
  *
- * All four of `design-decisions.md` §21's identity corrections are applied here
- * and nowhere else, so there is one place to check them:
+ * `design-decisions.md` §21's identity corrections are applied here and nowhere
+ * else, so there is one place to check them:
  *
  * - the site name is **Ted Simonian**, not the "Ted Simonian Kordolia" that
  *   LinkedIn and the résumé carry;
- * - the location is **Goyang, South Korea** and remote, not Vancouver;
+ * - he works **remotely**, which is `worksRemotely` below;
  * - the LinkedIn URL is the **new** `/in/ted-simonian-kordolia-51426465`;
- * - **there is no phone number.**
+ * - **there is no phone number**;
+ * - **there is no current location.**
  *
- * That last one is worth spelling out, because it is the only rule in this
- * module enforced by absence. `Profile` has no field for a phone number, so
- * adding one is a change to the type rather than a change to the data — it
- * cannot arrive as a plausible-looking extra line in a config object, and it
- * shows up in review as a new property on a shared type. §21 removed the number
- * from the résumé too; the vaulted `resume-2026.pdf` is the v3 Ted supplied
- * specifically for that.
+ * The last two are worth spelling out, because they are the rules in this module
+ * enforced by absence. `Profile` has no field for either, so adding one is a
+ * change to the type rather than a change to the data — it cannot arrive as a
+ * plausible-looking extra line in a config object, and it shows up in review as
+ * a new property on a shared type. §21 removed the number from the résumé too;
+ * the vaulted `resume-2026.pdf` is the v3 Ted supplied specifically for that.
+ *
+ * The location field is gone as of issue #35, not merely unrendered. §21's
+ * correction was that he is in Goyang rather than Vancouver, and being right
+ * once is exactly the problem: Ted is moving a lot, so a current place name is
+ * the fastest fact on the site to go stale, and a correct-today value sitting in
+ * this object is an invitation for the next page to interpolate it. The About
+ * page dropped its location for that reason (#15) and #35 finished the job on
+ * the hero eyebrow and the site description. Nothing on the site names where he
+ * is now. `roles.ts` keeps a `location` per role and always will — those are
+ * employment history, they say where jobs *were*, and history cannot go stale.
  */
 
 export type ContactLink = {
@@ -31,12 +41,7 @@ export type ContactLink = {
 export type Profile = {
   /** §21 — the site's name for him, which is not his LinkedIn name. */
   readonly name: string
-  readonly location: {
-    readonly city: string
-    readonly country: string
-    /** As it appears in the hero eyebrow, without the trailing "remote". */
-    readonly display: string
-  }
+  /** How he works, not where. A permanent fact — see the block above. */
   readonly worksRemotely: boolean
   readonly email: string
   readonly links: readonly ContactLink[]
@@ -58,11 +63,6 @@ const RESUME_HREF = '/ted-simonian-resume.pdf'
 
 export const profile: Profile = {
   name: 'Ted Simonian',
-  location: {
-    city: 'Goyang',
-    country: 'South Korea',
-    display: 'Goyang, South Korea',
-  },
   worksRemotely: true,
   email: EMAIL,
   links: [

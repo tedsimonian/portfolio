@@ -20,6 +20,8 @@ Ted's LinkedIn bounds every published claim about the LottieFiles role.
 The approved metrics and the do-not-use list are `.wayfinder/assets/design-decisions.md` §10; read it before writing any copy about that role.
 `.wayfinder/assets/lottiefiles-retrospective.md` is far richer than what may be published and is context only, never a source to quote.
 Ted's phone number appears nowhere, not on the site and not in the résumé (§21).
+No page names where Ted lives now either (#35), and `Profile` has no field for it, for the same reason it has none for a phone number; `src/content/profile.ts`'s doc block has the argument.
+The per-role `location` in `src/content/roles.ts` is employment history, not a current place, and stays.
 
 ## The hexagon
 

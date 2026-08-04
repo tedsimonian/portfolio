@@ -13,17 +13,19 @@ import '@/styles/tailwind.css'
 // `favicon.ico` and `apple-icon.png` sit beside this file and Next links them
 // by convention.
 //
-// **The description is deliberately untouched.** Issue #35 removes the place
-// name from the hero eyebrow and from this sentence together, in one change,
-// because dropping it from only one of them leaves the site half-migrated: a
-// description that says nothing about where he is, above a page that still
-// prints it. Not a leftover, and not this ticket's to take.
+// **The description names no place**, as of issue #35, which took the place name
+// out of this sentence and out of the hero eyebrow in one change — dropping it
+// from only one leaves the site half-migrated, with a description silent about
+// where he is above a page still printing it. The cost was accepted knowingly:
+// the snippet loses its geography-qualified search terms, and a stale place name
+// is worse than a missing one when the plan is to keep moving. "Working
+// remotely" stays, because remote is how he works rather than where he is.
 //
 // Still open on #17: OG images, `sitemap.ts`, `robots.txt`, and per-route
 // metadata beyond the title template.
 export const metadata: Metadata = {
   title: siteTitle,
-  description: `${profile.name} is a full-stack engineer and technical lead based in ${profile.location.display}, working remotely.`,
+  description: `${profile.name} is a full-stack engineer and technical lead, working remotely.`,
 }
 
 export default function RootLayout({

@@ -20,8 +20,8 @@ import portrait from '@/images/ted-portrait.png'
  * About page is where a stale fact or a retyped credential hides best.
  *
  * There is deliberately no place name on it. Ted expects to move, so the page
- * is agnostic about where he lives — `about.ts` has the note, and `profile`
- * still holds the location for the pages that do render it.
+ * is agnostic about where he lives — `about.ts` has the note. No page names a
+ * current place now: issue #35 removed the last two and deleted the field.
  *
  * The portrait is hex-clipped and glowing rather than framed, because it is the
  * same portrait at the centre of the board on the landing page — the magenta it
