@@ -163,9 +163,11 @@ export function caseStudyHref(slug: CaseStudySlug): string {
  * which at least says it is one.
  *
  * It does not govern `/work`'s own index or the landing page's featured strip.
- * Both build their links directly and are the sibling ticket's to decide;
- * whichever of the two lands second inherits the other's mechanism rather than
- * adding a third.
+ * Both build their links directly, and issue #40 unlinked them by unwrapping
+ * the two elements rather than by reading a flag — see the `TEMPORARY` comments
+ * in `src/app/work/page.tsx` and `src/app/page.tsx`. So a full restore is three
+ * edits, not one: this constant, and each of those two. Each of the three names
+ * the other two, so any one of them is a way in.
  */
 export const CASE_STUDY_BODIES_ARE_PLACEHOLDERS = true
 

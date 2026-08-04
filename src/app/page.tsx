@@ -134,7 +134,10 @@ function FeaturedCase({ study }: { study: CaseStudy }) {
           at them until the real copy lands, and the card is a plain panel
           meanwhile — the hover border and the transition went with the link
           rather than leaving a control that goes nowhere. Restoring the link
-          belongs with the case-study copy, not as a later cleanup. */}
+          belongs with the case-study copy, not as a later cleanup, and it is
+          one of three: the other two are the same comment in
+          `app/work/page.tsx` and `CASE_STUDY_BODIES_ARE_PLACEHOLDERS` in
+          `content/case-studies.ts`, which holds the project cards back. */}
       <div className="h-full rounded-lg border border-edge bg-surface p-6">
         <h3 className="text-subheading text-ink">{study.title}</h3>
         <p className="mt-3 text-small text-ink-muted">{study.dek}</p>

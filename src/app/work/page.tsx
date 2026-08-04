@@ -70,7 +70,10 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
           copy lands, and the row is inert meanwhile — the title's hover colour
           and transition went with the link rather than leaving something that
           reads as a control and goes nowhere. Restoring the link belongs with
-          the case-study copy, not as a later cleanup. */}
+          the case-study copy, not as a later cleanup, and it is one of three:
+          the other two are the same comment in `app/page.tsx` and
+          `CASE_STUDY_BODIES_ARE_PLACEHOLDERS` in `content/case-studies.ts`,
+          which holds the project cards back. */}
       <div className="border-b border-rule py-6">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
           <h3 className="text-subheading text-ink">{study.title}</h3>
