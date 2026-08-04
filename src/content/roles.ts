@@ -97,8 +97,14 @@ export type CareerBreak = {
 
 export type TimelineEntry = Role | CareerBreak
 
-/** Newest first, as LinkedIn orders them. */
-export const timeline: readonly TimelineEntry[] = [
+/**
+ * Newest first, as LinkedIn orders them.
+ *
+ * `as const satisfies` rather than an annotation: the constraint is still
+ * checked entry by entry, but the literal `tier` values survive into the type,
+ * which is what lets `DetailedTierIsInhabited` below be checked at all.
+ */
+export const timeline = [
   {
     kind: 'role',
     id: 'lottiefiles',
@@ -285,16 +291,37 @@ export const timeline: readonly TimelineEntry[] = [
       fromLinkedIn('Created WordPress sites for small businesses.'),
     ],
   },
-]
+] as const satisfies readonly TimelineEntry[]
+
+/**
+ * The timeline's entries at the literal types the array above gives them, which
+ * is narrower than `TimelineEntry` and is what the tier check below reads.
+ */
+type TimelineEntryOf = (typeof timeline)[number]
+type RoleOf = Extract<TimelineEntryOf, { kind: 'role' }>
+
+/**
+ * At least one role is tiered `detailed`. Retiering the last of them is a red
+ * build here, on this line, rather than a `TypeError` when `detailedSpan` below
+ * indexes an empty array — which would take down every page importing the
+ * content barrel and point at this file instead of at the tiering that caused
+ * it. §7's condensed strip has nothing to show without one anyway.
+ */
+type Assert<T extends true> = T
+export type DetailedTierIsInhabited = Assert<
+  [Extract<RoleOf, { tier: 'detailed' }>] extends [never] ? false : true
+>
 
 /** The entries a page renders in full, newest first. */
 export const detailedRoles: readonly Role[] = timeline.filter(
-  (entry): entry is Role => entry.kind === 'role' && entry.tier === 'detailed',
+  (entry): entry is RoleOf =>
+    entry.kind === 'role' && entry.tier === 'detailed',
 )
 
 /**
  * The years the detailed roles cover. The timeline is newest first, so the span
- * runs from the last of them to the first.
+ * runs from the last of them to the first, and `DetailedTierIsInhabited` is
+ * what makes both ends real.
  */
 const detailedSpan: Period = {
   start: detailedRoles[detailedRoles.length - 1].period.start,
@@ -324,7 +351,7 @@ export const condensedTimeline: readonly TimelineEntry[] = timeline.filter(
 
 /** The pre-2019 entries, which §11 collapses into a compact list. */
 export const compactRoles: readonly Role[] = timeline.filter(
-  (entry): entry is Role => entry.kind === 'role' && entry.tier === 'compact',
+  (entry): entry is RoleOf => entry.kind === 'role' && entry.tier === 'compact',
 )
 
 /**
@@ -344,8 +371,8 @@ export const compactRoles: readonly Role[] = timeline.filter(
  * needs to print the range itself.
  */
 const careerSpan: Period = timeline
-  .filter((entry): entry is Role => entry.kind === 'role')
-  .map((role) => role.period)
+  .filter((entry): entry is RoleOf => entry.kind === 'role')
+  .map((role): Period => role.period)
   .reduce((span, period) => ({
     start: period.start < span.start ? period.start : span.start,
     end: period.end > span.end ? period.end : span.end,
@@ -368,7 +395,7 @@ export const careerYears: number = yearsInPeriod(careerSpan)
  */
 export function roleById(id: RoleId): Role {
   const role = timeline.find(
-    (entry): entry is Role => entry.kind === 'role' && entry.id === id,
+    (entry): entry is RoleOf => entry.kind === 'role' && entry.id === id,
   )
   if (!role) throw new Error(`No role is defined for "${id}".`)
   return role

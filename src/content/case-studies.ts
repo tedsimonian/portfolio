@@ -43,6 +43,17 @@ import { type RoleId } from '@/content/roles'
  * the cards side by side, so they are inside §10 by judgment rather than by
  * quotation. Describing scope and subject stays well under the ceiling; a dek
  * that reaches for a new impressive-sounding specific does not.
+ *
+ * All four share one shape: a noun phrase naming the subject, then a colon and
+ * what it opens onto. Wildermarch is the anchor — it is the one dek quoted from
+ * a public artifact rather than written, so the other three are the ones that
+ * move. §7's card grid hides a mismatched register; `/work` lists these as four
+ * adjacent rows, where it does not.
+ *
+ * The LottieFiles deks also carry §8's hedge. Ted acted as technical lead
+ * without holding the title, `roles.ts` renders the title he did hold on the
+ * same scroll, and the site says what he did rather than naming a seniority he
+ * was not given.
  */
 
 export type CaseStudySlug =
@@ -55,7 +66,11 @@ export type CaseStudy = {
   readonly slug: CaseStudySlug
   /** §9's own name for the study. A heading, not a claim. */
   readonly title: string
-  /** One line, for a card or a list. */
+  /**
+   * What the study is about: the situation, the scope, the thing at stake, in
+   * the shape the doc block above sets out. One sentence, but a long one — a
+   * card or a list row has to give it two or three lines, not one.
+   */
   readonly dek: Claim
   /** The approved metrics this study may quote. */
   readonly metrics: readonly MetricId[]
@@ -72,7 +87,7 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: 'owning-the-plugin-ecosystem',
     title: 'Owning the plugin ecosystem',
     dek: fromTed(
-      'Technical lead for the plugins team at LottieFiles, where the unit of ownership was an entire surface area rather than one product. What planning, review and release have to become to survive that.',
+      'Acting technical lead for the plugins team at LottieFiles, where the unit of ownership was an entire surface area rather than one product: what planning, review and release have to become to survive that.',
     ),
     // Figma Motion and the export validation system are beats inside this study
     // per §9, never the lead — §8 is explicit that Figma Motion is not the story
@@ -92,7 +107,7 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: 'after-effects-render-crisis',
     title: 'The After Effects render crisis',
     dek: fromTed(
-      'Renders were failing in the field, and the failures had not been sorted into causes anyone could act on. The work of isolating them into classes specific enough to fix one at a time.',
+      'An After Effects render pipeline failing in the field with no account of why: the work of separating one undifferentiated problem into failure classes specific enough to fix one at a time.',
     ),
     metrics: ['renderErrorRate'],
     roleId: 'lottiefiles',
@@ -101,7 +116,7 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: 'agentic-development-infrastructure',
     title: 'Agentic development infrastructure',
     dek: fromTed(
-      'Agents as team infrastructure rather than as a personal habit. What had to be built, and what had to be proved, before a whole team would work inside them by default.',
+      'Agents as team infrastructure rather than as a personal habit: what had to be built, and what had to be proved, before a whole team would work inside them by default.',
     ),
     // The claim this study rests on is a sentence, not a figure. §10 approves no
     // metric for it, and there is deliberately none to reach for.
