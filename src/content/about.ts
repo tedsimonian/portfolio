@@ -119,7 +119,7 @@ export type ClosingParagraph = {
 }
 
 export type AboutContent = {
-  /** The page's one h1. Carries the name and the place, both interpolated. */
+  /** The page's one h1. Carries the name, interpolated. No place — see below. */
   readonly heading: Claim<'ted'>
   /** The opening paragraph, set as the standfirst. */
   readonly lead: Claim<'ted'>
@@ -136,9 +136,10 @@ export type AboutContent = {
 export const about: AboutContent = {
   // No location here, and that is a decision rather than an omission: Ted is
   // "moving a lot", so the About page is deliberately agnostic about where he
-  // lives. `profile.location` is still correct and still rendered elsewhere —
-  // this page just stops repeating it, which is the only way a place name
-  // cannot go stale on it. Do not put it back.
+  // lives. This page went first (#15); issue #35 took the place name off the
+  // hero eyebrow and the site description too, and deleted `profile.location`
+  // outright, so there is now no current place name anywhere on the site and
+  // nothing left to interpolate. Do not put one back.
   //
   // The heading also carries the taking-things-apart instinct on its own now,
   // because the software line below no longer does.

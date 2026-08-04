@@ -46,7 +46,7 @@ import { CAREER_ANCHOR } from '@/content/work'
 const EYEBROW_SEPARATOR = ' · '
 
 export type Hero = {
-  /** Name, place, and how he works. Derived — see below. */
+  /** Name and how he works. No place name. Derived — see below. */
   readonly eyebrow: string
   /**
    * A `Claim`, not a heading, and not a `Paragraph`. Not a `Paragraph` for the
@@ -68,13 +68,18 @@ export type Hero = {
 }
 
 export const hero: Hero = {
-  // Assembled from `profile` rather than typed out, so the §21 location
-  // correction cannot come apart from the one in the metadata and the footer.
-  eyebrow: [
-    profile.name,
-    profile.location.display,
-    ...(profile.worksRemotely ? ['remote'] : []),
-  ].join(EYEBROW_SEPARATOR),
+  // Assembled from `profile` rather than typed out, so the §21 identity
+  // corrections cannot come apart from the ones in the metadata and the footer.
+  //
+  // Two segments, not the three #8 settled: issue #35 removed the place name
+  // from the eyebrow and from the site description together, on the grounds that
+  // Ted is moving a lot and a stale place name is worse than a missing one. That
+  // is a change to copy Ted settled himself, so it is called out here rather
+  // than left to look like a refactor. "Remote" stays and is not a location —
+  // it is a permanent fact about how he works.
+  eyebrow: [profile.name, ...(profile.worksRemotely ? ['remote'] : [])].join(
+    EYEBROW_SEPARATOR,
+  ),
   headline: fromTed(
     'Full-stack engineer, AI agent wrangler, and professional casual gamer.',
   ),
