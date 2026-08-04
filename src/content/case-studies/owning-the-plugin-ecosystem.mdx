@@ -4,6 +4,9 @@
 {/* Every figure below is a <Metric /> reference into the approved table, and */}
 {/* every one is on the list case-studies.ts gives this study. That is enforced, */}
 {/* not conventional: the component throws at build time on anything else. */}
+{/* A quantity spelled as a word is a figure too, and it walks straight past */}
+{/* the component: this body asserted a flat count where the table approves a */}
+{/* floor, five times, until check-content.mjs part 7 was taught to read words. */}
 {/* The prose develops the LinkedIn bullets and adds no new checkable specific */}
 {/* about the role. §10 is the ceiling; the retrospective is context for */}
 {/* understanding the work and never a source, so a sentence only that file */}
@@ -25,11 +28,11 @@ That list is the study. It is not a title I was given and it is not a promotion 
 
 The unit of ownership was a surface area rather than a product, and that changes what planning, review and release have to become.
 
-A product team can hold its product in its head. Ten of them cannot be held that way by anybody. The Figma plugin and the After Effects plugin share a purpose and almost nothing else: different platform APIs, different distribution, different review queues run by companies I do not work for, different release rhythms. What counts as a bug in one of them is frequently a platform constraint in another.
+A product team can hold its product in its head. An ecosystem of them cannot be held that way by anybody. The Figma plugin and the After Effects plugin share a purpose and almost nothing else: different platform APIs, different distribution, different review queues run by companies I do not work for, different release rhythms. What counts as a bug in one of them is frequently a platform constraint in another.
 
 There are two ways that goes wrong, and they pull in opposite directions.
 
-The first is drift. Ten plugins, each individually reasonable, solving the same problem four different ways, so that fixing it once fixes it once. Nobody decides to build an ecosystem like that. It is what you get by default when the same decision is made ten times by whoever is nearest.
+The first is drift. Plugin after plugin, each individually reasonable, solving the same problem four different ways, so that fixing it once fixes it once. Nobody decides to build an ecosystem like that. It is what you get by default when the same decision is made once per surface by whoever is nearest.
 
 The second is the bottleneck. Route everything through one person and the ecosystem stays coherent right up until it is a queue. The team was small, so there was no stage after me to hand review and release to, which meant the queue was never hypothetical.
 
@@ -59,7 +62,7 @@ The second is quieter and I like it more. Export failures used to arrive as supp
 
 <Movement of="cost" />
 
-Breadth costs depth, and I paid it deliberately. Ten surfaces means never being the deepest engineer on any single one of them. On any given day somebody out there knows the Figma plugin API better than I do, and they should, because it is all they do. What breadth buys is that no surface is orphaned. What it costs is that no surface gets the person who has thought about nothing else for two years.
+Breadth costs depth, and I paid it deliberately. <Metric metric="pluginSurfaces" quote="count" /> surfaces means never being the deepest engineer on any single one of them. On any given day somebody out there knows the Figma plugin API better than I do, and they should, because it is all they do. What breadth buys is that no surface is orphaned. What it costs is that no surface gets the person who has thought about nothing else for two years.
 
 The bottleneck was not theoretical either. Every review and every release through one person is a queue with one server, and I worked remotely from South Korea, so the queue had a timezone in it. Some of that is answerable with process and some of it is just being awake, and I am not going to pretend the process part covered all of it.
 
@@ -75,4 +78,4 @@ The Figma Motion work is the one place I can point at what all of this did to th
 
 I am wary of claiming those as mine alone. A plugin at that scale has a lot of hands near it, and product numbers move for reasons nobody in engineering gets to see. What I will claim is the loop that made a response that fast possible in the first place.
 
-That loop is the part worth taking somewhere else. Roadmap, architecture, review and release want to be held together, and holding them together is why <Metric metric="pluginSurfaces" quote="count" /> surfaces read as one ecosystem instead of ten products sharing a logo. It does not scale past a certain team size, and it should not. The job of holding it is to write enough of it down that it stops needing to be held.
+That loop is the part worth taking somewhere else. Roadmap, architecture, review and release want to be held together, and holding them together is why <Metric metric="pluginSurfaces" quote="count" /> surfaces read as one ecosystem instead of that many products sharing a logo. It does not scale past a certain team size, and it should not. The job of holding it is to write enough of it down that it stops needing to be held.

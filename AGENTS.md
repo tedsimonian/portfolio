@@ -27,8 +27,10 @@ Six LinkedIn bullets cannot literally supply a page of prose, so the working rul
 No new number, system, date, count, version, ticket, tool or person.
 Method, reasoning and cost carry no independent check, which is what makes them safe to write and also means only Ted can confirm they are true, so list them for him rather than settling them yourself.
 
-A figure spelled out in words ("four percent") is still a figure and evades `<Metric />` entirely, which no check catches.
+A figure spelled out in words ("four percent") is still a figure and evades `<Metric />` entirely.
 Reference the table instead, so a change to §10 cannot leave a sentence behind.
+`check-content.mjs` part 7 now fails a case-study body that spells an approved figure out, and `SPELLED_FIGURES` there carries how each one reads in words, so a ninth metric has to say how it would be spelled before the check will pass.
+The rule was written here first and the prose broke it anyway, which is why it is enforced rather than restated.
 
 ## The hexagon
 
