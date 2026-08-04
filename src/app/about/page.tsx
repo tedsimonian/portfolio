@@ -8,7 +8,9 @@ import {
   education,
   formatYearRange,
   profile,
+  routeDescriptions,
 } from '@/content'
+import { pageMetadata } from '@/lib/site'
 import portrait from '@/images/ted-portrait.png'
 
 /**
@@ -32,9 +34,11 @@ import portrait from '@/images/ted-portrait.png'
  * that, and a second pulsing thing next to a page of reading is noise.
  */
 
-export const metadata: Metadata = {
-  title: 'About',
-}
+export const metadata: Metadata = pageMetadata({
+  path: '/about',
+  title: about.title,
+  description: routeDescriptions.about,
+})
 
 /**
  * `mailto:` hands off to a mail client, so a new tab for it only leaves an

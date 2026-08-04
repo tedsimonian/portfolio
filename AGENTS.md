@@ -67,6 +67,16 @@ Ted removed `/play` and its captured board on 2026-08-04 (#14 shipped it, then w
 No game code has ever entered this bundle (#13) and no game data does now.
 If a board ever comes back, `git log -- src/content/wildermarch-board.ts` has the capture recipe and the history of `scripts/check-content.mjs` has the check that held it to the game's own spectator redaction; a board somebody drew would be the worst thing this repository could ship.
 
+## Sharing cards
+
+The PNGs under `public/og/` are generated, not drawn.
+`pnpm og` builds the site, screenshots `/og/[card]` in a real browser and rewrites them together with `public/og/cards.json`; never hand-edit either, and re-run it after changing card copy or anything in `DESIGN_INPUTS` in `scripts/capture-og.mjs`.
+`check-content.mjs` part 11 fails when they have gone stale, which is the only thing keeping a committed image honest.
+Satori was measured and rejected, so there is no `opengraph-image.tsx`: `scripts/capture-og.mjs` carries the three reproductions and the argument.
+Ted picked the nameplate on obsidian on 2026-08-04 and the portrait treatment is not coming back; `src/lib/og-cards.ts` records that.
+
+The manifest route is `/og-manifest.json` and must never move under `/og`, where its own output file at `public/og/cards.json` served itself in its place and silently froze the freshness digest.
+
 ## Outbound links
 
 Open a URL in a browser before shipping it; a status code alone proves nothing.

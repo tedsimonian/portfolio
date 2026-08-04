@@ -10,9 +10,11 @@ import {
   caseStudies,
   caseStudyAttribution,
   caseStudyBySlug,
+  caseStudyHref,
   isCaseStudySlug,
   workPage,
 } from '@/content'
+import { pageMetadata } from '@/lib/site'
 
 /**
  * `/work/[slug]` — the case-study template, and the shape all four studies are
@@ -50,19 +52,18 @@ import {
  *
  * ## Where the OG image goes
  *
- * `generateMetadata` below assembles the whole card except the picture. The
- * metadata ticket has two ways in and neither of them touches anything else:
+ * `generateMetadata` below hands the study to `pageMetadata`, which assembles
+ * the whole card except the picture. Issue #17 wired everything around the
+ * picture and left the picture itself waiting on Ted's choice of treatment, so
+ * the seam is still open and is still only the absent `images`: no placeholder
+ * file, no unused field on `CaseStudy`, nothing to unpick first.
  *
- *   1. Drop an `opengraph-image.tsx` (or `.png`, or `.jpg`) **in this
- *      directory**. Next's file convention picks it up per generated slug and
- *      fills in `openGraph.images` and the Twitter card by itself, with no
- *      change to the code below. `generateStaticParams` already enumerates the
- *      four slugs, which is what that convention needs to render one per study.
- *   2. If the images end up as static files instead, add `images` to the
- *      `openGraph` object below and read the path off the study.
- *
- * The seam is deliberately *only* the absent `images`: no placeholder file, no
- * unused field on `CaseStudy`, nothing for that ticket to unpick first.
+ * There are two ways in. Dropping an `opengraph-image` file **in this
+ * directory** lets Next's file convention fill in the images per slug with no
+ * change to the code below, and `generateStaticParams` already enumerates the
+ * four slugs, which is what that convention needs. If the cards end up as
+ * static files instead, they arrive as one field on `pageMetadata`, in `site.ts`
+ * where the rest of the card is described.
  */
 
 /**
@@ -107,15 +108,12 @@ export async function generateMetadata({
 
   // The dek is the study's own one-sentence account of what it is about, which
   // is what a description is for. Nothing is written here.
-  return {
+  return pageMetadata({
+    path: caseStudyHref(study.slug),
     title: study.title,
     description: study.dek,
-    openGraph: {
-      title: study.title,
-      description: study.dek,
-      type: 'article',
-    },
-  }
+    type: 'article',
+  })
 }
 
 export default async function CaseStudyPage({

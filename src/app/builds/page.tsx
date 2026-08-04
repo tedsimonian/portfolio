@@ -7,7 +7,13 @@ import {
   CredibilityStrip,
   ProjectCard,
 } from '@/components/projects/ProjectCard'
-import { type Project, buildsPage, featuredProjects } from '@/content'
+import {
+  type Project,
+  buildsPage,
+  featuredProjects,
+  routeDescriptions,
+} from '@/content'
+import { pageMetadata } from '@/lib/site'
 
 /**
  * `/builds` — `design-decisions.md` §13's two tiers, and the first page to
@@ -52,9 +58,11 @@ import { type Project, buildsPage, featuredProjects } from '@/content'
  * this file.
  */
 
-export const metadata: Metadata = {
-  title: 'Builds',
-}
+export const metadata: Metadata = pageMetadata({
+  path: '/builds',
+  title: buildsPage.title,
+  description: routeDescriptions.builds,
+})
 
 /* --------------------------------------------------------------------------
    Tier 1 — full cards, with the writing beside them

@@ -4,7 +4,7 @@
  * The content layer's whole value is that it is a faithful decode of
  * `.wayfinder/assets/linkedin-experience.md` and stays inside
  * `design-decisions.md` §10's claim ceiling. Types enforce as much of that as
- * types can — see the doc block in `src/content/claims.ts` — but nine things
+ * types can — see the doc block in `src/content/claims.ts` — but eleven things
  * are beyond them, and this is where those are checked:
  *
  * 1. that every `fromLinkedIn()` string really is verbatim in the source file,
@@ -29,9 +29,14 @@
  *    some of them are missing from fonts that have the real one;
  * 9. that the seventeen motion values `src/lib/motion.ts` copies out of
  *    `styles/tailwind.css` §6 still say what §6 says, degrade included, since
- *    that pair was coupled in prose and by nothing else.
+ *    that pair was coupled in prose and by nothing else;
+ * 10. that `sitemap.ts` and the routes on disk still describe the same site, in
+ *    both directions, since a page missing from the sitemap fails silently and
+ *    a sitemap entry with no page behind it hands a crawler a 404;
+ * 11. that the committed sharing cards still say what the site says, since a
+ *    PNG is the one artifact here that cannot go stale loudly.
  *
- * A tenth part held the Wildermarch board capture to the shape of the game's
+ * A further part held the Wildermarch board capture to the shape of the game's
  * own spectator redaction. It went with `/play` on 2026-08-04, along with the
  * artifact it guarded: no board is committed here any more, so there is nothing
  * left for it to be right about. It sat between the eighth and the ninth, which
@@ -39,9 +44,10 @@
  * that puts a game board back on this site brings that check back with it — the
  * recipe is in the history of `src/content/wildermarch-board.ts`.
  *
- * The sixth and the ninth are not the content layer. They sit here because they
- * are the same kind of claim — a fact split across two files no compiler reads
- * both of — and a second script carrying them would be the worse answer.
+ * The sixth, the ninth, the tenth and the eleventh are not the content layer.
+ * They sit here because they are the same kind of claim — a fact split across two
+ * files no compiler reads both of — and a second script carrying them would be
+ * the worse answer.
  *
  * Deliberately textual: it reads the source a reviewer reads, not a compiled
  * artifact, so it needs no runner, no bundler and no dependencies.
@@ -56,7 +62,8 @@
  * `prettier.config.js`, which is CommonJS.
  */
 
-import { readFileSync, readdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import process from 'node:process'
 
@@ -1113,6 +1120,277 @@ check(
 for (const token of unmirrored) {
   console.log(`      declared in §6, mirrored nowhere: ${token}`)
 }
+/* -- 10. the sitemap covers the site ------------------------------------ */
+
+// A page missing from the sitemap fails silently and in the one direction that
+// matters: the site builds, the page works, nobody links to it and search never
+// hears about it. Nothing in the type system connects a file appearing under
+// `src/app` to a line appearing in `sitemap.ts`, so this is where the two are
+// held together.
+//
+// Both directions are checked. A route on disk must be in the sitemap or in the
+// exclusion list below, and every static path the sitemap lists must be a route
+// that exists, since a URL offered to a crawler that answers 404 is worse than
+// no URL at all.
+//
+// The case studies are not listed on either side. `sitemap.ts` maps them off
+// `caseStudies`, which is the point, so what is checked there is that it still
+// does rather than which four came out.
+
+const APP_DIR = 'src/app'
+const SITEMAP_MODULE = join(APP_DIR, 'sitemap.ts')
+
+/**
+ * Routes that exist and are deliberately not in the sitemap, each with the
+ * reason it is out.
+ *
+ * Here rather than in `sitemap.ts` because it is an input to this check and has
+ * no consumer in the app: a list the shipped code never reads is a list that
+ * belongs to the tooling. `sitemap.ts` carries the argument in prose.
+ */
+const SITEMAP_EXCLUSIONS = {
+  '/styleguide': 'internal design reference, noindex, linked from nothing',
+  '/og/[card]': 'the sharing cards are captured from it, noindex',
+}
+
+/** The one dynamic route, and what it expands to. A second one is a decision. */
+const DYNAMIC_ROUTE = '/work/[slug]'
+
+/** Every route with a page, as the URL a reader would type. */
+function routesOnDisk() {
+  return readdirSync(APP_DIR, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name === 'page.tsx')
+    .map((entry) => {
+      const segments = entry.parentPath
+        .slice(APP_DIR.length)
+        .split('/')
+        // Route groups organize files and never appear in a URL.
+        .filter((segment) => segment && !segment.startsWith('('))
+      return `/${segments.join('/')}`
+    })
+}
+
+const caseStudySlugs = [
+  ...read(join(CONTENT_DIR, 'case-studies.ts')).matchAll(
+    /^\s*slug: '(.+)',$/gm,
+  ),
+].map(([, slug]) => slug)
+
+check(
+  caseStudySlugs.length > 0,
+  `${caseStudySlugs.length} case-study slugs read off the content layer`,
+)
+
+const sitemapModule = read(SITEMAP_MODULE)
+
+const staticPathsBlock =
+  sitemapModule.match(/const STATIC_PATHS = \[([\s\S]*?)\] as const/)?.[1] ?? ''
+
+const sitemapPaths = [...staticPathsBlock.matchAll(/'(.+?)'/g)].map(
+  ([, path]) => path,
+)
+
+check(
+  sitemapPaths.length > 0,
+  `${sitemapPaths.length} static paths read out of ${SITEMAP_MODULE}`,
+)
+
+check(
+  /caseStudies\.map\(\(study\) => caseStudyHref\(study\.slug\)\)/.test(
+    sitemapModule,
+  ),
+  'the sitemap derives the case studies rather than listing them',
+)
+
+const expected = routesOnDisk().flatMap((route) =>
+  route === DYNAMIC_ROUTE
+    ? caseStudySlugs.map((slug) => `/work/${slug}`)
+    : [route],
+)
+
+const unlistedRoutes = expected.filter(
+  (route) =>
+    !sitemapPaths.includes(route) &&
+    !(route in SITEMAP_EXCLUSIONS) &&
+    !caseStudySlugs.some((slug) => route === `/work/${slug}`),
+)
+check(
+  unlistedRoutes.length === 0,
+  `all ${expected.length} routes are in the sitemap or excluded on purpose`,
+)
+for (const route of unlistedRoutes) console.log(`      unlisted: ${route}`)
+
+const unreachable = sitemapPaths.filter((path) => !expected.includes(path))
+check(
+  unreachable.length === 0,
+  'every static path in the sitemap is a route that exists',
+)
+for (const path of unreachable) console.log(`      no such route: ${path}`)
+
+const contradicted = sitemapPaths.filter((path) => path in SITEMAP_EXCLUSIONS)
+check(
+  contradicted.length === 0,
+  'no path is both listed in the sitemap and excluded from it',
+)
+for (const path of contradicted) console.log(`      contradicted: ${path}`)
+
+const staleExclusions = Object.keys(SITEMAP_EXCLUSIONS).filter(
+  (path) => !expected.includes(path),
+)
+check(
+  staleExclusions.length === 0,
+  'every excluded path is still a route that exists',
+)
+for (const path of staleExclusions) console.log(`      gone: ${path}`)
+
+/* -- 11. the sharing cards are still what they say they are -------------- */
+
+// The cards are PNGs captured from a real browser and committed, which buys the
+// site full fidelity to its own design and costs it the one thing a generated
+// image cannot have: a picture cannot go stale loudly. Reword a headline and the
+// page changes, the card does not, and the two disagree in the one place nobody
+// looks, which is somebody else's Slack.
+//
+// So this is where the pictures are held to the words. Four properties:
+//
+//   • every card the app declares has a PNG, and every PNG belongs to a card;
+//   • every PNG is exactly the size the card was declared at, read out of the
+//     file rather than trusted;
+//   • every string the manifest says a card renders is still present in
+//     `src/content`, which is what fails when copy moves on without a recapture;
+//   • the design the cards were drawn with has not moved either.
+//
+// The last two are different kinds of check on purpose. Copy is compared string
+// by string, so an unrelated edit somewhere in the content layer does not cry
+// wolf; the design is a single digest over four files, because a token, a font,
+// the hexagon or the card's own layout changing makes every card stale at once
+// and there is no finer honest granularity.
+
+const OG_DIR = 'public/og'
+const OG_MANIFEST = join(OG_DIR, 'cards.json')
+const CARD_MODULE = 'src/lib/og-cards.ts'
+
+/**
+ * The same four files `scripts/capture-og.mjs` digests. Restated here rather
+ * than imported because that script starts a browser on import, and a check that
+ * builds the site to read a constant is not a check anybody would run.
+ *
+ * Both lists being literal is what makes the last assertion below worth having:
+ * it fails when they stop agreeing.
+ */
+const DESIGN_INPUTS = [
+  'src/styles/tailwind.css',
+  'src/styles/fonts.ts',
+  'src/lib/hex.ts',
+  'src/components/SharingCard.tsx',
+]
+
+const manifest = JSON.parse(read(OG_MANIFEST))
+const cardFiles = readdirSync(OG_DIR).filter((file) => file.endsWith('.png'))
+
+check(
+  manifest.cards.length > 0 && cardFiles.length === manifest.cards.length,
+  `${manifest.cards.length} cards declared, ${cardFiles.length} pictures committed`,
+)
+
+/**
+ * A PNG's own idea of its size: the IHDR chunk is fixed at byte 16, big-endian.
+ *
+ * Read out of the bytes rather than taken from an image library, so this check
+ * keeps the no-dependencies property the rest of the file has.
+ */
+function pngSize(path) {
+  const bytes = readFileSync(path)
+  return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) }
+}
+
+for (const card of manifest.cards) {
+  const file = join(OG_DIR, `${card.id}.png`)
+  const size = existsSync(file) ? pngSize(file) : null
+  check(
+    size?.width === manifest.width && size?.height === manifest.height,
+    `${card.id}.png is ${manifest.width}x${manifest.height}` +
+      (size ? ` (${size.width}x${size.height})` : ' (missing)'),
+  )
+}
+
+const orphans = cardFiles.filter(
+  (file) => !manifest.cards.some((card) => `${card.id}.png` === file),
+)
+check(
+  orphans.length === 0,
+  'no picture belongs to a card that no longer exists',
+)
+for (const file of orphans) console.log(`      orphan: ${file}`)
+
+// The haystack a card's words have to still be found in.
+//
+// Two sources, because a card draws on both. The content layer is where the
+// copy lives; the vault is where the one derived string on a card comes from,
+// since a case study's eyebrow carries `Nov 2024 – Aug 2026` and the vault
+// records exactly that as what the site renders for the entry. Neither is this
+// codebase asserting something about itself: both are the files a reviewer
+// reads.
+//
+// `${profile.name}` is resolved first, from `profile.ts` rather than typed out
+// here, because several descriptions interpolate it and the shipped string is
+// what the picture shows.
+const NAME_INTERPOLATION = '${profile.name}'
+
+const profileName = read(join(CONTENT_DIR, 'profile.ts')).match(
+  /name: '(.+?)'/,
+)?.[1]
+
+const cardHaystack = `${contentData}\n${vaultSource}`.replaceAll(
+  NAME_INTERPOLATION,
+  profileName ?? NAME_INTERPOLATION,
+)
+
+check(
+  Boolean(profileName),
+  `the name the cards interpolate reads out of profile.ts (${show(profileName)})`,
+)
+
+/** Assembled here rather than quoted from anywhere, so nothing to compare to. */
+const DERIVED_FIELDS = ['id', 'path']
+
+for (const card of manifest.cards) {
+  for (const [field, value] of Object.entries(card)) {
+    if (DERIVED_FIELDS.includes(field)) continue
+
+    // Split on the site's own join separator: an eyebrow is two facts from two
+    // places joined at render, so the whole of it is in no single file while
+    // each half is. Every segment has to be found, not just the longest.
+    const missing = value
+      .split(VAULT_SEPARATOR)
+      .filter((segment) => !cardHaystack.includes(segment))
+
+    check(
+      missing.length === 0,
+      `${card.id}.${field} is still what the site says`,
+    )
+    for (const segment of missing) {
+      console.log(`      stale: ${show(segment)}, re-run \`pnpm og\``)
+    }
+  }
+}
+
+const design = createHash('sha256')
+for (const file of DESIGN_INPUTS) design.update(read(file))
+check(
+  manifest.design === design.digest('hex'),
+  'the cards were drawn with the design the repository has now',
+)
+
+check(
+  DESIGN_INPUTS.every((file) => read('scripts/capture-og.mjs').includes(file)),
+  `the capture script digests the same ${DESIGN_INPUTS.length} design inputs`,
+)
+
+check(
+  read(CARD_MODULE).includes('caseStudies.map'),
+  'the card list derives the case studies rather than listing them',
+)
 
 console.log()
 if (failures.length > 0) {
