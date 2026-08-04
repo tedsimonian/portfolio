@@ -37,6 +37,13 @@ The motif's geometry exists twice, on purpose, and neither copy is the odd one o
 The lattice belongs to the second of those too: the cell transform, the gutter, the framing viewBox and the axial-to-lattice conversion are all in `hex.ts`, so a component that draws an arrangement of tiles positions them rather than deriving where they go.
 Read §5's header before touching either, and add to one of those two rather than writing the hexagon's arithmetic a third time.
 
+## Motion
+
+The motion tokens also exist twice, but here one copy owns and the other mirrors.
+`src/styles/tailwind.css` §6 owns all seventeen, easings included, and §9 owns the reduced-motion degrade; `src/lib/motion.ts` restates them in seconds and bezier arrays because `motion` cannot read a custom property.
+Change the stylesheet first and the module second, and never put a literal duration, easing or distance in an animation.
+`pnpm check:content` part 10 holds the pair equal in both directions, degrade included, so editing either file alone fails; that part's own doc block carries the argument for where ownership sits.
+
 ## Site content
 
 All site copy lives in `src/content/`, never inside a component.

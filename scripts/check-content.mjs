@@ -4,7 +4,7 @@
  * The content layer's whole value is that it is a faithful decode of
  * `.wayfinder/assets/linkedin-experience.md` and stays inside
  * `design-decisions.md` §10's claim ceiling. Types enforce as much of that as
- * types can — see the doc block in `src/content/claims.ts` — but nine things
+ * types can — see the doc block in `src/content/claims.ts` — but ten things
  * are beyond them, and this is where those are checked:
  *
  * 1. that every `fromLinkedIn()` string really is verbatim in the source file,
@@ -29,11 +29,14 @@
  *    some of them are missing from fonts that have the real one;
  * 9. that `/play`'s Wildermarch board is still the capture it claims to be —
  *    machine-written, filed by its own coordinates, and carrying the spectator
- *    redaction's signature rather than a hand-edited board.
+ *    redaction's signature rather than a hand-edited board;
+ * 10. that the seventeen motion values `src/lib/motion.ts` copies out of
+ *    `styles/tailwind.css` §6 still say what §6 says, degrade included, since
+ *    that pair was coupled in prose and by nothing else.
  *
- * The sixth is not the content layer. It sits here because it is the same kind
- * of claim — a fact split across two files no compiler reads both of — and a
- * second script carrying one assertion would be the worse answer.
+ * The sixth and the tenth are not the content layer. They sit here because they
+ * are the same kind of claim — a fact split across two files no compiler reads
+ * both of — and a second script carrying them would be the worse answer.
  *
  * Deliberately textual: it reads the source a reviewer reads, not a compiled
  * artifact, so it needs no runner, no bundler and no dependencies.
@@ -52,20 +55,23 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import process from 'node:process'
 
-// The real function the pages will call, and the real deny list they are held
-// to, imported rather than reimplemented or transcribed, so this checks the
-// shipped arithmetic against the shipped exclusions rather than second copies
-// of either that could drift. Node strips the types; neither module imports
-// anything, so nothing else has to resolve. The independent oracle every one of
-// these is held to is the vault itself, decoded below, which comes from
-// LinkedIn rather than from this codebase.
+// The real function the pages will call, the real deny list they are held to,
+// and the real motion numbers the components animate on, imported rather than
+// reimplemented or transcribed, so this checks the shipped values rather than
+// second copies of them that could drift. Node strips the types; none of these
+// modules imports anything, so nothing else has to resolve. Each is held to an
+// oracle outside itself: the vault for parts 1 to 5, decoded below and coming
+// from LinkedIn rather than from this codebase, and the stylesheet for parts 6
+// and 10.
 import { EXCLUDED_CLAIMS } from '../src/content/claims.ts'
 import { durationOf } from '../src/content/period.ts'
+import { motionTokens, reducedMotionTokens } from '../src/lib/motion.ts'
 
 const VAULT = '.wayfinder/assets/linkedin-experience.md'
 const CONTENT_DIR = 'src/content'
 const STYLESHEET = 'src/styles/tailwind.css'
 const HEX_MODULE = 'src/lib/hex.ts'
+const MOTION_MODULE = 'src/lib/motion.ts'
 
 /** §10 approves exactly this many metrics. A ninth is a decision, not a typo. */
 const APPROVED_METRIC_COUNT = 8
@@ -226,6 +232,127 @@ const MIRRORED_HEX_VALUES = [
     ts: /const HEX_MAX_RADIUS_REM = ([\d.]+)/g,
   },
 ]
+
+/**
+ * Who owns a motion value, and why the answer is the same for all of them.
+ *
+ * The tokens exist twice: as custom properties in §6 of the stylesheet, and as
+ * numbers in `src/lib/motion.ts`, because `motion` cannot read a custom
+ * property. §6 owns every one of them and the module is the mirror throughout.
+ *
+ * Splitting ownership by kind was the live alternative — let the module own the
+ * easings, on the grounds that a bezier is four numbers and `cubic-bezier()` is
+ * only a spelling of them, while the stylesheet keeps the durations, which are
+ * natural in milliseconds. It was not taken, for three reasons. The
+ * reduced-motion degrade in §9 is a design decision that exists in CSS and
+ * nowhere else, and it reaches durations, staggers and distances alike, so the
+ * file that owns the degrade has to own what degrades. The tokens have
+ * consumers that never touch `motion` — every `animate-*` utility, every hover
+ * transition — and the easings have four of those in §6 already. And a rule
+ * that changes by kind is one more thing to hold in mind at the moment of
+ * editing, which is exactly the moment this check exists to protect. One rule:
+ * change the stylesheet, then the module. The hexagon in part 6 lands the same
+ * way, but on its own argument rather than by precedent — there the module
+ * derives from a radius and only two copied values exist at all.
+ *
+ * Ownership is a rule about where to edit first, not about what is checked: the
+ * assertions below are equalities, so editing either file alone fails.
+ *
+ * `scale` is what the module's value is multiplied by to reach the
+ * stylesheet's: the module is in seconds because that is what `motion`'s
+ * `duration` wants, and the stylesheet is in milliseconds because that is what
+ * CSS wants. Neither is wrong and neither gets converted to suit the other.
+ */
+const MS_PER_SECOND = 1000
+
+const MIRRORED_MOTION_NUMBERS = [
+  {
+    token: '--duration-instant',
+    unit: 'ms',
+    scale: MS_PER_SECOND,
+    path: 'duration.instant',
+  },
+  {
+    token: '--duration-quick',
+    unit: 'ms',
+    scale: MS_PER_SECOND,
+    path: 'duration.quick',
+  },
+  {
+    token: '--duration-base',
+    unit: 'ms',
+    scale: MS_PER_SECOND,
+    path: 'duration.base',
+  },
+  {
+    token: '--duration-slow',
+    unit: 'ms',
+    scale: MS_PER_SECOND,
+    path: 'duration.slow',
+  },
+  {
+    token: '--duration-reveal',
+    unit: 'ms',
+    scale: MS_PER_SECOND,
+    path: 'duration.reveal',
+  },
+  {
+    token: '--stagger-tile',
+    unit: 'ms',
+    scale: MS_PER_SECOND,
+    path: 'stagger.tile',
+  },
+  {
+    token: '--stagger-row',
+    unit: 'ms',
+    scale: MS_PER_SECOND,
+    path: 'stagger.row',
+  },
+  {
+    token: '--stagger-line',
+    unit: 'ms',
+    scale: MS_PER_SECOND,
+    path: 'stagger.line',
+  },
+  { token: '--lift-tile', unit: 'px', scale: 1, path: 'distance.liftTile' },
+  { token: '--lift-card', unit: 'px', scale: 1, path: 'distance.liftCard' },
+  { token: '--rise-reveal', unit: 'px', scale: 1, path: 'distance.riseReveal' },
+  {
+    token: '--drift-amplitude',
+    unit: 'px',
+    scale: 1,
+    path: 'distance.driftAmplitude',
+  },
+  { token: '--scale-in', unit: '', scale: 1, path: 'distance.scaleIn' },
+]
+
+/** The same, for the four values that are a bezier rather than a magnitude. */
+const MIRRORED_MOTION_EASINGS = [
+  { token: '--ease-quest', path: 'ease.quest' },
+  { token: '--ease-lift', path: 'ease.lift' },
+  { token: '--ease-settle', path: 'ease.settle' },
+  { token: '--ease-exit', path: 'ease.exit' },
+]
+
+/**
+ * `--duration-drift` and `--duration-glow` are in §6 with no row here on
+ * purpose. They time the two idle loops, which §9 cancels outright rather than
+ * degrading, and which `motion` never drives — so the module has no number for
+ * either, and giving it one would invite somebody to run them.
+ */
+const IDLE_LOOP_DURATIONS = ['--duration-drift', '--duration-glow']
+
+/** The boundary between what §6 declares and what §9 overrides. */
+const REDUCED_MOTION_AT_RULE = '@media (prefers-reduced-motion: reduce)'
+
+/**
+ * How far two sides of a converted pair may differ and still be the same value.
+ *
+ * Multiplying seconds by a thousand is not exact — 0.055 × 1000 is
+ * 55.00000000000001 — so this absorbs that, nine orders of magnitude below the
+ * smallest difference anyone could author in milliseconds or pixels.
+ */
+const MOTION_EPSILON = 1e-9
 
 const failures = []
 
@@ -919,6 +1046,175 @@ check(
   boardModule.includes("from '@/content/wildermarch-board.json'"),
   'the board module reads the capture rather than restating it',
 )
+
+/* -- 10. the motion tokens say the same thing in both languages ----------- */
+
+// Seventeen values are copied from §6 of the stylesheet into `src/lib/motion.ts`
+// by hand. Which file owns them, and why the mirror is total rather than split
+// by kind, is argued on MIRRORED_MOTION_NUMBERS above; what follows only holds
+// the two sides equal, in both directions.
+//
+// Until this part existed the coupling was recorded in prose — the module's own
+// doc block asking whoever changed one value to change the other. Nothing
+// failed when they drifted and nothing would have: the module has no consumer
+// yet, so there is not even an animation that would visibly go wrong.
+//
+// §9's degrade is the second half of the same copy, checked in the same pass.
+// `reducedMotionTokens` claims to match §9 "exactly", which is the same prose
+// coupling one file further on, so a token §9 leaves alone has to be one the
+// module's degrade leaves alone too. An override added on either side and not
+// the other fails here.
+
+const stylesheetSections = stylesheet.split(REDUCED_MOTION_AT_RULE)
+check(
+  stylesheetSections.length === 2,
+  `${STYLESHEET} carries one reduced-motion block, which is what separates §6's declarations from §9's overrides`,
+)
+const [declaredSection, degradeSection] =
+  stylesheetSections.length === 2 ? stylesheetSections : ['', '']
+
+/** Every `--token: value;` in one slice of the stylesheet, as its value text. */
+function declarationsOf(source, token) {
+  return [...source.matchAll(new RegExp(`${token}:\\s*([^;]+);`, 'g'))].map(
+    ([, value]) => collapseWhitespace(value),
+  )
+}
+
+/** A declared value as a number, in the unit the token is declared in. */
+function magnitude(text, unit) {
+  const declared = new RegExp(`^(-?[\\d.]+)${unit}$`).exec(text)
+  return declared ? Number(declared[1]) : NaN
+}
+
+/** One motion value out of a token set, by the path the table names it with. */
+function at(tokens, path) {
+  const [group, key] = path.split('.')
+  return tokens[group][key]
+}
+
+const nearlyEqual = (one, other) => Math.abs(one - other) < MOTION_EPSILON
+
+const mirrored = [...MIRRORED_MOTION_NUMBERS, ...MIRRORED_MOTION_EASINGS]
+
+// A pattern that has stopped matching means the stylesheet was reformatted or a
+// token renamed, not that the two files agree — the same trap part 6 guards
+// against, and the reason the count is established before any value is read.
+const undeclared = mirrored.filter(
+  ({ token }) => declarationsOf(declaredSection, token).length !== 1,
+)
+check(
+  undeclared.length === 0,
+  `all ${mirrored.length} mirrored tokens are declared exactly once ahead of §9`,
+)
+for (const { token } of undeclared) {
+  console.log(`      not declared once: ${token}`)
+}
+
+/** What §6 declares, in the stylesheet's units, so §9 can resolve an alias. */
+const declaredValue = new Map()
+
+for (const { token, unit, scale, path } of MIRRORED_MOTION_NUMBERS) {
+  const [text] = declarationsOf(declaredSection, token)
+  if (text === undefined) continue
+
+  const declared = magnitude(text, unit)
+  declaredValue.set(token, declared)
+  const restated = at(motionTokens, path)
+  check(
+    nearlyEqual(declared, restated * scale),
+    `${token} is ${text} in ${STYLESHEET} and ${restated} in ${MOTION_MODULE}'s ${path}`,
+  )
+}
+
+/** `cubic-bezier(a, b, c, d)` once its declaration is on a single line. */
+const CUBIC_BEZIER =
+  /^cubic-bezier\(\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\)$/
+
+for (const { token, path } of MIRRORED_MOTION_EASINGS) {
+  const [text] = declarationsOf(declaredSection, token)
+  if (text === undefined) continue
+
+  // Four control points either side and no conversion between them, so this is
+  // the one comparison here that is exact rather than tolerant.
+  const points = CUBIC_BEZIER.exec(text)?.slice(1).map(Number) ?? []
+  const restated = at(motionTokens, path)
+  check(
+    points.length === restated.length &&
+      points.every((point, index) => point === restated[index]),
+    `${token} is ${text} in ${STYLESHEET} and [${restated}] in ${MOTION_MODULE}'s ${path}`,
+  )
+}
+
+/** The number §9 leaves a token at: its own, an alias's, or §6's if untouched. */
+function degradedValue(token, unit) {
+  const overrides = declarationsOf(degradeSection, token)
+  if (overrides.length === 0) return declaredValue.get(token)
+  if (overrides.length > 1) return NaN
+
+  // One level of indirection, which is all §9 uses: it points the two long
+  // durations at --duration-instant rather than restating 90ms twice.
+  const alias = /^var\((--[a-z-]+)\)$/.exec(overrides[0])
+  return alias ? declaredValue.get(alias[1]) : magnitude(overrides[0], unit)
+}
+
+for (const { token, unit, scale, path } of MIRRORED_MOTION_NUMBERS) {
+  const [override] = declarationsOf(degradeSection, token)
+  const degraded = at(reducedMotionTokens, path)
+  check(
+    nearlyEqual(degradedValue(token, unit), degraded * scale),
+    `${token} degrades to ${override ?? '(unchanged)'} in ${STYLESHEET} §9 and to ${degraded} in ${MOTION_MODULE}`,
+  )
+}
+
+for (const { token, path } of MIRRORED_MOTION_EASINGS) {
+  const overridden = declarationsOf(degradeSection, token).length > 0
+  const restated = at(motionTokens, path)
+  const degraded = at(reducedMotionTokens, path)
+  check(
+    !overridden &&
+      degraded.length === restated.length &&
+      degraded.every((point, index) => point === restated[index]),
+    `${token} sits outside the degrade in both files: §9 leaves it alone and so does ${MOTION_MODULE}`,
+  )
+}
+
+// Both completeness directions, so a value added to one file cannot be a value
+// the table quietly stops covering.
+const coveredPaths = mirrored.map(({ path }) => path).sort()
+const modulePaths = Object.entries(motionTokens)
+  .flatMap(([group, values]) =>
+    Object.keys(values).map((key) => `${group}.${key}`),
+  )
+  .sort()
+check(
+  coveredPaths.join() === modulePaths.join(),
+  `the table covers all ${modulePaths.length} values ${MOTION_MODULE} exports, and only those`,
+)
+for (const path of modulePaths.filter((one) => !coveredPaths.includes(one))) {
+  console.log(`      in the module, not in the table: ${path}`)
+}
+for (const path of coveredPaths.filter((one) => !modulePaths.includes(one))) {
+  console.log(`      in the table, not in the module: ${path}`)
+}
+
+// The other way round, over the three token families that carry a prefix worth
+// sweeping. The five distances have no shared prefix — `--lift-tile` and
+// `--scale-in` are not one family — so they are covered by the table alone.
+const declaredFamilies = [
+  ...declaredSection.matchAll(/^\s*(--(?:duration|stagger|ease)-[a-z-]+):/gm),
+].map(([, token]) => token)
+const unmirrored = declaredFamilies.filter(
+  (token) =>
+    !IDLE_LOOP_DURATIONS.includes(token) &&
+    !mirrored.some((row) => row.token === token),
+)
+check(
+  unmirrored.length === 0,
+  `every duration, stagger and easing §6 declares is mirrored in ${MOTION_MODULE} or is one of the ${IDLE_LOOP_DURATIONS.length} idle loops`,
+)
+for (const token of unmirrored) {
+  console.log(`      declared in §6, mirrored nowhere: ${token}`)
+}
 
 console.log()
 if (failures.length > 0) {

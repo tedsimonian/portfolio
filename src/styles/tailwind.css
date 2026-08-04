@@ -395,6 +395,11 @@
    6. Motion — named primitives. Nothing animated anywhere in this codebase
    should carry a literal duration, easing or distance; take them from here.
    The reduced-motion contract in §9 only works because of that.
+
+   This section owns them. `src/lib/motion.ts` mirrors seventeen of them for
+   `motion`, which can't read a custom property, so a change starts here and
+   lands there second — `pnpm check:content` part 10 fails if the two disagree,
+   §9's overrides included.
    -------------------------------------------------------------------------- */
 
 @theme static {
@@ -673,6 +678,9 @@
        get for free because only the travel token is zeroed
 
    Unlayered on purpose: it must outrank the `animate-*` utilities.
+
+   `src/lib/motion.ts` carries this degrade a second time, for JS-driven
+   animation; an override added or removed here alone fails `pnpm check:content`.
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
