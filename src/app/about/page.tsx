@@ -14,10 +14,14 @@ import portrait from '@/images/ted-portrait.png'
 /**
  * The origin arc, landing in the present — design-decisions.md §17.
  *
- * Every word, every date and the patent title come from `@/content/about` and
+ * Every word, every date and the demo's URL come from `@/content/about` and
  * `@/content/roles`; this file arranges them and writes no sentence of its own.
  * That is the content layer's rule, and this is the page it exists for: an
- * About page is where a stale location or a retyped credential hides best.
+ * About page is where a stale fact or a retyped credential hides best.
+ *
+ * There is deliberately no place name on it. Ted expects to move, so the page
+ * is agnostic about where he lives — `about.ts` has the note, and `profile`
+ * still holds the location for the pages that do render it.
  *
  * The portrait is hex-clipped and glowing rather than framed, because it is the
  * same portrait at the centre of the board on the landing page — the magenta it
