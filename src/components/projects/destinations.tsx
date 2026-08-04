@@ -88,34 +88,3 @@ export function ProjectLink({
     </Link>
   )
 }
-
-/**
- * Every destination on one line, as a full-width card sets them.
- *
- * Renders nothing at all when there are none, which is the state CargoSprout and
- * the LottieFiles plugin repositories are actually in — an empty row would leave
- * a card with unexplained space at the bottom.
- */
-export function DestinationRow({
-  project,
-  className,
-}: {
-  project: Project
-  className?: string
-}) {
-  const destinations = destinationsOf(project)
-  if (destinations.length === 0) return null
-
-  return (
-    <ul className={clsx('flex flex-wrap gap-x-6 gap-y-2', className)}>
-      {destinations.map((destination) => (
-        <li key={destination.href}>
-          <ProjectLink
-            destination={destination}
-            className="text-small font-medium text-accent hover:text-accent-hover"
-          />
-        </li>
-      ))}
-    </ul>
-  )
-}

@@ -19,6 +19,17 @@ import { type CaseStudySlug } from '@/content/case-studies'
  * §18 rules the visuals: designed hex-motif abstractions, no screenshots. So
  * there is no image field here, and there is deliberately nothing to add one
  * from — employer UI is not ours to publish.
+ *
+ * **No em dashes in the strings below**, which is why two of them read slightly
+ * differently from the public artifact they were decoded from: Ted's standing
+ * rule bans the character in shipped copy, and these are shipped copy. The
+ * comments are held to the file's own house style instead, which is why they
+ * still have them. Restoring a dash to a claim is a regression, not a fidelity
+ * fix.
+ *
+ * `description` and `pullQuote` are carried but not currently rendered. Issue #6
+ * chose a card that has no room for them at a third of the container; they are
+ * the strongest writing on either project and issue #12 owns where they land.
  */
 
 export type ProjectTier =
@@ -90,7 +101,7 @@ export const projects: readonly Project[] = [
     ],
     stack: ['TypeScript', 'Claude Code', 'Telegram', 'Local dashboard'],
     pullQuote: fromPublicArtifact(
-      "if it can be a rule, it's a rule — AI only judges what rules can't",
+      "if it can be a rule, it's a rule - AI only judges what rules can't",
     ),
     links: [
       {
@@ -112,7 +123,7 @@ export const projects: readonly Project[] = [
         'Face-down tile exploration, an economy of gold, wood, food and ore, dungeon raids, sabotage cards, and secret win conditions: each player is dealt 2 of 8 and can only win through their own.',
       ),
       fromPublicArtifact(
-        'The rules engine is a pure TypeScript package with no dependencies and no I/O — deterministic state, action and seed in, new state and events out — so the same code runs the live game, the headless balance simulator and the replays.',
+        'The rules engine is a pure TypeScript package with no dependencies and no I/O: deterministic state, action and seed in, new state and events out. The same code runs the live game, the headless balance simulator and the replays.',
       ),
     ],
     stack: ['TypeScript', 'SpacetimeDB', 'React 19', 'PixiJS', 'Vercel'],

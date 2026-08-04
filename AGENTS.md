@@ -21,6 +21,12 @@ The approved metrics and the do-not-use list are `.wayfinder/assets/design-decis
 `.wayfinder/assets/lottiefiles-retrospective.md` is far richer than what may be published and is context only, never a source to quote.
 Ted's phone number appears nowhere, not on the site and not in the résumé (§21).
 
+## The hexagon
+
+The motif's geometry exists twice, on purpose, and neither copy is the odd one out.
+`src/styles/tailwind.css` §5 holds it as CSS custom properties, for anything the browser lays out; `src/lib/hex.ts` holds it as viewBox constants, for anything drawn as SVG.
+Read §5's header before touching either, and add to one of those two rather than writing the hexagon's arithmetic a third time.
+
 ## Site content
 
 All site copy lives in `src/content/`, never inside a component.

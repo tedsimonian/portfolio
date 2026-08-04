@@ -3,22 +3,27 @@ import { ProjectLink, destinationsOf } from '@/components/projects/destinations'
 import { type Project, credibilityProjects } from '@/content/projects'
 
 /**
- * Treatment A — **schematic**.
+ * The project card — `design-decisions.md` §18 and issue #6.
  *
- * The answer this one gives to "what goes where a screenshot would have gone":
- * a diagram of the project's own shape, composed by hand, one per project.
+ * §18 rules out screenshots, so the card has to answer "what goes where a
+ * screenshot would have gone" some other way. The answer chosen, out of three
+ * built and compared on the real content, is a diagram of the project's own
+ * shape, composed by hand, one per project.
  *
  * Each motif is that project's topology and nothing else. The plugin ecosystem
  * is a hub with surfaces around it and more past the frame. Equity Agent is a
  * chain that narrows left to right through an argument to a single verdict.
  * Wildermarch is a map part-explored, its frontier still face-down. A reader who
  * never looks twice still comes away with three different silhouettes, which is
- * what the ticket asks for and what a tinted texture cannot do.
+ * what a tinted texture over three cards cannot do.
  *
- * The cost is honest and worth stating: a motif is authored, so a fourth
- * featured project is a design task rather than a data entry, and the card is a
- * doorway rather than the story — at gallery width the descriptions in
- * `projects.ts` do not fit, so they are left to the case study.
+ * **Two costs, both known and both accepted when this was chosen.** A motif is
+ * authored, so a fourth featured project is a design task rather than a data
+ * entry. And at a third of the container the card is a doorway rather than the
+ * story: `description` and `pullQuote` do not fit and are left to the case
+ * study. Both fields are still carried in `projects.ts` and are the strongest
+ * writing on either project, so #12 should decide deliberately where they land
+ * rather than assume they were dropped.
  *
  * No copy is written here. Names, taglines, stacks and link labels all come from
  * `content/projects.ts`, and a case study is labelled with its own title.
@@ -33,6 +38,8 @@ import { type Project, credibilityProjects } from '@/content/projects'
 
    All three occupy the same five columns and two rows, so the panels frame
    identically and the only thing that differs between three cards is the shape.
+   A fourth featured project needs a motif written here; §13 fixes tier 1 at
+   exactly these three, so that is a bounded cost rather than an open one.
    -------------------------------------------------------------------------- */
 
 const HUB_AND_SURFACES: HexMotif = [
@@ -125,13 +132,7 @@ const PANEL_FIELD_RADIUS = '0.8rem'
    Cards
    -------------------------------------------------------------------------- */
 
-function MotifPanel({
-  motif,
-  fieldRadius,
-}: {
-  motif?: HexMotif
-  fieldRadius: string
-}) {
+function MotifPanel({ motif }: { motif?: HexMotif }) {
   return (
     <div className="relative aspect-video bg-surface-sunken">
       {/* The field is faded from a wrapper, never in place: `hex-field` owns
@@ -147,7 +148,7 @@ function MotifPanel({
       >
         <div
           className="absolute inset-0 hex-field text-rule"
-          style={{ '--hex-field-r': fieldRadius } as React.CSSProperties}
+          style={{ '--hex-field-r': PANEL_FIELD_RADIUS } as React.CSSProperties}
         />
       </div>
       {motif ? (
@@ -159,16 +160,13 @@ function MotifPanel({
   )
 }
 
-export function SchematicCard({ project }: { project: Project }) {
+export function ProjectCard({ project }: { project: Project }) {
   const destinations = destinationsOf(project)
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-lg border border-rule bg-surface shadow-paper transition duration-(--duration-base) ease-quest hover:-translate-y-(--lift-card) hover:shadow-paper-lift">
       <div className="border-b border-rule">
-        <MotifPanel
-          motif={MOTIFS[project.id]}
-          fieldRadius={PANEL_FIELD_RADIUS}
-        />
+        <MotifPanel motif={MOTIFS[project.id]} />
       </div>
 
       <div className="flex flex-1 flex-col p-6">
@@ -208,7 +206,7 @@ export function SchematicCard({ project }: { project: Project }) {
   )
 }
 
-export function SchematicCredibilityStrip() {
+export function CredibilityStrip() {
   return (
     <ul className="divide-y divide-rule border-y border-rule">
       {credibilityProjects.map((project) => {

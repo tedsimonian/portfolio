@@ -45,19 +45,6 @@ export const HEX_STEP_Y = HEX_HEIGHT
 /** One tile's own box, centred on the origin so a `translate()` is its position. */
 export const HEX_VIEW_BOX = `${-HEX_RADIUS} ${-HEX_HEIGHT / 2} ${HEX_WIDTH} ${HEX_HEIGHT}`
 
-/**
- * The six neighbour directions of a flat-top hexagon, clockwise from the top,
- * in (column, row) lattice units.
- */
-export const HEX_NEIGHBOURS: ReadonlyArray<readonly [number, number]> = [
-  [0, -1],
-  [1, -0.5],
-  [1, 0.5],
-  [0, 1],
-  [-1, 0.5],
-  [-1, -0.5],
-]
-
 /** Clockwise from the top-left vertex. */
 const VERTICES: ReadonlyArray<readonly [number, number]> = [
   [-HEX_RADIUS / 2, -HEX_HEIGHT / 2],
