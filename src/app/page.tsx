@@ -4,17 +4,16 @@ import clsx from 'clsx'
 import { Container } from '@/components/Container'
 import { HexBoard } from '@/components/HexBoard'
 import { MetricProse } from '@/components/MetricProse'
+import { Section } from '@/components/Section'
 import { GitHubIcon, LinkedInIcon } from '@/components/SocialIcons'
+import { TimelineRow } from '@/components/TimelineRow'
 import {
   type CaseStudy,
   type ContactLink,
-  type LandingSection,
-  type TimelineEntry,
   caseStudies,
+  caseStudyHref,
   condensedTimeline,
   contactLink,
-  durationOf,
-  formatPeriod,
   hero,
   impactStrip,
   landingSections,
@@ -46,44 +45,8 @@ import {
  * motion, and it degrades at the token layer like everything else.
  */
 
-/* --------------------------------------------------------------------------
-   Section furniture — reference-notes.md §1: headings small and calm, "see
-   all" quiet and on the heading's own line rather than a button underneath.
-   -------------------------------------------------------------------------- */
-
 /** A reading measure for prose, inside a container that is wider than one. */
 const MEASURE = 'max-w-2xl'
-
-function Section({
-  section,
-  id,
-  children,
-}: {
-  section: LandingSection
-  id?: string
-  children: React.ReactNode
-}) {
-  return (
-    <section id={id} className="mt-16 sm:mt-24">
-      <Container>
-        <div className="flex items-baseline justify-between gap-6 border-t border-rule pt-6">
-          <h2 className="font-mono text-label text-ink-faint uppercase">
-            {section.heading}
-          </h2>
-          {section.seeAll ? (
-            <Link
-              href={section.seeAll.href}
-              className="shrink-0 text-small font-medium text-accent transition-colors duration-(--duration-quick) ease-quest hover:text-accent-hover"
-            >
-              {section.seeAll.label}
-            </Link>
-          ) : null}
-        </div>
-        <div className="mt-8">{children}</div>
-      </Container>
-    </section>
-  )
-}
 
 /* --------------------------------------------------------------------------
    Hero
@@ -125,7 +88,7 @@ function Hero() {
 
 function ImpactStrip() {
   return (
-    <Section section={{ heading: impactStrip.heading }}>
+    <Section heading={impactStrip.heading}>
       <div className={clsx(MEASURE, 'space-y-6')}>
         {impactStrip.paragraphs.map((paragraph, index) => (
           <MetricProse
@@ -143,34 +106,9 @@ function ImpactStrip() {
    Condensed timeline
    -------------------------------------------------------------------------- */
 
-/**
- * One dated row. A `TimelineEntry` is a discriminated union so that a career
- * break cannot be rendered as a job by accident — here that shows up as the
- * break leading with LinkedIn's own "Career break" label instead of an
- * employer, which is the whole reason §11 keeps it visible.
- */
-function TimelineRow({ entry }: { entry: TimelineEntry }) {
-  const context =
-    entry.kind === 'role'
-      ? entry.organization
-      : `${entry.label} · ${entry.location}`
-
-  return (
-    <li className="flex flex-col gap-1 border-b border-rule py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
-      <p className="text-ink">
-        <span className="font-medium">{entry.title}</span>
-        <span className="text-ink-muted"> · {context}</span>
-      </p>
-      <p className="shrink-0 font-mono tnum text-micro text-ink-faint">
-        {formatPeriod(entry.period)} · {durationOf(entry.period)}
-      </p>
-    </li>
-  )
-}
-
 function Timeline() {
   return (
-    <Section section={landingSections.timeline}>
+    <Section {...landingSections.timeline}>
       <ul className="border-t border-rule">
         {condensedTimeline.map((entry) => (
           <TimelineRow key={entry.id} entry={entry} />
@@ -194,7 +132,7 @@ function FeaturedCase({ study }: { study: CaseStudy }) {
   return (
     <li>
       <Link
-        href={`/work/${study.slug}`}
+        href={caseStudyHref(study.slug)}
         // `edge` at rest, because the outline is the only thing marking the
         // card as a control, and `accent` rather than `brand` on hover: the
         // board pairs `brand` with a thicker stroke so the indicator gains
@@ -211,7 +149,7 @@ function FeaturedCase({ study }: { study: CaseStudy }) {
 
 function Featured() {
   return (
-    <Section section={landingSections.featured}>
+    <Section {...landingSections.featured}>
       <ul className="grid gap-4 sm:grid-cols-2">
         {caseStudies.map((study) => (
           <FeaturedCase key={study.slug} study={study} />
@@ -254,7 +192,7 @@ function Contact() {
   const email = contactLink('email')
 
   return (
-    <Section section={landingSections.contact} id="contact">
+    <Section {...landingSections.contact} id="contact">
       <div className={MEASURE}>
         {/* The address itself, and the largest thing in the block — §19 wants
             it visible as plain text, so the mailto is a convenience on top of

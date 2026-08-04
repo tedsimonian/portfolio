@@ -350,6 +350,21 @@ export const condensedTimeline: readonly TimelineEntry[] = timeline.filter(
       : entry.tier === 'detailed',
 )
 
+/**
+ * What `/work` renders in full: every detailed role, and **every** break.
+ *
+ * Deliberately not `condensedTimeline` with a different name. The two agree on
+ * today's data and disagree on intent: the strip above is a recent-roles
+ * summary, so it only carries a break that one of its own roles accounts for,
+ * while `/work` is the complete record and a break it dropped would be the hole
+ * §11 refuses to leave. A break dated outside the detailed span belongs on one
+ * of these lists and not the other, so they are separate filters rather than
+ * one shared constant that would have to pick.
+ */
+export const detailedTimeline: readonly TimelineEntry[] = timeline.filter(
+  (entry) => entry.kind === 'break' || entry.tier === 'detailed',
+)
+
 /** The pre-2019 entries, which §11 collapses into a compact list. */
 export const compactRoles: readonly Role[] = timeline.filter(
   (entry): entry is RoleOf => entry.kind === 'role' && entry.tier === 'compact',

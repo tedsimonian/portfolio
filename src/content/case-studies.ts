@@ -4,7 +4,8 @@ import {
   fromPublicArtifact,
   fromTed,
 } from '@/content/claims'
-import { type RoleId } from '@/content/roles'
+import { formatPeriod } from '@/content/period'
+import { type RoleId, roleById } from '@/content/roles'
 
 /**
  * The case-study index — `design-decisions.md` §9, which fixes the set at
@@ -154,4 +155,108 @@ export function caseStudyBySlug(slug: CaseStudySlug): CaseStudy {
   const study = caseStudies.find((candidate) => candidate.slug === slug)
   if (!study) throw new Error(`No case study is defined for "${slug}".`)
   return study
+}
+
+/**
+ * Whether a string off the wire is one of the four slugs.
+ *
+ * `caseStudyBySlug` throws, which is right for a call the codebase controls and
+ * wrong for a URL segment a stranger typed. A route reaches for this first and
+ * renders a 404 on `false`, so a mistyped URL is a missing page rather than a
+ * server error.
+ */
+export function isCaseStudySlug(value: string): value is CaseStudySlug {
+  return caseStudies.some((study) => study.slug === value)
+}
+
+/**
+ * Where and when a study's work happened — `LottieFiles · Nov 2024 – Aug 2026`
+ * — or `null`.
+ *
+ * `null` for Wildermarch, which is Ted's own project and belongs to no employer.
+ * A row or a page header with no attribution line is the honest rendering of
+ * that; the alternative is inventing a label like "personal project", which is
+ * copy, which would have to be authorized, and which a title that is already a
+ * proper noun communicates anyway.
+ *
+ * Here rather than in a page because both surfaces that link to a study print
+ * it — `/work`'s index and the study's own header — and two copies of one
+ * separator is how a site ends up punctuating the same fact two ways.
+ */
+export function caseStudyAttribution(study: CaseStudy): string | null {
+  if (!study.roleId) return null
+  const role = roleById(study.roleId)
+  return `${role.organization} · ${formatPeriod(role.period)}`
+}
+
+/* --------------------------------------------------------------------------
+   The shape every study is written in
+   -------------------------------------------------------------------------- */
+
+/** One part of the argument a case study makes, in the order it is made. */
+export type MovementId =
+  'context' | 'constraint' | 'decision' | 'cost' | 'result'
+
+export type Movement = {
+  readonly id: MovementId
+  /** The `h2` the template prints. A label, not a claim. */
+  readonly heading: string
+}
+
+/**
+ * The five-part shape `reference-notes.md` gives a case study: context, then
+ * the constraint, then what was decided, then what it cost, then what it
+ * returned.
+ *
+ * **The order is the argument.** A study that opens with the outcome is a
+ * results slide; one that names the constraint before the situation asks the
+ * reader to hold a problem they have no reason to care about yet. So the order
+ * is data here rather than a convention in a style guide, the template prints
+ * the headings from this array instead of the body supplying its own, and
+ * `pnpm check:content` fails any body that skips a movement, repeats one, or
+ * puts them out of order.
+ *
+ * A tuple, so the count is part of the type: a sixth movement is a decision
+ * about how the writing works, taken here, not something a body can introduce
+ * by inventing a heading.
+ *
+ * The headings are the shape's own words, flattened to labels. They are
+ * deliberately plain — the reader is a paragraph away from the writing at all
+ * times, and a heading with an opinion in it competes with the paragraph under
+ * it.
+ *
+ * Module-local, reached through `movementById` below. Nothing outside this file
+ * wants the list itself yet, and an export with no consumer is surface that
+ * looks load-bearing without being it. Export it the day a page needs to
+ * enumerate the shape, such as a contents rail down the side of a study.
+ */
+const caseStudyMovements = [
+  { id: 'context', heading: 'Context' },
+  { id: 'constraint', heading: 'The constraint' },
+  { id: 'decision', heading: 'What was decided' },
+  { id: 'cost', heading: 'What it cost' },
+  { id: 'result', heading: 'What it returned' },
+] as const satisfies readonly Movement[]
+
+/**
+ * A movement and where it falls in the shape, one-based.
+ *
+ * The position is returned rather than left to the caller to count, because the
+ * template prints it: on a page long enough to need scrolling, the number is
+ * how a reader knows which part of the argument they are in. Deriving it from
+ * this array is what keeps it from being typed into a heading and going stale
+ * the first time the shape changes.
+ *
+ * Throws on an unknown id, matching `caseStudyBySlug`. MDX is the one surface
+ * in the repo TypeScript does not check, so this is the check.
+ */
+export function movementById(id: MovementId): {
+  readonly movement: Movement
+  readonly position: number
+} {
+  const index = caseStudyMovements.findIndex((candidate) => candidate.id === id)
+  if (index < 0) {
+    throw new Error(`No case-study movement is defined for "${id}".`)
+  }
+  return { movement: caseStudyMovements[index], position: index + 1 }
 }
