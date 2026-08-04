@@ -4,7 +4,7 @@
  * The content layer's whole value is that it is a faithful decode of
  * `.wayfinder/assets/linkedin-experience.md` and stays inside
  * `design-decisions.md` §10's claim ceiling. Types enforce as much of that as
- * types can — see the doc block in `src/content/claims.ts` — but eleven things
+ * types can — see the doc block in `src/content/claims.ts` — but twelve things
  * are beyond them, and this is where those are checked:
  *
  * 1. that every `fromLinkedIn()` string really is verbatim in the source file,
@@ -35,7 +35,10 @@
  *    both directions, since a page missing from the sitemap fails silently and
  *    a sitemap entry with no page behind it hands a crawler a 404;
  * 11. that the committed sharing cards still say what the site says, since a
- *    PNG is the one artifact here that cannot go stale loudly.
+ *    PNG is the one artifact here that cannot go stale loudly;
+ * 12. that every `fromLiveSite()` claim still says what the pin below says it
+ *    says, since that source has no vault behind it and a pin is the strongest
+ *    honest substitute.
  *
  * A further part held the Wildermarch board capture to the shape of the game's
  * own spectator redaction. It went with `/play` on 2026-08-04, along with the
@@ -49,6 +52,12 @@
  * They sit here because they are the same kind of claim — a fact split across two
  * files no compiler reads both of — and a second script carrying them would be
  * the worse answer.
+ *
+ * The twelfth *is* the content layer and belongs beside the first five by
+ * subject, but it is written last. Slotting it in after the fifth would push six
+ * parts down a number each and rewrite every cross-reference between them, to
+ * relocate forty lines. This file already chose once to explain a number rather
+ * than renumber around it, which is the same choice again.
  *
  * Deliberately textual: it reads the source a reviewer reads, not a compiled
  * artifact, so it needs no runner, no bundler and no dependencies.
@@ -231,6 +240,42 @@ const NORMALIZED_DECODES = [
     vault: 'Senior Full Stack Engineer — Plugins Team',
     shipped: 'Senior Full Stack Engineer - Plugins Team',
     reason: "Ted's writing rule bars the em dash from anything the site ships",
+  },
+]
+
+/**
+ * Every claim read off a third party's live website, pinned.
+ *
+ * The other sources have a vaulted file behind them, so a claim can be compared
+ * to its origin on every run. This one cannot: `classedup.com` belongs to
+ * somebody else and can reposition again next year with nothing in this
+ * repository changing, which is exactly what already happened once and is what
+ * `fromLiveSite()` exists to stop pretending otherwise about.
+ *
+ * **So this pins rather than compares, and the difference is worth being blunt
+ * about.** Part 1 proves a LinkedIn claim is true to its source. Part 12 proves
+ * only that nobody has quietly edited a sentence, a URL or a date since somebody
+ * last opened the page — both halves are here and both are in `projects.ts`, so
+ * editing either alone fails. Whether the page still says this is a question no
+ * check that runs offline can answer, and `docs/verification.md` is where the
+ * answer gets written down when a person opens it again.
+ *
+ * The pin deliberately does not expire on a calendar. A gate whose verdict
+ * changes while nothing changes is a gate people learn to ignore.
+ *
+ * One entry. A second live-site claim is a second entry and a second decision,
+ * never a loosened rule that lets a class of them through.
+ */
+const LIVE_SITE_CLAIMS = [
+  {
+    entry: 'classed-up',
+    url: 'https://www.classedup.com/',
+    readOn: '4 Aug 2026',
+    title: 'Music Theory Practice & Ear Training | Classed Up',
+    shipped:
+      'A music theory practice and ear training app for iPad and Mac: quizzes, note and chord trainers, a metronome and a tuner, and packages mapped to the RCM and Faber syllabus.',
+    reason:
+      'the rescued blurb described the lessons platform this product stopped being',
   },
 ]
 
@@ -1522,6 +1567,103 @@ check(
   read(CARD_MODULE).includes('caseStudies.map'),
   'the card list derives the case studies rather than listing them',
 )
+
+/* -- 12. the live-site claims are still what they were pinned as ---------- */
+
+// Four values per claim, and all four have to survive together: the sentence,
+// the page it was read off, the date it was read and the title that page had.
+// A sentence edited without a re-read is the failure this catches, and it is the
+// likeliest one — the words are the part somebody has a reason to touch.
+
+/**
+ * A `fromLiveSite()` argument as its value, whether it was written as a literal
+ * or as a constant.
+ *
+ * `projects.ts` shares one constant between the link's `href` and the reading's
+ * `url` so the two cannot disagree, which is the better guarantee and leaves
+ * this file an identifier to resolve. Returns `undefined` when neither form
+ * matches, so an unresolvable argument fails loudly rather than comparing
+ * nothing.
+ */
+function resolveLiteral(token, source) {
+  const literal = token.match(/^(['"])([\s\S]*)\1$/)
+  if (literal) return literal[2].replace(/\\(['"])/g, '$1')
+
+  const constant = source.match(
+    new RegExp(`\\b${escapeRegExp(token)} = (['"])([\\s\\S]*?)\\1`),
+  )
+  return constant ? constant[2].replace(/\\(['"])/g, '$1') : undefined
+}
+
+// Every call in the data, on part 1's reasoning and with part 1's lookbehind:
+// the declaration in `claims.ts` is not a call site, and the doc mentions of it
+// went with the comments.
+const liveSiteCallSites = (
+  contentData.match(/(?<!function )fromLiveSite\(/g) ?? []
+).length
+
+const liveSiteCalls = [
+  ...contentData.matchAll(
+    /fromLiveSite\(\s*(['"])([\s\S]*?)\1,\s*\{([\s\S]*?)\}\s*,?\s*\)/g,
+  ),
+].map(([, , text, reading]) => ({
+  text: text.replace(/\\(['"])/g, '$1'),
+  ...Object.fromEntries(
+    ['url', 'readOn', 'title'].map((field) => [
+      field,
+      resolveLiteral(
+        reading.match(new RegExp(`${field}: (.+?),$`, 'm'))?.[1] ?? '',
+        contentData,
+      ),
+    ]),
+  ),
+}))
+
+// A call written some way this cannot read would otherwise pass by matching
+// nothing, the same trap part 1 guards, and a count that drifts from the pin
+// means either an unpinned claim shipped or a pin outlived its call site.
+check(
+  liveSiteCalls.length === liveSiteCallSites,
+  `${liveSiteCalls.length} of ${liveSiteCallSites} fromLiveSite() calls are readable`,
+)
+check(
+  liveSiteCallSites === LIVE_SITE_CLAIMS.length,
+  `${liveSiteCallSites} fromLiveSite() call(s), ${LIVE_SITE_CLAIMS.length} pinned`,
+)
+
+for (const pinned of LIVE_SITE_CLAIMS) {
+  const shipped = liveSiteCalls.find((call) => call.text === pinned.shipped)
+
+  check(
+    Boolean(shipped),
+    `${pinned.entry}: the shipped blurb is the one pinned here (${pinned.reason})`,
+  )
+  if (!shipped) continue
+
+  for (const field of ['url', 'readOn', 'title']) {
+    check(
+      shipped[field] === pinned[field],
+      `${pinned.entry}.${field} is ${show(pinned[field])}, shipped ${show(shipped[field])}`,
+    )
+  }
+
+  // And the reader arrives where the blurb came from. `projects.ts` shares one
+  // constant between the two so they cannot disagree; this is what fails if
+  // somebody unpicks that and inlines one of them.
+  const entrySource = contentData.match(
+    new RegExp(`id: '${escapeRegExp(pinned.entry)}',[\\s\\S]*?\\n  \\},`),
+  )?.[0]
+
+  const linked = resolveLiteral(
+    entrySource?.match(/href: (.+?),$/m)?.[1] ?? '',
+    contentData,
+  )
+
+  check(
+    linked === pinned.url,
+    `${pinned.entry} links ${show(linked)}, the blurb was read off ${show(pinned.url)}`,
+  )
+}
 
 console.log()
 if (failures.length > 0) {

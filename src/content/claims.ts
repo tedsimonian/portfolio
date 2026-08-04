@@ -46,6 +46,8 @@ export type ClaimSource =
   | 'ted'
   /** From a public artifact of Ted's — a repo README, or the prior site. */
   | 'public'
+  /** Read off a third party's live website, on a recorded date. */
+  | 'live-site'
 
 declare const CLAIM_SOURCE: unique symbol
 
@@ -76,9 +78,9 @@ export function fromLinkedIn(verbatim: string): Claim<'linkedin'> {
  * settled on issue #8.
  *
  * Cite the section or the ticket at the call site. This is the widest of the
- * three sources and the one an unsupported claim would most plausibly hide in,
- * so a `fromTed()` with nothing pointing at where it came from is the thing to
- * stop on in review.
+ * three sources that speak to Ted's record, and the one an unsupported claim
+ * would most plausibly hide in, so a `fromTed()` with nothing pointing at where
+ * it came from is the thing to stop on in review.
  */
 export function fromTed(text: string): Claim<'ted'> {
   return text as Claim<'ted'>
@@ -92,6 +94,77 @@ export function fromTed(text: string): Claim<'ted'> {
  */
 export function fromPublicArtifact(text: string): Claim<'public'> {
   return text as Claim<'public'>
+}
+
+/**
+ * Where a live-site claim was read, so the claim can be re-read rather than
+ * merely believed.
+ *
+ * Required by `fromLiveSite()` rather than written beside it as a comment,
+ * because the whole reason this source exists is that the artifact behind it
+ * moves. A comment nobody has to write is a comment somebody will not write.
+ */
+export type SiteReading = {
+  /** The page that was opened. The same page the site links a reader to. */
+  readonly url: string
+  /**
+   * The date it was last opened in a browser and read.
+   *
+   * Spelled the way the vault spells a date rather than as `2026-08-04`, and
+   * that is not a style preference: an ISO date is a ten-character run of digits
+   * and hyphens, which is the shape §21's phone-number scan in
+   * `check-content.mjs` part 5 looks for. The scan is right to be crude and is
+   * not the thing to relax over a date format.
+   */
+  readonly readOn: string
+  /**
+   * The page's own `<title>` on that date.
+   *
+   * A cheap tripwire, and the reason this field is worth its bytes: confirming
+   * the claim means opening the page and reading it, but noticing that the
+   * page is no longer *about* the same thing takes one line of output. A
+   * repositioned site changes its title first.
+   */
+  readonly title: string
+}
+
+/**
+ * Read off a third party's live website on a recorded date.
+ *
+ * **This is the fourth source, and it is a decision rather than a convenience.**
+ * The three above it share a property this one cannot have: their artifacts are
+ * fixed. `linkedin-experience.md` and `original-site-copy.md` are vaulted files
+ * that do not change unless somebody changes them in this repository, so a claim
+ * can be held to them mechanically and forever. A company's live homepage is not
+ * that. It can reposition next year without anybody here editing a line, and no
+ * check that runs in this repository can notice.
+ *
+ * So the honest thing was to stop calling such a claim `fromPublicArtifact()`.
+ * Classed Up moved from a general lessons platform to music theory practice
+ * after `original-site-copy.md` was captured, which left the shipped blurb
+ * describing a product the link no longer reaches. Ted's call on 2026-08-04 was
+ * to rewrite the blurb and keep the link. The rewrite is not in any vault and
+ * never will be, and wrapping it in `fromPublicArtifact()` would have asserted a
+ * provenance it does not have — the one lie `claims.ts` says the mechanism is
+ * built to make visible in a diff.
+ *
+ * What replaces the vault guarantee is a pin plus a date. `scripts/check-content.mjs`
+ * part 12 holds the text, the URL, the date and the title against a table that
+ * carries the same four values, so neither half moves alone; `docs/verification.md`
+ * is where the re-read is recorded when somebody opens the page again.
+ *
+ * **Never use this for Ted's own record.** It describes somebody else's product,
+ * not what Ted did to it.
+ */
+export function fromLiveSite(
+  text: string,
+  reading: SiteReading,
+): Claim<'live-site'> {
+  // Nothing renders the reading: it exists to be read at the call site and
+  // compared against the page it names. Naming it here is what keeps it a
+  // required argument rather than a comment somebody skips.
+  void reading
+  return text as Claim<'live-site'>
 }
 
 /* --------------------------------------------------------------------------
