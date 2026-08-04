@@ -34,7 +34,7 @@ Reference the table instead, so a change to §10 cannot leave a sentence behind.
 
 The motif's geometry exists twice, on purpose, and neither copy is the odd one out.
 `src/styles/tailwind.css` §5 holds it as CSS custom properties, for anything the browser lays out; `src/lib/hex.ts` holds it as viewBox constants, for anything drawn as SVG.
-The lattice belongs to the second of those too: the cell transform, the gutter, the framing viewBox and the axial-to-lattice conversion are all in `hex.ts`, so a component that draws an arrangement of tiles positions them rather than deriving where they go.
+The lattice belongs to the second of those too: the cell transform, the gutter and the framing viewBox are all in `hex.ts`, so a component that draws an arrangement of tiles positions them rather than deriving where they go.
 Read §5's header before touching either, and add to one of those two rather than writing the hexagon's arithmetic a third time.
 
 ## Motion
@@ -42,7 +42,7 @@ Read §5's header before touching either, and add to one of those two rather tha
 The motion tokens also exist twice, but here one copy owns and the other mirrors.
 `src/styles/tailwind.css` §6 owns all seventeen, easings included, and §9 owns the reduced-motion degrade; `src/lib/motion.ts` restates them in seconds and bezier arrays because `motion` cannot read a custom property.
 Change the stylesheet first and the module second, and never put a literal duration, easing or distance in an animation.
-`pnpm check:content` part 10 holds the pair equal in both directions, degrade included, so editing either file alone fails; that part's own doc block carries the argument for where ownership sits.
+`pnpm check:content` part 9 holds the pair equal in both directions, degrade included, so editing either file alone fails; that part's own doc block carries the argument for where ownership sits.
 
 ## Site content
 
@@ -60,12 +60,12 @@ Those four bodies are still lorem, so no page may send a reader to one: `CASE_ST
 Prettier's MDX parser is MDX v1 era and escapes the delimiters of a **multi-line** `{/* … */}` comment, leaving a file MDX 3 cannot parse.
 Write one comment per line in `.mdx`, or `pnpm format` and `pnpm build` will disagree.
 
-## The Wildermarch board
+## Wildermarch
 
-`/play` renders a real game, and it is the one piece of data here that was generated rather than decoded.
-`src/content/wildermarch-board.json` is a board captured from Wildermarch's own engine and put through the game's own spectator redaction, committed unedited; `src/content/wildermarch-board.ts` is the only module that reads it and carries the recipe for generating it again.
-Read that doc block before changing anything about the board, and never hand-edit the artifact: `check-content.mjs` part 9 holds it to the redaction's signature, and a board somebody drew would be the worst thing this repository could ship.
-Captured data is all that crosses over from the game, and no game code enters this bundle (#13).
+The game reaches this site as a link and nothing else.
+Ted removed `/play` and its captured board on 2026-08-04 (#14 shipped it, then was reversed), so the surviving route to the game is the demo link on the Wildermarch card on `/builds`, whose URL is `WILDERMARCH_DEMO` in `src/content/projects.ts` and is also what the case study and the About page use.
+No game code has ever entered this bundle (#13) and no game data does now.
+If a board ever comes back, `git log -- src/content/wildermarch-board.ts` has the capture recipe and the history of `scripts/check-content.mjs` has the check that held it to the game's own spectator redaction; a board somebody drew would be the worst thing this repository could ship.
 
 ## Outbound links
 
@@ -77,6 +77,7 @@ Its claim that `tedsimonian/equity-agent` is private is stale; that repository i
 ## Header navigation
 
 `src/components/Header.tsx` carries the routes that exist, in `boardTiles` order, and each new route's ticket adds its own link.
+The nav is the routes only: three of `boardTiles`' six destinations leave the site and none of them belongs here.
 The row no longer has a width to run out of: the nav wraps to its own line when it stops fitting beside the wordmark, so a fifth and sixth destination need no spacing decision.
 Check 320px anyway when you add one.
 

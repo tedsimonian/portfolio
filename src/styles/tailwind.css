@@ -398,7 +398,7 @@
 
    This section owns them. `src/lib/motion.ts` mirrors seventeen of them for
    `motion`, which can't read a custom property, so a change starts here and
-   lands there second — `pnpm check:content` part 10 fails if the two disagree,
+   lands there second — `pnpm check:content` part 9 fails if the two disagree,
    §9's overrides included.
    -------------------------------------------------------------------------- */
 

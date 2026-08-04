@@ -80,9 +80,18 @@ function NavLink({
 }) {
   // A section stays marked while the reader is inside it, so `/work` reads as
   // current on a case study at `/work/[slug]` rather than going dark the moment
-  // someone opens one. Every nav href is a section root, never `/`.
+  // someone opens one.
+  //
+  // The root is the one href that cannot go through that test: every path on
+  // this site is prefixed by `/`, so Home would come out current on every page
+  // and two links would be lit at once. It is spelled out here rather than left
+  // to the caller, because the trap belongs to the rule and not to the one link
+  // that happens to spring it.
   const pathname = usePathname()
-  const isActive = pathname === href || pathname.startsWith(`${href}/`)
+  const isActive =
+    href === '/'
+      ? pathname === href
+      : pathname === href || pathname.startsWith(`${href}/`)
 
   return (
     <Link
@@ -103,29 +112,32 @@ export function Header() {
       <Container>
         {/* Wrapping, rather than a breakpoint. A third destination made 288px
             the binding case and a tighter gap bought the row back; a fourth
-            spends that again, and there are two more routes still to land, so
-            the answer had to stop being an adjustment. The nav drops to its own
-            line exactly when it no longer fits beside the name — which is a
-            continuous function of the label widths rather than a width somebody
-            measured once, and it holds however many more destinations arrive.
+            spent that again, so the answer had to stop being an adjustment. The
+            row drops the nav to its own line exactly when it no longer fits
+            beside the left link — a continuous function of the label widths
+            rather than a width somebody measured once, which is why it survived
+            both of the changes since: a destination leaving the nav, and a
+            twelve-character name at the left becoming a four-character one.
             `justify-between` still puts the two apart on one line wherever
-            there is room for one. */}
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-          {/* `shrink-0` and `whitespace-nowrap`: the wordmark is a name, and a
-              name that wraps to two lines reads as a layout bug. */}
-          <Link
-            href="/"
-            className="shrink-0 text-small font-medium whitespace-nowrap text-ink"
-          >
-            Ted Simonian
-          </Link>
-          <nav className="flex items-center gap-3 text-small font-medium sm:gap-6">
-            {/* The routes that exist, in `boardTiles` order. The résumé and the
-                inbox are the two tiles that leave the site, and they belong to
-                the contact block rather than to a text nav. */}
+            there is room for one.
+
+            The type is set once here rather than on each half, so the two sides
+            of the row cannot end up at different sizes. */}
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 text-small font-medium">
+          {/* Home rather than the name: it repeated against the hero eyebrow
+              and against the About page, both of which say it better. It is a
+              `NavLink` like the three on the right, so exactly one link in this
+              header is lit at a time — see the root case in `NavLink` — and it
+              stays outside the `nav` on the left, where the row's
+              `justify-between` needs something to push against. */}
+          <NavLink href="/">Home</NavLink>
+          <nav className="flex items-center gap-3 sm:gap-6">
+            {/* The routes that exist, in `boardTiles` order. GitHub, the
+                résumé and the inbox are the three tiles that leave the site,
+                and they belong to the board and the contact block rather than
+                to a text nav. */}
             <NavLink href="/work">Work</NavLink>
             <NavLink href="/builds">Builds</NavLink>
-            <NavLink href="/play">Play</NavLink>
             <NavLink href="/about">About</NavLink>
             <ThemeToggle />
           </nav>

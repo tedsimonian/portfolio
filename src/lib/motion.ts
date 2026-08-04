@@ -11,7 +11,7 @@
  * number; if a value is missing, add it in both places.
  *
  * That last sentence used to be the whole of the coupling, and nothing enforced
- * it. `pnpm check:content` part 10 now holds the two files equal in both
+ * it. `pnpm check:content` part 9 now holds the two files equal in both
  * directions — the degrade below included — and carries the argument for why
  * ownership sits in the stylesheet rather than splitting by kind.
  */

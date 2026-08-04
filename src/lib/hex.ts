@@ -129,12 +129,12 @@ export const HEX_TILE_PATH = hexTilePath()
 /* --------------------------------------------------------------------------
    The lattice — where a drawn tile goes, as opposed to what it looks like.
 
-   Two consumers share it: `HexDiagram`, which draws authored motifs, and
-   `WildermarchBoard`, which draws a captured game board. Both needed the same
-   three things — the cell's transform, the gutter that keeps neighbouring
-   tiles apart, and the viewBox that frames the whole arrangement — and the
-   first of them had all three inline. They are here now because a second
-   caller would otherwise have made this file's opening claim false.
+   Three things a drawn arrangement needs: the cell's transform, the gutter
+   that keeps neighbouring tiles apart, and the viewBox that frames the whole
+   arrangement. `HexDiagram` had all three inline until a second caller arrived
+   and made this file's opening claim false; that caller has since gone, and
+   they stay here rather than moving back, because the claim is that the
+   hexagon's arithmetic is written once and this is where it is written.
    -------------------------------------------------------------------------- */
 
 /**
@@ -175,21 +175,4 @@ export function latticeViewBox(cells: readonly LatticeCell[]): string {
   const height = Math.max(...ys) + HEX_HEIGHT / 2 + STROKE_MARGIN - top
 
   return `${left} ${top} ${width} ${height}`
-}
-
-/**
- * Axial hex coordinates onto the lattice above.
- *
- * Wildermarch's engine stores a board as axial `q, r` on a **pointy-top** grid;
- * this site draws **flat-top** hexagons. Those are the same lattice rotated 30°,
- * not two different boards: the six axial neighbours of `q, r` land on the six
- * flat-top neighbours of `column, row` and on nothing else, so a board plotted
- * this way keeps every adjacency the game gave it. The rotation is the whole of
- * what changes, and it changes because the site's hexagons have a house angle.
- *
- * The half-row offset falls out of `q / 2` rather than being applied as a
- * correction, which is the same halves `LatticeCell` already speaks in.
- */
-export function axialToLattice(q: number, r: number): LatticeCell {
-  return { column: q, row: r + q / 2 }
 }
