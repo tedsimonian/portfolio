@@ -152,8 +152,8 @@ type LandingSection = {
 }
 
 /**
- * Headings for §7's last three sections — the condensed timeline, the featured
- * case studies, and contact.
+ * Headings for the two sections under the strip — the condensed timeline and
+ * the featured case studies.
  *
  * **These are the only strings on the landing page issue #8 did not settle.**
  * That session locked the hero, the strip and the six tiles and stopped there,
@@ -161,9 +161,10 @@ type LandingSection = {
  * labels rather than voice, which keeps them out of the way of the whole-site
  * copy pass issue #1 has waiting under "Not yet specified".
  *
- * There is no contact heading with a sentence under it: §19 wants the address
- * itself to be the prominent thing, and a line of framing above it would be the
- * loudest object in a block whose whole job is to hand over an email.
+ * There was a third, `contact`, and it went with the section it titled when
+ * §19's block moved into the footer on 4 Aug 2026. Its replacement is
+ * `footer.heading`, which is a lead-in to the same address on every page rather
+ * than a section title on this one.
  */
 export const landingSections = {
   timeline: {
@@ -181,9 +182,6 @@ export const landingSections = {
     // the reader has just scrolled past. `/work` is where they are read, not
     // where more of them appear.
     seeAll: { label: 'Read the case studies', href: '/work' },
-  },
-  contact: {
-    heading: 'Contact',
   },
 } as const satisfies Record<string, LandingSection>
 
