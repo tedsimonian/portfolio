@@ -50,6 +50,12 @@ import { type RoleId } from '@/content/roles'
  * move. §7's card grid hides a mismatched register; `/work` lists these as four
  * adjacent rows, where it does not.
  *
+ * A dek does not restate its own title, which renders on the line directly
+ * above it. Wildermarch can open on its subject because its title is a proper
+ * noun; the other three are descriptions, so their deks pick up where the
+ * heading leaves off. Keeping the halves either side of the colon near each
+ * other in length is the rest of that rhythm.
+ *
  * The LottieFiles deks also carry §8's hedge. Ted acted as technical lead
  * without holding the title, `roles.ts` renders the title he did hold on the
  * same scroll, and the site says what he did rather than naming a seniority he
@@ -87,7 +93,7 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: 'owning-the-plugin-ecosystem',
     title: 'Owning the plugin ecosystem',
     dek: fromTed(
-      'Acting technical lead for the plugins team at LottieFiles, where the unit of ownership was an entire surface area rather than one product: what planning, review and release have to become to survive that.',
+      'Acting technical lead for the plugins team at LottieFiles: what planning, review and release have to become when the unit of ownership is an entire surface area rather than one product.',
     ),
     // Figma Motion and the export validation system are beats inside this study
     // per §9, never the lead — §8 is explicit that Figma Motion is not the story
@@ -107,7 +113,7 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: 'after-effects-render-crisis',
     title: 'The After Effects render crisis',
     dek: fromTed(
-      'An After Effects render pipeline failing in the field with no account of why: the work of separating one undifferentiated problem into failure classes specific enough to fix one at a time.',
+      'A render pipeline failing in the field with no account of why: the work of separating one undifferentiated problem into failure classes specific enough to fix one at a time.',
     ),
     metrics: ['renderErrorRate'],
     roleId: 'lottiefiles',
@@ -116,7 +122,7 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: 'agentic-development-infrastructure',
     title: 'Agentic development infrastructure',
     dek: fromTed(
-      'Agents as team infrastructure rather than as a personal habit: what had to be built, and what had to be proved, before a whole team would work inside them by default.',
+      'Agents as something a team builds on rather than as a personal habit: what had to exist, and what had to be proved, before a whole team would work inside them by default.',
     ),
     // The claim this study rests on is a sentence, not a figure. §10 approves no
     // metric for it, and there is deliberately none to reach for.
