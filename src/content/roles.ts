@@ -17,6 +17,15 @@ import { type Period, periodContains, yearsInPeriod } from '@/content/period'
  * only one of the nine that carries one, and it renders on the landing page. A
  * `Claim` would not have been normalized this way; a title is a label.
  *
+ * That deviation is not on trust. `scripts/check-content.mjs` part 3 pins both
+ * halves of it by value — the vault's em dash and the site's hyphen — so
+ * editing either one fails `pnpm test`. Everything else below is held to the
+ * vault character for character by the same part, including the fields that are
+ * plain strings rather than `Claim`s. See `ROLE_FIELDS` there: it is the
+ * inventory of what on these two types is checked and what is covered
+ * elsewhere, and it is itself checked against the declarations below, so a new
+ * field arriving here cannot quietly arrive unguarded.
+ *
  * **Yudae Labs is absent**, per §11 — it appears nowhere on LinkedIn, and an
  * unverifiable founder title next to verifiable work invites scrutiny. It is not
  * a gap to fill in.
@@ -68,6 +77,17 @@ export type RoleId =
   | 'agreement-express'
   | 'freelance-2013'
 
+/**
+ * One job, as LinkedIn publishes it.
+ *
+ * The mixture of `Claim` and plain `string` below is deliberate and is not a
+ * gap: a `Claim` asserts something about Ted's record and has to name what
+ * authorizes it, while a title, an employer and a location are labels the vault
+ * spells one particular way. Both kinds are held to the vault — the `Claim`s by
+ * part 1 of `scripts/check-content.mjs`, the labels by part 3, field by field
+ * against the entry they were decoded from. Adding a field here without
+ * deciding which of those covers it is a red `pnpm test`.
+ */
 export type Role = {
   readonly kind: 'role'
   readonly id: RoleId
@@ -84,7 +104,7 @@ export type Role = {
   readonly bullets: readonly Claim<'linkedin'>[]
 }
 
-/** A dated gap that is on LinkedIn and stays on the site. */
+/** A dated gap that is on LinkedIn and stays on the site, checked the same way. */
 export type CareerBreak = {
   readonly kind: 'break'
   readonly id: string
