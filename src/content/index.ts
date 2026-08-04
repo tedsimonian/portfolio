@@ -20,9 +20,9 @@
  *   §21's `/play` entries, and §9's four case studies with their slugs.
  * - `landing.ts` — the hero, impact strip and board tiles settled on issue #8,
  *   plus the section headings written when the page was built.
- * - `work.ts` — `/work`'s title and section headings. The four case-study
- *   *bodies* are MDX and live in `case-studies/`, which is the one place in
- *   this directory that renders.
+ * - `work.ts` / `builds.ts` — the titles and section headings for the two long
+ *   index pages. The four case-study *bodies* are MDX and live in
+ *   `case-studies/`, which is the one place in this directory that renders.
  * - `metadata.ts` — the tab, bookmark and search-result title, settled with Ted
  *   on issue #17 against what a ten-tab window can actually show.
  * - `about.ts` — the origin arc, rewritten on issue #15 from the copy vaulted
@@ -40,6 +40,7 @@
  */
 
 export * from '@/content/about'
+export * from '@/content/builds'
 export * from '@/content/case-studies'
 export * from '@/content/claims'
 export * from '@/content/landing'

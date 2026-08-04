@@ -151,6 +151,26 @@ export function caseStudyHref(slug: CaseStudySlug): string {
   return `/work/${slug}`
 }
 
+/**
+ * Whether the four bodies under `case-studies/` are still the lorem
+ * placeholders the template ticket left behind. Issue #11 writes the real
+ * prose; flipping this to `false` is the last thing it does.
+ *
+ * A flag rather than four deleted links, because the links are correct and it
+ * is the prose that is not yet there. `destinationsOf` reads it, so no project
+ * card offers a study while this is true — `/builds` shipped before #11 and a
+ * card that sends a stranger to lorem ipsum is a worse dead end than a 404,
+ * which at least says it is one.
+ *
+ * It does not govern `/work`'s own index or the landing page's featured strip.
+ * Both build their links directly, and issue #40 unlinked them by unwrapping
+ * the two elements rather than by reading a flag — see the `TEMPORARY` comments
+ * in `src/app/work/page.tsx` and `src/app/page.tsx`. So a full restore is three
+ * edits, not one: this constant, and each of those two. Each of the three names
+ * the other two, so any one of them is a way in.
+ */
+export const CASE_STUDY_BODIES_ARE_PLACEHOLDERS = true
+
 export function caseStudyBySlug(slug: CaseStudySlug): CaseStudy {
   const study = caseStudies.find((candidate) => candidate.slug === slug)
   if (!study) throw new Error(`No case study is defined for "${slug}".`)

@@ -101,15 +101,26 @@ export function Header() {
   return (
     <header className="py-8">
       <Container>
-        <div className="flex items-center justify-between">
-          <Link href="/" className="text-small font-medium text-ink">
+        <div className="flex items-center justify-between gap-4">
+          {/* `shrink-0` and a tighter nav gap below, together: the wordmark is
+              a name, and a name that wraps to two lines reads as a layout bug.
+              A third destination is what made 320px the binding case — the
+              wordmark, three labels and the toggle do not fit a 288px row at
+              the desktop gap, and the 24px the narrower gap gives back is what
+              buys the name its one line. */}
+          <Link
+            href="/"
+            className="shrink-0 text-small font-medium whitespace-nowrap text-ink"
+          >
             Ted Simonian
           </Link>
-          <nav className="flex items-center gap-6 text-small font-medium">
-            {/* `/work` and `/about` are the two routes that exist. The board's
-                other four destinations join this list as their own tickets
-                land them, in `boardTiles` order. */}
+          <nav className="flex items-center gap-3 text-small font-medium sm:gap-6">
+            {/* The routes that exist, in `boardTiles` order. `/play` joins
+                them on its own ticket; the résumé and the inbox are the two
+                tiles that leave the site, and they belong to the contact block
+                rather than to a text nav. */}
             <NavLink href="/work">Work</NavLink>
+            <NavLink href="/builds">Builds</NavLink>
             <NavLink href="/about">About</NavLink>
             <ThemeToggle />
           </nav>

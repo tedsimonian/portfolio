@@ -27,9 +27,16 @@ import { type CaseStudySlug } from '@/content/case-studies'
  * still have them. Restoring a dash to a claim is a regression, not a fidelity
  * fix.
  *
- * `description` and `pullQuote` are carried but not currently rendered. Issue #6
- * chose a card that has no room for them at a third of the container; they are
- * the strongest writing on either project and issue #12 owns where they land.
+ * The array is in §13's order, which is also the order `/builds` reads in:
+ * Ted's own two projects, then the employer work. Order is a content decision
+ * and lives here rather than in a `sort` inside a page, so the one page that
+ * shows the tier and the doc block above it cannot disagree.
+ *
+ * `description` and `pullQuote` land on `/builds`, beside the card rather than
+ * inside it — issue #6 chose a card with no room for them at a third of the
+ * container, and left where they go to issue #12. Equity Agent is why they had
+ * to go somewhere: it is the one tier-1 project with no case study, so this
+ * module is the only home its two paragraphs and its pull quote have.
  */
 
 export type ProjectTier =
@@ -67,23 +74,23 @@ export type Project = {
 
 export const WILDERMARCH_DEMO = 'https://wildermarch.vercel.app'
 
+/**
+ * The two Adobe plugins ship under one publisher page rather than two app
+ * pages, which is why the label below is plural. A publisher page is also the
+ * listing that survives: an app's own URL carries an id that moves when the
+ * extension is republished, and the publisher's does not.
+ */
+const LOTTIEFILES_ADOBE_LISTINGS =
+  'https://exchange.adobe.com/publisher/cc/49cf2e1d-fcf5-4610-8ca2-af4dd4520d23/lottiefiles'
+
+/**
+ * The canonical URL the Figma listing itself declares in `og:url`, slug and
+ * all, rather than the bare `/plugin/<id>` form that redirects to it.
+ */
+const LOTTIEFILES_FIGMA_LISTING =
+  'https://www.figma.com/community/plugin/809860933081065308/lottiefiles-discover-create-export-lottie-animations'
+
 export const projects: readonly Project[] = [
-  {
-    id: 'lottiefiles-plugins',
-    name: 'LottieFiles plugin ecosystem',
-    tier: 'featured',
-    tagline: fromLinkedIn(
-      'Owned engineering across 10+ plugin surfaces (Figma, After Effects, Canva, Framer, Webflow, VS Code, etc), shipping 200+ production releases combined.',
-    ),
-    description: [
-      fromLinkedIn(
-        'Acted as the technical lead for the Plugins team. Owned roadmap, sprint and milestone planning, prioritization, architecture, code review, and every production release.',
-      ),
-    ],
-    // No repo link: the plugin repositories are the employer's and private.
-    links: [],
-    caseStudy: 'owning-the-plugin-ecosystem',
-  },
   {
     id: 'equity-agent',
     name: 'Equity Agent',
@@ -132,6 +139,38 @@ export const projects: readonly Project[] = [
     caseStudy: 'wildermarch',
   },
   {
+    id: 'lottiefiles-plugins',
+    name: 'LottieFiles plugin ecosystem',
+    tier: 'featured',
+    tagline: fromLinkedIn(
+      'Owned engineering across 10+ plugin surfaces (Figma, After Effects, Canva, Framer, Webflow, VS Code, etc), shipping 200+ production releases combined.',
+    ),
+    description: [
+      fromLinkedIn(
+        'Acted as the technical lead for the Plugins team. Owned roadmap, sprint and milestone planning, prioritization, architecture, code review, and every production release.',
+      ),
+    ],
+    // The public marketplace listings, and nothing else: the plugin
+    // repositories are the employer's and private (§21). Two of the ten-plus
+    // surfaces rather than all of them, because these are the two §10's
+    // approved metrics attach to — the 1M+ Figma installs, and the After
+    // Effects render error rate — so a reader following a link arrives at the
+    // surface the numbers on this site are about.
+    links: [
+      {
+        kind: 'site',
+        label: 'The Figma plugin',
+        href: LOTTIEFILES_FIGMA_LISTING,
+      },
+      {
+        kind: 'site',
+        label: 'The Adobe Exchange listings',
+        href: LOTTIEFILES_ADOBE_LISTINGS,
+      },
+    ],
+    caseStudy: 'owning-the-plugin-ecosystem',
+  },
+  {
     id: 'cargosprout',
     name: 'CargoSprout',
     tier: 'credibility',
@@ -161,13 +200,14 @@ export const projects: readonly Project[] = [
     tagline: fromPublicArtifact(
       'Digitizing the onboarding process and reducing risk in underwriting with powerful custom solutions that fit your needs.',
     ),
-    links: [
-      {
-        kind: 'site',
-        label: 'agreementexpress.com',
-        href: 'https://agreementexpress.com/',
-      },
-    ],
+    // Deliberately unlinked, on CargoSprout's reasoning rather than on a dead
+    // domain. `agreementexpress.com` still answers, but it 301s onto a product
+    // page at `nmi.com`: NMI bought the payments arm in December 2022, and the
+    // domain now belongs to the buyer. A link labelled with a company's own
+    // address that lands on a different company is worse than no link, and
+    // relabelling it would mean this site narrating an acquisition it has no
+    // source for and no reason to mention.
+    links: [],
   },
   {
     id: 'classed-up',

@@ -638,10 +638,22 @@ check(
   'the current LinkedIn URL is present (§21)',
 )
 // §21 removed the number from the site and from the résumé. Any long run of
-// digits and separators in the content layer is worth a human look.
+// digits and separators in the *prose* is worth a human look.
+//
+// URLs come out first, and that is not a loosening. A marketplace listing is
+// identified by a long opaque id — the Figma community plugin is eighteen
+// digits — so leaving them in would mean either a permanent false positive or,
+// worse, a check somebody eventually relaxes to shut one up. What a URL cannot
+// hide a phone number in is `tel:`, which is the one scheme that would carry
+// one, so it is asserted separately below rather than assumed away.
+const contentProse = contentData.replace(/https?:\/\/\S+/g, '')
 check(
-  !/\+?\d[\d\s().-]{8,}\d/.test(contentData),
+  !/\+?\d[\d\s().-]{8,}\d/.test(contentProse),
   'no phone-shaped digit run anywhere in the content layer (§21)',
+)
+check(
+  !/tel:/i.test(contentData),
+  'no tel: link anywhere in the content layer (§21)',
 )
 
 /* -- 6. the hexagon says the same thing in both languages ----------------- */
