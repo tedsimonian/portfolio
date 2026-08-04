@@ -75,3 +75,58 @@ export const siteTitle: SiteTitle = {
   ),
   template: `%s${TITLE_SEPARATOR}${profile.name}`,
 }
+
+/* --------------------------------------------------------------------------
+   Descriptions
+   -------------------------------------------------------------------------- */
+
+/**
+ * The sentence under the title in a search result, and the sentence under the
+ * card in Slack.
+ *
+ * **It names no place**, as of issue #35, which took the place name out of this
+ * sentence and out of the hero eyebrow in one change. The cost was accepted
+ * knowingly: the snippet loses its geography-qualified search terms, and a stale
+ * place name is worse than a missing one when the plan is to keep moving.
+ * "Working remotely" stays, because remote is how he works rather than where he
+ * is.
+ *
+ * It moved here from `app/layout.tsx` on issue #17, unchanged to the character.
+ * It is a sentence about Ted rendered on a public surface, which makes it copy,
+ * and the rule in `index.ts` is that no page writes one of those. Living beside
+ * the title also means the two most-seen strings on the site are read together.
+ */
+export const siteDescription = `${profile.name} is a full-stack engineer and technical lead, working remotely.`
+
+/**
+ * One description per route, for the routes that have their own.
+ *
+ * ## Why these are plain strings and not `Claim`s
+ *
+ * A page description is a signpost to a page, not an assertion beyond it. Each
+ * one below restates what the page it describes already says at length, in the
+ * words that page already uses, and introduces no specific a reader could check
+ * that is not already on the site: `/work`'s four is the four `case-studies.ts`
+ * fixes, `/builds`'s two halves are §13's two tiers under their own headings,
+ * and `/about`'s three clauses are the three the page runs in that order. The
+ * oracle is the page underneath, not a source to cite.
+ *
+ * The consequence is that a description **may not go first**. If a sentence here
+ * says something no page says, the fix is on the page, not here.
+ *
+ * ## Length
+ *
+ * Google truncates a snippet around 155 characters and Slack gives a card about
+ * two lines, so each of these is written to land inside that rather than to be
+ * cut there. None of them repeats the page title, which renders directly above
+ * it in every surface that shows both.
+ *
+ * These were written on issue #17 rather than settled with Ted, unlike the title
+ * above. They are inside the ceiling by construction, per the paragraph above,
+ * but the *wording* is not his the way the hero and the About page are.
+ */
+export const routeDescriptions = {
+  about: `Where ${profile.name} started, what he builds now, and the taste that connects the two.`,
+  work: 'Four case studies, and the career timeline they came out of.',
+  builds: `The projects ${profile.name} owns, and the products he has shipped for other people.`,
+} as const satisfies Record<string, string>

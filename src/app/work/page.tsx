@@ -16,8 +16,10 @@ import {
   detailedTimeline,
   durationOf,
   formatPeriod,
+  routeDescriptions,
   workPage,
 } from '@/content'
+import { pageMetadata } from '@/lib/site'
 
 /**
  * `/work` — the full record: the four case studies as an index, then the whole
@@ -53,9 +55,11 @@ import {
  * this file.
  */
 
-export const metadata: Metadata = {
-  title: 'Work',
-}
+export const metadata: Metadata = pageMetadata({
+  path: '/work',
+  title: workPage.title,
+  description: routeDescriptions.work,
+})
 
 /* --------------------------------------------------------------------------
    The case-study index

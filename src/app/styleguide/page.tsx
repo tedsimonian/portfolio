@@ -3,6 +3,7 @@ import { type Metadata } from 'next'
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
 import { type BoardRing, boardTiles } from '@/content'
+import { pageMetadata } from '@/lib/site'
 
 // The scratch page for the design system. It exists so every token can be seen
 // in both modes at once — flip the theme toggle in the header and nothing here
@@ -12,8 +13,16 @@ import { type BoardRing, boardTiles } from '@/content'
 // classes on purpose: Tailwind's scanner can't see a class name built from a
 // template string, but a `var(--color-magenta-400)` reference always resolves.
 
+// Not indexable, and out of the sitemap for the same reason: this is the design
+// system's own scratch page, not a page of the site. `sitemap.ts` carries the
+// argument. Its strings stay in this file rather than moving to `src/content`,
+// which holds the copy a reader is shown; nobody is shown this.
 export const metadata: Metadata = {
-  title: 'Style guide',
+  ...pageMetadata({
+    path: '/styleguide',
+    title: 'Style guide',
+    description: 'Every design token on this site, in both modes at once.',
+  }),
   robots: { index: false, follow: false },
 }
 
