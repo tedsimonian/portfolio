@@ -47,15 +47,21 @@ The comments in `.fallowrc.jsonc` name those rules and explain why, and they go 
 
 ## Scripts
 
-| Script              | What it does                      |
-| ------------------- | --------------------------------- |
-| `pnpm dev`          | Dev server                        |
-| `pnpm build`        | Production build                  |
-| `pnpm start`        | Serve the production build        |
-| `pnpm lint`         | ESLint 9 flat config (`eslint .`) |
-| `pnpm format`       | Rewrite the repo with Prettier    |
-| `pnpm format:check` | Fail if anything is unformatted   |
-| `pnpm typecheck`    | `tsc --noEmit`                    |
+| Script               | What it does                                        |
+| -------------------- | --------------------------------------------------- |
+| `pnpm dev`           | Dev server                                          |
+| `pnpm build`         | Production build                                    |
+| `pnpm start`         | Serve the production build                          |
+| `pnpm lint`          | ESLint 9 flat config (`eslint .`)                   |
+| `pnpm format`        | Rewrite the repo with Prettier                      |
+| `pnpm format:check`  | Fail if anything is unformatted                     |
+| `pnpm typecheck`     | `tsc --noEmit`                                      |
+| `pnpm check:content` | Checks `src/content/` against the source assets     |
+| `pnpm test`          | Alias for `pnpm check:content` - the only test here |
 
 Prettier is not wired into the commit hook or CI, so `pnpm format:check` is the check to run yourself.
 What it skips, and why, is listed in `.prettierignore`.
+
+There is no test runner in this repo.
+The site's copy lives in `src/content/`, decoded from the source assets in `.wayfinder/assets/`, and `pnpm check:content` is what proves that decode is still faithful.
+It is plain Node with no dependencies, which is why `pnpm test` is an alias for it.
