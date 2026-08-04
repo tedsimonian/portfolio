@@ -119,19 +119,31 @@ const TYPE = [
 ] as const
 
 const HEX_TOKENS = [
-  ['--hex-r', 'clamp(2.5rem, 5.5vw, 4rem)', 'circumradius — the one knob'],
+  ['--hex-r', 'clamp(2.5rem, 5.5vw, 4rem)', 'circumradius — the knob'],
   ['--hex-aspect', '1.1547', '2 / √3, a flat-top tile'],
-  ['--hex-w', 'calc(--hex-r × 2)', 'tile width'],
-  ['--hex-h', 'calc(--hex-r × 1.7320508)', 'tile height'],
+  ['--hex-w', 'calc(--hex-r × 2)', 'tile width — derived, needs .hex-scale'],
+  ['--hex-h', 'calc(--hex-r × 1.7320508)', 'tile height — derived'],
   ['--hex-gap', 'clamp(0.25rem, 0.6vw, 0.5rem)', 'gutter between faces'],
-  ['--hex-step-x', 'calc(--hex-r × 1.5 + gap × √3/2)', 'column advance'],
-  ['--hex-step-y', 'calc(--hex-h + --hex-gap)', 'row advance'],
-  ['--hex-neighbour', '= --hex-step-y', 'centre-to-centre in the ring'],
+  [
+    '--hex-step-x',
+    'calc(--hex-r × 1.5 + gap × √3/2)',
+    'column advance — derived',
+  ],
+  ['--hex-step-y', 'calc(--hex-h + --hex-gap)', 'row advance — derived'],
+  [
+    '--hex-neighbour',
+    '= --hex-step-y',
+    'centre-to-centre in the ring — derived',
+  ],
   ['--hex-stroke', '1.5px', 'tile outline'],
   ['--hex-stroke-active', '2.5px', 'hovered / current tile'],
   ['--hex-corner', '0.375rem', 'vertex rounding for SVG paths'],
   ['--hex-clip', 'polygon(25% 0% … 0% 50%)', 'the hex-tile utility'],
-  ['--hex-field-r', '1.25rem', 'the motif behind cards'],
+  [
+    '--hex-field-r',
+    '1.25rem',
+    'the motif behind cards — .hex-field derives its own',
+  ],
 ] as const
 
 const MOTION = [
@@ -441,7 +453,7 @@ export default function StyleGuide() {
       {/* ---------------------------------------------------------------- */}
       <Section
         title="Hex geometry"
-        intro="One set of numbers for the board hero and the project cards, so the two are the same object at two scales. Flat-top hexagons: width 2R, height √3R, neighbours √3R apart."
+        intro="One set of numbers for the board hero and the project cards, so the two are the same object at two scales. Flat-top hexagons: width 2R, height √3R, neighbours √3R apart. To rescale a board, set --hex-r on an element carrying .hex-scale, which re-derives the five lengths marked derived below; a field takes --hex-field-r on its own. And a field cannot be faded in place — .hex-field owns the mask, so the fade goes on a wrapper."
       >
         <div className="grid gap-8 lg:grid-cols-2">
           <div className="relative overflow-hidden rounded-lg border border-rule bg-surface">
