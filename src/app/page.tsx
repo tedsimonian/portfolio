@@ -5,7 +5,7 @@ import { Container } from '@/components/Container'
 import { HexBoard } from '@/components/HexBoard'
 import { MetricProse } from '@/components/MetricProse'
 import { Section } from '@/components/Section'
-import { GitHubIcon, LinkedInIcon } from '@/components/SocialIcons'
+import { CONTACT_ICONS } from '@/components/SocialIcons'
 import { TimelineRow } from '@/components/TimelineRow'
 import {
   type CaseStudy,
@@ -18,6 +18,7 @@ import {
   impactStrip,
   landingSections,
 } from '@/content'
+import { newTabProps } from '@/lib/contact'
 
 /**
  * The landing page — design-decisions.md §7's five sections, in its order:
@@ -164,20 +165,13 @@ function Featured() {
    text; LinkedIn, GitHub and the résumé alongside. No form, no scheduling link.
    -------------------------------------------------------------------------- */
 
-const CONTACT_ICONS: Partial<
-  Record<ContactLink['id'], React.ComponentType<{ className?: string }>>
-> = {
-  linkedin: LinkedInIcon,
-  github: GitHubIcon,
-}
-
 function AlongsideLink({ link }: { link: ContactLink }) {
   const Icon = CONTACT_ICONS[link.id]
 
   return (
     <a
       href={link.href}
-      {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+      {...newTabProps(link)}
       className="group flex items-center gap-2 text-small font-medium text-ink-muted transition-colors duration-(--duration-quick) ease-quest hover:text-ink"
     >
       {Icon ? (

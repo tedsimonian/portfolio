@@ -20,6 +20,8 @@
  *   case studies with their slugs.
  * - `landing.ts` — the hero, impact strip and board tiles settled on issue #8,
  *   plus the section headings written when the page was built.
+ * - `footer.ts` — the sign-off that sits under every page: the lead-in above
+ *   the contact block, and the legal line.
  * - `work.ts` / `builds.ts` — the titles and section headings for the two long
  *   index pages. The four case-study *bodies* are MDX and live in
  *   `case-studies/`, which is the one place in this directory that renders.
@@ -43,6 +45,7 @@ export * from '@/content/about'
 export * from '@/content/builds'
 export * from '@/content/case-studies'
 export * from '@/content/claims'
+export * from '@/content/footer'
 export * from '@/content/landing'
 export * from '@/content/metadata'
 export * from '@/content/period'
