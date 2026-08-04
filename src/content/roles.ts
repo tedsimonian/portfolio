@@ -1,5 +1,5 @@
 import { type Claim, fromLinkedIn } from '@/content/claims'
-import { type Period } from '@/content/period'
+import { type Period, yearsInPeriod } from '@/content/period'
 
 /**
  * The career timeline — `design-decisions.md` §11, decoded from
@@ -292,6 +292,38 @@ export const compactRoles: readonly Role[] = timeline.filter(
 )
 
 /**
+ * The span of shipped work: the earliest role's start to the latest role's end.
+ *
+ * Derived rather than written down, because the About page says out loud how
+ * long Ted has been at this, and a figure typed into a sentence goes stale the
+ * first time a role's dates move — silently, since nothing else in the repo
+ * would disagree with it. `YearMonth` is zero-padded, so lexical order is
+ * chronological order and a string comparison is the whole of the arithmetic.
+ *
+ * Roles only. The relocation break falls inside the span either way, and the
+ * claim being made is about time spent working rather than time elapsed.
+ *
+ * Module-local: `careerYears` below is the value pages actually want, and an
+ * exported span with no consumer is just dead surface. Export it when a page
+ * needs to print the range itself.
+ */
+const careerSpan: Period = timeline
+  .filter((entry): entry is Role => entry.kind === 'role')
+  .map((role) => role.period)
+  .reduce((span, period) => ({
+    start: period.start < span.start ? period.start : span.start,
+    end: period.end > span.end ? period.end : span.end,
+  }))
+
+/**
+ * Whole years of shipped work, floored.
+ *
+ * Comes out at the "over 12 years of experience" the résumé summary claims,
+ * which is the check that the derivation matches what Ted already publishes.
+ */
+export const careerYears: number = yearsInPeriod(careerSpan)
+
+/**
  * The role a cross-reference names — the resolver for `CaseStudy.roleId`.
  *
  * Throws rather than returning `undefined`, matching `caseStudyBySlug` and
@@ -313,10 +345,8 @@ export function roleById(id: RoleId): Role {
 /**
  * The education and patent lines from `linkedin-experience.md`.
  *
- * Not in issue #7's enumerated scope, but §17 puts the patent on the About page
- * as its closing punchline, and there is no other module for it to live in — it
- * would otherwise be typed straight into a component, which is the one thing
- * this layer exists to prevent.
+ * Not in issue #7's enumerated scope. Education renders on the About page;
+ * the patent below no longer renders anywhere — see the note on it.
  */
 export type Education = {
   readonly institution: string
@@ -339,7 +369,20 @@ export const education: readonly Education[] = [
   },
 ]
 
-/** §17 wants this delivered dry, as the last line of the origin arc. */
+/**
+ * The patent, carried and deliberately unrendered.
+ *
+ * §17 and issue #15 both asked for it as the About page's closing punchline.
+ * Ted removed it on his read of that draft: "irrelevant to programming and what
+ * I am trying to market". That reverses the ticket, which is his call to make.
+ *
+ * It stays here because it is real, it is on the résumé, and the résumé ticket
+ * may still want it. Decoding it again from the vault later would be work
+ * repeated for no reason, and deleting a true credential to satisfy a dead-code
+ * report is the tail wagging the dog — hence the suppression rather than a
+ * removal. If a later ticket renders it, delete the line below with it.
+ */
+// fallow-ignore-next-line unused-export
 export const patent: Claim<'linkedin'> = fromLinkedIn(
   'Medical Device for Heart Stimulations',
 )
