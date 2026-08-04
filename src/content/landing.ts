@@ -44,7 +44,15 @@ const EYEBROW_SEPARATOR = ' · '
 export type Hero = {
   /** Name, place, and how he works. Derived — see below. */
   readonly eyebrow: string
-  readonly headline: string
+  /**
+   * A `Claim`, not a heading, and not a `Paragraph`. Not a `Paragraph` for the
+   * same reason as the sub-paragraph below: #8 put every number in the strip. A
+   * `Claim` because this one asserts what Ted is, in the most-read sentence on
+   * the site — §16's superseded wording named a seniority he never held, and #8
+   * rejected it on ceiling grounds, so restoring it should cost an explicit
+   * provenance call rather than an edit nobody notices.
+   */
+  readonly headline: Claim<'ted'>
   /**
    * A plain `Claim`, not a `Paragraph`, and that is the point: #8 cut
    * "ten-plus" from this sentence and ruled that **every number on the landing
@@ -63,8 +71,9 @@ export const hero: Hero = {
     profile.location.display,
     ...(profile.worksRemotely ? ['remote'] : []),
   ].join(EYEBROW_SEPARATOR),
-  headline:
+  headline: fromTed(
     'Full-stack engineer, AI agent wrangler, and professional casual gamer.',
+  ),
   subParagraph: fromTed(
     "For two years I acted as technical lead for LottieFiles' plugins team. I build board games when nobody's watching.",
   ),

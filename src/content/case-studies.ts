@@ -4,6 +4,7 @@ import {
   fromLinkedIn,
   fromPublicArtifact,
 } from '@/content/claims'
+import { type RoleId } from '@/content/roles'
 
 /**
  * The case-study index — `design-decisions.md` §9, which fixes the set at
@@ -40,10 +41,10 @@ export type CaseStudy = {
   /** The approved metrics this study may quote. */
   readonly metrics: readonly MetricId[]
   /**
-   * The role the work sits inside, by `roles.ts` id. Absent on Wildermarch,
-   * which is Ted's own project and belongs to no employer.
+   * The role the work sits inside. Resolve it with `roleById`. Absent on
+   * Wildermarch, which is Ted's own project and belongs to no employer.
    */
-  readonly roleId?: string
+  readonly roleId?: RoleId
 }
 
 /** §9's order, which is also the order §7's featured strip should read in. */

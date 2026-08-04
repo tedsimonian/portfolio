@@ -42,9 +42,28 @@ export type RoleTier = 'detailed' | 'compact'
 /** How the work was done, where LinkedIn states it. */
 export type WorkArrangement = 'Remote' | 'Hybrid'
 
+/**
+ * Every role's id, closed the same way `CaseStudySlug` is.
+ *
+ * `case-studies.ts` points back at a role through this, and that reference is
+ * silent when it is wrong: a page looks the id up, finds nothing, and drops the
+ * role attribution with no error anywhere. Closing the union turns a mistyped id
+ * into a red build, both at the cross-reference and in the timeline below, so a
+ * new role that is not listed here does not compile.
+ */
+export type RoleId =
+  | 'lottiefiles'
+  | 'cargosprout'
+  | 'consultancy'
+  | 'wildbunch'
+  | 'freelance-2019'
+  | 'ringplusmedia'
+  | 'agreement-express'
+  | 'freelance-2013'
+
 export type Role = {
   readonly kind: 'role'
-  readonly id: string
+  readonly id: RoleId
   readonly title: string
   readonly organization: string
   /** LinkedIn's own employment-type label, where it publishes one. */
@@ -271,6 +290,21 @@ export const detailedRoles: readonly Role[] = timeline.filter(
 export const compactRoles: readonly Role[] = timeline.filter(
   (entry): entry is Role => entry.kind === 'role' && entry.tier === 'compact',
 )
+
+/**
+ * The role a cross-reference names — the resolver for `CaseStudy.roleId`.
+ *
+ * Throws rather than returning `undefined`, matching `caseStudyBySlug` and
+ * `contactLink`: an id that resolves to nothing is a build-time mistake, and the
+ * failure a page would otherwise show is a heading quietly missing its employer.
+ */
+export function roleById(id: RoleId): Role {
+  const role = timeline.find(
+    (entry): entry is Role => entry.kind === 'role' && entry.id === id,
+  )
+  if (!role) throw new Error(`No role is defined for "${id}".`)
+  return role
+}
 
 /* --------------------------------------------------------------------------
    Credentials

@@ -15,7 +15,8 @@
  *    render. So a metric cannot be invented in passing, mistyped in one place
  *    and not another, or drift between the landing page and a case study.
  *    Adding a ninth metric means editing this file, directly under
- *    `EXCLUDED_CLAIMS`, which is §10's do-not-use list sitting there to be read.
+ *    `EXCLUDED_CLAIMS`, which is §10's do-not-use list sitting there to be read
+ *    and which `pnpm check:content` enforces straight out of this file.
  *
  * 2. **Prose has to name its source.** Every assertion about Ted's record is a
  *    `Claim`, not a `string`, and the only way to make one is to call the
@@ -97,6 +98,19 @@ export function fromPublicArtifact(text: string): Claim<'public'> {
    The ceiling — design-decisions.md §10
    -------------------------------------------------------------------------- */
 
+/** One of §10's excluded subjects, and the strings that would betray it. */
+export type ExcludedClaim = {
+  /** The subject, worded as §10 words it. */
+  readonly claim: string
+  /**
+   * What `scripts/check-content.mjs` searches the content data for. Empty where
+   * a subject has no token that could be searched for without publishing it:
+   * teammate names are the only such entry, and writing them down here in order
+   * to grep for them would defeat the exclusion.
+   */
+  readonly terms: readonly string[]
+}
+
 /**
  * §10's do-not-use list, as data rather than as a comment somebody scrolls past.
  *
@@ -105,20 +119,45 @@ export function fromPublicArtifact(text: string): Claim<'public'> {
  * which is what disqualifies it. The retrospective is context for understanding
  * the work, never a source to quote.
  *
- * Nothing consumes this yet. It lives here so that the list of what is banned
- * and the list of what is approved are the same screen of the same file, and so
- * the ceiling is machine-readable if a future check wants to assert against it.
+ * `pnpm check:content` reads this array and fails on any `terms` entry it finds
+ * in the content data, so the enforced deny list and the documented one are one
+ * list rather than two that can drift. It lives here so that what is banned and
+ * what is approved are the same screen of the same file.
  */
 export const EXCLUDED_CLAIMS = [
-  'the Turborepo monorepo consolidation',
-  'ADR counts, and individual ADR numbers',
-  'merge-share figures, including "77% of ecosystem merge commits"',
-  'commit totals, overall or per-repo',
-  'the plugin likes figure (10K to 15K)',
-  'teammate names',
-  'module and line counts',
-  'the unreleased Lottie to Figma Motion insert direction',
-] as const
+  {
+    claim: 'the Turborepo monorepo consolidation',
+    terms: ['Turborepo', 'monorepo'],
+  },
+  {
+    claim: 'ADR counts, and individual ADR numbers',
+    terms: ['ADR', 'ADRs'],
+  },
+  {
+    claim: 'merge-share figures, including "77% of ecosystem merge commits"',
+    terms: ['merge commits', 'merge share', '77%'],
+  },
+  {
+    claim: 'commit totals, overall or per-repo',
+    terms: ['3,175'],
+  },
+  {
+    claim: 'the plugin likes figure (10K to 15K)',
+    terms: ['15K'],
+  },
+  {
+    claim: 'teammate names',
+    terms: [],
+  },
+  {
+    claim: 'module and line counts',
+    terms: ['89 modules', '23,655'],
+  },
+  {
+    claim: 'the unreleased Lottie to Figma Motion insert direction',
+    terms: ['insert direction'],
+  },
+] as const satisfies readonly ExcludedClaim[]
 
 /** One approved figure, plus every substring of it content may quote. */
 export type ApprovedMetric = {

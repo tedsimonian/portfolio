@@ -19,8 +19,9 @@
  *   pnpm check:content
  *
  * The package script silences `MODULE_TYPELESS_PACKAGE_JSON`, which Node emits
- * because it strips the types off `period.ts` without a `"type": "module"` to
- * tell it what that file is. Adding that field is not the fix — `package.json`
+ * because it strips the types off the modules it imports below without a
+ * `"type": "module"` to tell it what those files are. Adding that field is not
+ * the fix — `package.json`
  * has no `type` on purpose, and setting it to `module` would break
  * `prettier.config.js`, which is CommonJS.
  */
@@ -29,11 +30,14 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import process from 'node:process'
 
-// The real function the pages will call, imported rather than reimplemented, so
-// this checks the shipped arithmetic and not a second copy of it that could
-// drift. Node strips the types; `period.ts` imports nothing, so nothing else
-// has to resolve. The independent oracle is `PUBLISHED_DURATIONS` below, which
-// comes from the vault rather than from this codebase.
+// The real function the pages will call, and the real deny list they are held
+// to, imported rather than reimplemented or transcribed, so this checks the
+// shipped arithmetic and the documented exclusions rather than second copies of
+// either that could drift. Node strips the types; neither module imports
+// anything, so nothing else has to resolve. The independent oracle is
+// `PUBLISHED_DURATIONS` below, which comes from the vault rather than from this
+// codebase.
+import { EXCLUDED_CLAIMS } from '../src/content/claims.ts'
 import { durationOf } from '../src/content/period.ts'
 
 const VAULT = '.wayfinder/assets/linkedin-experience.md'
@@ -47,20 +51,7 @@ const APPROVED_METRIC_COUNT = 8
  * `EXCLUDED_CLAIMS` names them on purpose as the deny list, so matches inside a
  * comment or inside that array are expected; this looks at data only.
  */
-const EXCLUDED_TERMS = [
-  'Turborepo',
-  'monorepo',
-  'ADR',
-  'ADRs',
-  'merge commits',
-  'merge share',
-  '77%',
-  '3,175',
-  '15K',
-  '89 modules',
-  '23,655',
-  'insert direction',
-]
+const excludedTerms = EXCLUDED_CLAIMS.flatMap((excluded) => excluded.terms)
 
 /**
  * LinkedIn's published duration for each entry, newest first, matched against
@@ -94,6 +85,11 @@ function collapseWhitespace(text) {
   return text.replace(/\s+/g, ' ').trim()
 }
 
+/** The deny list is authored copy, so it can hold regex metacharacters. */
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
 /**
  * Everything outside comments — the data, which is what the rules govern.
  *
@@ -103,7 +99,7 @@ function collapseWhitespace(text) {
  */
 function dataOnly(source) {
   return source
-    .replace(/export const EXCLUDED_CLAIMS = \[[\s\S]*?\] as const/, '')
+    .replace(/export const EXCLUDED_CLAIMS = \[[\s\S]*?\n\] as const/, '')
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/^\s*\/\/.*$/gm, '')
 }
@@ -118,9 +114,23 @@ const vault = collapseWhitespace(read(VAULT))
 
 /* -- 1. every LinkedIn claim is verbatim ---------------------------------- */
 
+// Every call in the data. The declaration in `claims.ts` is not one, and the
+// doc mentions of it went with the comments.
+const callSites = (contentData.match(/(?<!function )fromLinkedIn\(/g) ?? [])
+  .length
+
 const quoted = [
-  ...content.matchAll(/fromLinkedIn\(\s*(['"])([\s\S]*?)\1,?\s*\)/g),
+  ...contentData.matchAll(/fromLinkedIn\(\s*(['"])([\s\S]*?)\1,?\s*\)/g),
 ]
+
+// The verbatim check below can only speak for the strings it can read. A
+// template literal or an identifier argument is invisible to the extraction
+// above, so without this the whole check passes by finding nothing.
+check(
+  quoted.length === callSites,
+  `${quoted.length} of ${callSites} fromLinkedIn() calls are readable string literals`,
+)
+
 const paraphrased = quoted
   .map(([, , raw]) => raw.replace(/\\(['"])/g, '$1'))
   .filter((text) => !vault.includes(collapseWhitespace(text)))
@@ -155,8 +165,11 @@ periods.forEach(([, start, end], index) => {
 
 /* -- 3. the ceiling holds -------------------------------------------------- */
 
-for (const term of EXCLUDED_TERMS) {
-  const pattern = new RegExp(`(?<![A-Za-z0-9])${term}(?![A-Za-z0-9])`, 'i')
+for (const term of excludedTerms) {
+  const pattern = new RegExp(
+    `(?<![A-Za-z0-9])${escapeRegExp(term)}(?![A-Za-z0-9])`,
+    'i',
+  )
   check(!pattern.test(contentData), `no out-of-ceiling term "${term}"`)
 }
 
