@@ -4,7 +4,7 @@
  * The content layer's whole value is that it is a faithful decode of
  * `.wayfinder/assets/linkedin-experience.md` and stays inside
  * `design-decisions.md` §10's claim ceiling. Types enforce as much of that as
- * types can — see the doc block in `src/content/claims.ts` — but four things
+ * types can — see the doc block in `src/content/claims.ts` — but five things
  * are beyond them, and this is where those are checked:
  *
  * 1. that every `fromLinkedIn()` string really is verbatim in the source file,
@@ -15,7 +15,10 @@
  *    §10's exclusions is something this file actually looks for;
  * 4. that the two numbers `src/lib/hex.ts` reads off `styles/tailwind.css` §5
  *    still say what §5 says, since a value restated in a second language is
- *    free to drift the moment the first one moves.
+ *    free to drift the moment the first one moves;
+ * 5. that every case-study body under `src/content/case-studies/` runs the
+ *    five-part shape in order and stays inside §10 — MDX is the one surface
+ *    TypeScript never checks, and it is where the writing goes.
  *
  * The fourth is not the content layer. It sits here because it is the same kind
  * of claim — a fact split across two files no compiler reads both of — and a
@@ -323,9 +326,94 @@ for (const { token, css, constant, ts } of MIRRORED_HEX_VALUES) {
   )
 }
 
+/* -- 6. the case-study bodies --------------------------------------------- */
+
+// MDX is the one surface in the repository TypeScript never checks, and it is
+// where the writing goes. Two things are worth holding it to from out here.
+//
+// The five-part shape first. `reference-notes.md` gives a case study an order —
+// context, the constraint, what was decided, what it cost, what it returned —
+// and that order is the argument the study makes, so a body that skips a
+// movement or reorders two of them is not a formatting slip. The template
+// prints the headings, so it cannot be wrong about their wording; what it
+// cannot see is whether a body used all five, once each, in order.
+//
+// Then the ceiling. §10 governs prose wherever prose lives, and part 3 above
+// only ever looked at `src/content/*.ts` because that is where prose lived when
+// it was written. A 1,500-word body is a far easier place to lose track of what
+// is quotable than a one-line dek.
+//
+// Both are read out of the sources rather than restated here: the slugs and the
+// movement ids come from `case-studies.ts`, so a fifth study or a sixth
+// movement arrives in this check without anyone remembering to add it.
+
+const BODY_DIR = join(CONTENT_DIR, 'case-studies')
+const caseStudySource = read(join(CONTENT_DIR, 'case-studies.ts'))
+
+function idsIn(declaration, source) {
+  const block = source.match(
+    new RegExp(`const ${declaration} = \\[([\\s\\S]*?)\\n\\] as const`),
+  )
+  return block
+    ? [...block[1].matchAll(/id: '([a-z-]+)'/g)].map(([, id]) => id)
+    : []
+}
+
+const movementIds = idsIn('caseStudyMovements', caseStudySource)
+const slugs = [...caseStudySource.matchAll(/^ {4}slug: '([a-z-]+)',$/gm)].map(
+  ([, slug]) => slug,
+)
+
+check(
+  movementIds.length > 0,
+  `${movementIds.length} movements read from the shape`,
+)
+check(slugs.length > 0, `${slugs.length} case-study slugs read from the index`)
+
+const bodyFiles = readdirSync(BODY_DIR).filter((name) => name.endsWith('.mdx'))
+
+check(
+  bodyFiles.length === slugs.length &&
+    slugs.every((slug) => bodyFiles.includes(`${slug}.mdx`)),
+  `every slug has a body in ${BODY_DIR}`,
+)
+for (const slug of slugs.filter((slug) => !bodyFiles.includes(`${slug}.mdx`))) {
+  console.log(`      no body for: ${slug}`)
+}
+for (const name of bodyFiles.filter(
+  (name) => !slugs.includes(name.replace(/\.mdx$/, '')),
+)) {
+  console.log(`      body for no such study: ${name}`)
+}
+
+const expectedShape = movementIds.join(' → ')
+
+for (const name of bodyFiles) {
+  const body = read(join(BODY_DIR, name))
+  const declared = [...body.matchAll(/<Movement of="([a-z]+)"/g)].map(
+    ([, id]) => id,
+  )
+  check(declared.join(' → ') === expectedShape, `${name} runs ${expectedShape}`)
+  if (declared.join(' → ') !== expectedShape) {
+    console.log(`      it runs: ${declared.join(' → ') || '(no movements)'}`)
+  }
+
+  for (const [, terms] of searched) {
+    for (const term of terms) {
+      const pattern = new RegExp(
+        `(?<![A-Za-z0-9])${escapeRegExp(term)}(?![A-Za-z0-9])`,
+        'i',
+      )
+      check(!pattern.test(body), `${name} has no out-of-ceiling term "${term}"`)
+    }
+  }
+}
+
 console.log()
 if (failures.length > 0) {
   console.error(`${failures.length} check(s) failed.`)
   process.exit(1)
 }
-console.log(`${contentFiles.length} content files checked, all clear.`)
+console.log(
+  `${contentFiles.length} modules and ${bodyFiles.length} bodies checked, all clear.`,
+)

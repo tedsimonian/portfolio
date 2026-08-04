@@ -78,7 +78,11 @@ function NavLink({
   href: string
   children: React.ReactNode
 }) {
-  const isActive = usePathname() === href
+  // A section stays marked while the reader is inside it, so `/work` reads as
+  // current on a case study at `/work/[slug]` rather than going dark the moment
+  // someone opens one. Every nav href is a section root, never `/`.
+  const pathname = usePathname()
+  const isActive = pathname === href || pathname.startsWith(`${href}/`)
 
   return (
     <Link
@@ -102,6 +106,10 @@ export function Header() {
             Ted Simonian
           </Link>
           <nav className="flex items-center gap-6 text-small font-medium">
+            {/* `/work` and `/about` are the two routes that exist. The board's
+                other four destinations join this list as their own tickets
+                land them, in `boardTiles` order. */}
+            <NavLink href="/work">Work</NavLink>
             <NavLink href="/about">About</NavLink>
             <ThemeToggle />
           </nav>

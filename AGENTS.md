@@ -31,7 +31,11 @@ Read §5's header before touching either, and add to one of those two rather tha
 
 All site copy lives in `src/content/`, never inside a component.
 Start at `src/content/claims.ts`, which encodes the ceiling as types: the approved metric table is closed, and prose references it rather than containing numbers.
-`pnpm check:content` verifies the module against the vault it was decoded from.
+The four case-study bodies are the exception to "no JSX in `src/content`": they are MDX under `src/content/case-studies/`, rendered by the template at `src/app/work/[slug]/`, whose doc block is the contract they are written against.
+`pnpm check:content` verifies all of it against the vault it was decoded from, bodies included.
+
+Prettier's MDX parser is MDX v1 era and escapes the delimiters of a **multi-line** `{/* … */}` comment, leaving a file MDX 3 cannot parse.
+Write one comment per line in `.mdx`, or `pnpm format` and `pnpm build` will disagree.
 
 ## Maintaining this file
 

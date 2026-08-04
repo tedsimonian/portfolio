@@ -20,13 +20,21 @@
  *   §21's `/play` entries, and §9's four case studies with their slugs.
  * - `landing.ts` — the hero, impact strip and board tiles settled on issue #8,
  *   plus the section headings written when the page was built.
+ * - `work.ts` — `/work`'s title and section headings. The four case-study
+ *   *bodies* are MDX and live in `case-studies/`, which is the one place in
+ *   this directory that renders.
  * - `about.ts` — the origin arc, rewritten on issue #15 from the copy vaulted
  *   in `original-site-copy.md`.
  * - `period.ts` — dated ranges, and LinkedIn's inclusive duration arithmetic.
  *
- * Nothing here renders. There is no JSX and no React import in this directory,
- * so the whole module stays usable from `generateMetadata`, from a route
- * handler, and from a server component alike.
+ * Nothing this barrel exports renders. No file re-exported below contains JSX
+ * or imports React, so the whole module stays usable from `generateMetadata`,
+ * from a route handler, and from a server component alike.
+ *
+ * The one exception is `case-studies/`, whose MDX bodies compile to components.
+ * They are deliberately **not** exported from here: the case-study template
+ * imports them by path, so a page that only wants a slug or a dek never pulls a
+ * 1,500-word body — or React — in behind it.
  */
 
 export * from '@/content/about'
@@ -38,3 +46,4 @@ export * from '@/content/play'
 export * from '@/content/profile'
 export * from '@/content/projects'
 export * from '@/content/roles'
+export * from '@/content/work'

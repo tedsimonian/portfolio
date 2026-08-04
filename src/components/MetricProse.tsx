@@ -1,17 +1,15 @@
 import { Fragment } from 'react'
 
-import { type Paragraph, isMetricQuote, quoteOf } from '@/content'
+import {
+  type MetricQuote,
+  type Paragraph,
+  isMetricQuote,
+  quoteOf,
+} from '@/content'
 
 /**
- * One paragraph of the content layer's prose, with its figures highlighted.
- *
- * This is the render half of the shape `claims.ts` imposes on copy: a paragraph
- * is a run of sourced text interrupted by *references* into the approved metric
- * table, never a sentence with a number typed into it. Resolving those
- * references is the only way a figure reaches the page, so this component is
- * where the landing page's impact strip gets its numbers — and where a case
- * study will get its own, which is why it lives here rather than inside the
- * page.
+ * One approved figure, resolved and highlighted inside the sentence it belongs
+ * to.
  *
  * Issue #8 settled the treatment: **numbers highlighted inline in `accent`**,
  * the one thing `reference-notes.md` §1 takes directly from dikun.dev, rather
@@ -21,6 +19,31 @@ import { type Paragraph, isMetricQuote, quoteOf } from '@/content'
  * `strong` rather than a `span`: these are the salient values in the sentence,
  * which is what the element means, and it is what a screen reader announcing
  * emphasis should land on.
+ *
+ * This is the treatment, and it is one component on purpose. Two surfaces want
+ * it now — the landing page's impact strip through `MetricProse` below, and the
+ * case-study bodies, which are MDX and cannot hand a `Paragraph` array to
+ * anything — and a second inline-figure component built for the second surface
+ * is how the two drift into different weights of the same idea. The reference
+ * is taken whole rather than as two props so that `MetricQuote`'s correlation
+ * between metric and quote key survives the call.
+ */
+export function MetricValue({ reference }: { reference: MetricQuote }) {
+  return (
+    <strong className="tnum font-semibold text-accent">
+      {quoteOf(reference)}
+    </strong>
+  )
+}
+
+/**
+ * One paragraph of the content layer's prose, with its figures highlighted.
+ *
+ * This is the render half of the shape `claims.ts` imposes on copy: a paragraph
+ * is a run of sourced text interrupted by *references* into the approved metric
+ * table, never a sentence with a number typed into it. Resolving those
+ * references is the only way a figure reaches the page, so this component is
+ * where the landing page's impact strip gets its numbers.
  */
 export function MetricProse({
   paragraph,
@@ -35,9 +58,7 @@ export function MetricProse({
         // Segments carry no id, and a paragraph is a frozen literal in the
         // content module — nothing reorders, so the index is stable.
         isMetricQuote(segment) ? (
-          <strong key={index} className="tnum font-semibold text-accent">
-            {quoteOf(segment)}
-          </strong>
+          <MetricValue key={index} reference={segment} />
         ) : (
           <Fragment key={index}>{segment}</Fragment>
         ),

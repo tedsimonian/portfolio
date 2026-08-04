@@ -1,5 +1,6 @@
 import { type Claim, type Paragraph, fromTed } from '@/content/claims'
 import { contactLink, profile } from '@/content/profile'
+import { CAREER_ANCHOR } from '@/content/work'
 
 /**
  * The landing page's own words — the hero, the impact strip, the headings for
@@ -139,7 +140,7 @@ export type SeeAll = {
   readonly href: string
 }
 
-export type LandingSection = {
+type LandingSection = {
   /** Small and calm, like the strip's. The content is the loud part. */
   readonly heading: string
   readonly seeAll?: SeeAll
@@ -162,7 +163,11 @@ export type LandingSection = {
 export const landingSections = {
   timeline: {
     heading: 'Recent roles',
-    seeAll: { label: 'Full timeline', href: '/work' },
+    // Anchored, not bare `/work`: that page leads with the four case studies,
+    // so a link promising the full timeline that lands above them delivers
+    // something else first. The featured strip's link below is the one that
+    // wants the top of the page.
+    seeAll: { label: 'Full timeline', href: `/work#${CAREER_ANCHOR}` },
   },
   featured: {
     heading: 'Featured work',
