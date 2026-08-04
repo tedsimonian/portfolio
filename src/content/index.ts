@@ -18,7 +18,8 @@
  *   `linkedin-experience.md`, plus education and the patent.
  * - `projects.ts` / `play.ts` / `case-studies.ts` — §13's two project tiers,
  *   §21's `/play` entries, and §9's four case studies with their slugs.
- * - `landing.ts` — the hero, impact strip and board tiles settled on issue #8.
+ * - `landing.ts` — the hero, impact strip and board tiles settled on issue #8,
+ *   plus the section headings written when the page was built.
  * - `about.ts` — the origin arc, rewritten on issue #15 from the copy vaulted
  *   in `original-site-copy.md`.
  * - `period.ts` — dated ranges, and LinkedIn's inclusive duration arithmetic.

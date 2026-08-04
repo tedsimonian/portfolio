@@ -1,5 +1,6 @@
 import Image from 'next/image'
 
+import { type BoardRing, type BoardTile, boardTiles } from '@/content'
 import portrait from '@/images/ted-portrait.png'
 
 /**
@@ -78,8 +79,13 @@ const FIELD_SCALE = '2.5rem'
 /**
  * Clockwise from the top, in units of (--hex-step-x, --hex-step-y): the six
  * neighbours of a flat-top hex — two vertical, four diagonal.
+ *
+ * `BoardRing` rather than an array, and the same type `boardTiles` carries: a
+ * tile is placed at the offset with its own index, so the two lengths are one
+ * constraint spanning a module boundary. Stating it in the type is what makes a
+ * seventh destination fail the build instead of the server render.
  */
-const RING: Array<[number, number]> = [
+const RING: BoardRing<[number, number]> = [
   [0, -1],
   [1, -0.5],
   [1, 0.5],
@@ -89,41 +95,12 @@ const RING: Array<[number, number]> = [
 ]
 
 /* --------------------------------------------------------------------------
-   Destinations — design-decisions.md §15. Six tiles, nothing empty. Résumé
-   links straight to the PDF; there is no writing section.
+   Component. The six destinations are `boardTiles` in the content layer —
+   design-decisions.md §15, worded on issue #8, and the same array the rest of
+   the site reads, so the labels cannot drift from the ones settled there.
    -------------------------------------------------------------------------- */
 
-type Tile = {
-  label: string
-  hint: string
-  href: string
-  external?: boolean
-}
-
-const TILES: Tile[] = [
-  { label: 'Work', hint: 'four case studies', href: '/work' },
-  { label: 'Builds', hint: 'things I shipped', href: '/builds' },
-  { label: 'Play', hint: 'games & side quests', href: '/play' },
-  { label: 'About', hint: 'the origin arc', href: '/about' },
-  {
-    label: 'Résumé',
-    hint: 'PDF, one page',
-    href: '/ted-simonian-resume.pdf',
-    external: true,
-  },
-  {
-    label: 'Contact',
-    hint: 'straight to my inbox',
-    href: 'mailto:tedsimonian@gmail.com',
-    external: true,
-  },
-]
-
-/* --------------------------------------------------------------------------
-   Component
-   -------------------------------------------------------------------------- */
-
-function BoardTile({ index, tile }: { index: number; tile: Tile }) {
+function Tile({ index, tile }: { index: number; tile: BoardTile }) {
   const [cx, cy] = RING[index]
 
   return (
@@ -246,8 +223,8 @@ export function HexBoard() {
 
       <nav aria-label="Sections">
         <ul className="absolute inset-0">
-          {TILES.map((tile, i) => (
-            <BoardTile key={tile.label} index={i} tile={tile} />
+          {boardTiles.map((tile, i) => (
+            <Tile key={tile.label} index={i} tile={tile} />
           ))}
         </ul>
       </nav>

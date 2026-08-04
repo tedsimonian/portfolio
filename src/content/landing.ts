@@ -2,17 +2,20 @@ import { type Claim, type Paragraph, fromTed } from '@/content/claims'
 import { contactLink, profile } from '@/content/profile'
 
 /**
- * The landing page's own words — the hero, the impact strip, and the six board
- * tiles.
+ * The landing page's own words — the hero, the impact strip, the headings for
+ * the sections under it, and the six board tiles.
  *
  * ## Where this copy comes from
  *
  * Every string below was settled with Ted in the grilling session recorded on
  * **issue #8**, whose resolution says each one is final and quotable character
- * for character. That ticket resolved copy only and changed no code, so this
- * module is where its output lands — and it has to land somewhere, because #7's
- * own done-condition is that every page can be built from here with no
- * hardcoded copy, and the headline is the most-read sentence on the site.
+ * for character — with one exception, the section headings in
+ * `landingSections`, which that session did not reach and which account for
+ * themselves where they are declared. That ticket resolved copy only and
+ * changed no code, so this module is where its output lands — and it has to
+ * land somewhere, because #7's own done-condition is that every page can be
+ * built from here with no hardcoded copy, and the headline is the most-read
+ * sentence on the site.
  *
  * `design-decisions.md` §16 locked the *register* and left the wording open; #8
  * closed the wording. Where the two disagree, #8 is the later decision. Two
@@ -124,6 +127,57 @@ export const impactStrip: ImpactStrip = {
 }
 
 /* --------------------------------------------------------------------------
+   The sections under the strip
+   -------------------------------------------------------------------------- */
+
+/**
+ * A quiet "see all" affordance, per `reference-notes.md` §1 — a link on the
+ * section's own line rather than a button under it.
+ */
+export type SeeAll = {
+  readonly label: string
+  readonly href: string
+}
+
+export type LandingSection = {
+  /** Small and calm, like the strip's. The content is the loud part. */
+  readonly heading: string
+  readonly seeAll?: SeeAll
+}
+
+/**
+ * Headings for §7's last three sections — the condensed timeline, the featured
+ * case studies, and contact.
+ *
+ * **These are the only strings on the landing page issue #8 did not settle.**
+ * That session locked the hero, the strip and the six tiles and stopped there,
+ * so these were written when the page was built. They are deliberately flat
+ * labels rather than voice, which keeps them out of the way of the whole-site
+ * copy pass issue #1 has waiting under "Not yet specified".
+ *
+ * There is no contact heading with a sentence under it: §19 wants the address
+ * itself to be the prominent thing, and a line of framing above it would be the
+ * loudest object in a block whose whole job is to hand over an email.
+ */
+export const landingSections = {
+  timeline: {
+    heading: 'Recent roles',
+    seeAll: { label: 'Full timeline', href: '/work' },
+  },
+  featured: {
+    heading: 'Featured work',
+    // Not "all four": §9 fixes the set at exactly four and the section shows
+    // every one of them, so a label promising the full set would promise what
+    // the reader has just scrolled past. `/work` is where they are read, not
+    // where more of them appear.
+    seeAll: { label: 'Read the case studies', href: '/work' },
+  },
+  contact: {
+    heading: 'Contact',
+  },
+} as const satisfies Record<string, LandingSection>
+
+/* --------------------------------------------------------------------------
    Board tiles — design-decisions.md §15, worded on issue #8
    -------------------------------------------------------------------------- */
 
@@ -136,6 +190,17 @@ export type BoardTile = {
 }
 
 /**
+ * Exactly six of something, one per ring position.
+ *
+ * A tuple rather than an array because the ring is not a list that happens to
+ * have six things in it: §15's geometry *is* six, and a consumer places each
+ * entry at the position with its index. `HexBoard` holds its six offsets in this
+ * shape too, so a seventh destination is a type error at the array that gained
+ * it rather than an `undefined` position at render.
+ */
+export type BoardRing<T> = readonly [T, T, T, T, T, T]
+
+/**
  * Six tiles, one ring, nothing empty (§15). There is no writing section: Ted has
  * no articles, and an empty section reads worse than no section.
  *
@@ -143,11 +208,13 @@ export type BoardTile = {
  * `text-micro` inside a tile `2R` wide with `px-3` padding — which is why none
  * of them names a project or an employer. That was tried and ruled out on #8.
  *
- * `Résumé` lost its accents on #8, everywhere on the site. The board component
- * still spells it the old way and still carries its own copy of these strings;
- * swapping it onto this module is the landing-page ticket's job, not this one's.
+ * `Résumé` lost its accents on #8, everywhere on the site. Both boards on the
+ * site read their labels off this array — `HexBoard` takes the destinations
+ * whole, and the styleguide's ring diagram takes the labels and keeps only its
+ * own vertex positions — so the labels, the hints and the spelling have exactly
+ * one home.
  */
-export const boardTiles: readonly BoardTile[] = [
+export const boardTiles: BoardRing<BoardTile> = [
   { label: 'Work', hint: 'four case studies', href: '/work' },
   { label: 'Builds', hint: "everything I've built", href: '/builds' },
   { label: 'Play', hint: 'games I made', href: '/play' },

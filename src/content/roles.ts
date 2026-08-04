@@ -1,5 +1,5 @@
 import { type Claim, fromLinkedIn } from '@/content/claims'
-import { type Period, yearsInPeriod } from '@/content/period'
+import { type Period, periodContains, yearsInPeriod } from '@/content/period'
 
 /**
  * The career timeline — `design-decisions.md` §11, decoded from
@@ -10,6 +10,12 @@ import { type Period, yearsInPeriod } from '@/content/period'
  * repeated here so nobody re-introduces them: CargoSprout ends **Nov** 2023, not
  * Oct, and the LottieFiles role is worked from **South Korea**, not Vancouver.
  * LottieFiles is dated to Aug 2026 rather than "Present" per §12.
+ *
+ * One deviation, and it is punctuation rather than substance: the LottieFiles
+ * title separates with a plain hyphen where LinkedIn sets an em dash. Ted's
+ * writing rule bars the em dash from anything the site ships, that title is the
+ * only one of the nine that carries one, and it renders on the landing page. A
+ * `Claim` would not have been normalized this way; a title is a label.
  *
  * **Yudae Labs is absent**, per §11 — it appears nowhere on LinkedIn, and an
  * unverifiable founder title next to verifiable work invites scrutiny. It is not
@@ -32,8 +38,9 @@ import { type Period, yearsInPeriod } from '@/content/period'
  * as the anchor roles rather than an exhaustive whitelist.
  *
  * Bullets are stored for every role regardless of tier, because this file's job
- * is to be a faithful decode of the source. `tier` is a presentation hint; the
- * work and landing tickets decide what a compact entry actually shows.
+ * is to be a faithful decode of the source. `tier` is a presentation hint;
+ * `condensedTimeline` below is what the landing page made of it, and the `/work`
+ * ticket still decides what a compact entry actually shows.
  */
 
 /** How much of an entry a page is expected to show. */
@@ -91,12 +98,18 @@ export type CareerBreak = {
 
 export type TimelineEntry = Role | CareerBreak
 
-/** Newest first, as LinkedIn orders them. */
-export const timeline: readonly TimelineEntry[] = [
+/**
+ * Newest first, as LinkedIn orders them.
+ *
+ * `as const satisfies` rather than an annotation: the constraint is still
+ * checked entry by entry, but the literal `tier` values survive into the type,
+ * which is what lets `DetailedTierIsInhabited` below be checked at all.
+ */
+export const timeline = [
   {
     kind: 'role',
     id: 'lottiefiles',
-    title: 'Senior Full Stack Engineer — Plugins Team',
+    title: 'Senior Full Stack Engineer - Plugins Team',
     organization: 'LottieFiles',
     employmentType: 'Full-time',
     // "Present" on LinkedIn; §12 dates the role to Aug 2026 on the site, and
@@ -279,16 +292,67 @@ export const timeline: readonly TimelineEntry[] = [
       fromLinkedIn('Created WordPress sites for small businesses.'),
     ],
   },
-]
+] as const satisfies readonly TimelineEntry[]
+
+/**
+ * The timeline's entries at the literal types the array above gives them, which
+ * is narrower than `TimelineEntry` and is what the tier check below reads.
+ */
+type TimelineEntryOf = (typeof timeline)[number]
+type RoleOf = Extract<TimelineEntryOf, { kind: 'role' }>
+
+/**
+ * At least one role is tiered `detailed`. Retiering the last of them is a red
+ * build here, on this line, rather than a `TypeError` when `detailedSpan` below
+ * indexes an empty array — which would take down every page importing the
+ * content barrel and point at this file instead of at the tiering that caused
+ * it. §7's condensed strip has nothing to show without one anyway.
+ */
+type Assert<T extends true> = T
+export type DetailedTierIsInhabited = Assert<
+  [Extract<RoleOf, { tier: 'detailed' }>] extends [never] ? false : true
+>
 
 /** The entries a page renders in full, newest first. */
 export const detailedRoles: readonly Role[] = timeline.filter(
-  (entry): entry is Role => entry.kind === 'role' && entry.tier === 'detailed',
+  (entry): entry is RoleOf =>
+    entry.kind === 'role' && entry.tier === 'detailed',
+)
+
+/**
+ * The years the detailed roles cover. The timeline is newest first, so the span
+ * runs from the last of them to the first, and `DetailedTierIsInhabited` is
+ * what makes both ends real.
+ */
+const detailedSpan: Period = {
+  start: detailedRoles[detailedRoles.length - 1].period.start,
+  end: detailedRoles[0].period.end,
+}
+
+/**
+ * What the landing page's condensed strip shows — §7 asks for recent roles
+ * only, with `/work` carrying the rest.
+ *
+ * The detailed four, and any break that falls between them. The break stays:
+ * §11 keeps it on the site deliberately, and a strip that prints its own dates
+ * would otherwise show a year-long hole with nothing accounting for it, which
+ * is the reading §11 was avoiding in the first place.
+ *
+ * The same reasoning is why a break has to be *inside* `detailedSpan` rather
+ * than merely present: one dated outside it would arrive in the strip with no
+ * surrounding role to account for it, which is that unexplained hole again with
+ * the terms reversed.
+ */
+export const condensedTimeline: readonly TimelineEntry[] = timeline.filter(
+  (entry) =>
+    entry.kind === 'break'
+      ? periodContains(detailedSpan, entry.period)
+      : entry.tier === 'detailed',
 )
 
 /** The pre-2019 entries, which §11 collapses into a compact list. */
 export const compactRoles: readonly Role[] = timeline.filter(
-  (entry): entry is Role => entry.kind === 'role' && entry.tier === 'compact',
+  (entry): entry is RoleOf => entry.kind === 'role' && entry.tier === 'compact',
 )
 
 /**
@@ -308,8 +372,8 @@ export const compactRoles: readonly Role[] = timeline.filter(
  * needs to print the range itself.
  */
 const careerSpan: Period = timeline
-  .filter((entry): entry is Role => entry.kind === 'role')
-  .map((role) => role.period)
+  .filter((entry): entry is RoleOf => entry.kind === 'role')
+  .map((role): Period => role.period)
   .reduce((span, period) => ({
     start: period.start < span.start ? period.start : span.start,
     end: period.end > span.end ? period.end : span.end,
@@ -332,7 +396,7 @@ export const careerYears: number = yearsInPeriod(careerSpan)
  */
 export function roleById(id: RoleId): Role {
   const role = timeline.find(
-    (entry): entry is Role => entry.kind === 'role' && entry.id === id,
+    (entry): entry is RoleOf => entry.kind === 'role' && entry.id === id,
   )
   if (!role) throw new Error(`No role is defined for "${id}".`)
   return role

@@ -52,13 +52,21 @@ function partsOf(yearMonth: YearMonth): { year: number; month: number } {
 }
 
 /**
+ * A `YearMonth` as a single number, so two of them can be compared and
+ * subtracted without a second notion of order living alongside this one. The
+ * origin is arbitrary; only differences and comparisons are meaningful.
+ */
+function ordinalOf(yearMonth: YearMonth): number {
+  const { year, month } = partsOf(yearMonth)
+  return year * MONTHS_PER_YEAR + month
+}
+
+/**
  * Months in a period, counting both endpoints — LinkedIn's arithmetic, not the
  * intuitive one. See the note at the top of the file.
  */
 export function monthsInPeriod({ start, end }: Period): number {
-  const from = partsOf(start)
-  const to = partsOf(end)
-  return (to.year - from.year) * MONTHS_PER_YEAR + (to.month - from.month) + 1
+  return ordinalOf(end) - ordinalOf(start) + 1
 }
 
 /** `1 yr`, `2 yrs` — LinkedIn abbreviates both units and pluralizes both. */
@@ -95,6 +103,14 @@ export function durationOf(period: Period): string {
  */
 export function yearsInPeriod(period: Period): number {
   return Math.floor(monthsInPeriod(period) / MONTHS_PER_YEAR)
+}
+
+/** Whether one period falls inside another, both endpoints included. */
+export function periodContains(outer: Period, inner: Period): boolean {
+  return (
+    ordinalOf(inner.start) >= ordinalOf(outer.start) &&
+    ordinalOf(inner.end) <= ordinalOf(outer.end)
+  )
 }
 
 /** `2024-11` becomes `Nov 2024`. */
