@@ -101,6 +101,15 @@ export const caseStudies: readonly CaseStudy[] = [
   },
 ]
 
+/**
+ * Where a study lives. One function rather than a `/work/${slug}` written into
+ * every card and list that links to one, so the route shape stays a single
+ * decision.
+ */
+export function caseStudyHref(slug: CaseStudySlug): string {
+  return `/work/${slug}`
+}
+
 export function caseStudyBySlug(slug: CaseStudySlug): CaseStudy {
   const study = caseStudies.find((candidate) => candidate.slug === slug)
   if (!study) throw new Error(`No case study is defined for "${slug}".`)
