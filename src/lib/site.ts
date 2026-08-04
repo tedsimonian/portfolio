@@ -147,9 +147,9 @@ export type PageMetadataInput = {
  * **The picture is looked up rather than passed in.** `og-cards.ts` keys a card
  * on the route it belongs to, and this function already knows the route, so a
  * new page cannot ship carrying the home page's card by omission and a route
- * that should have none cannot acquire one from a copied line. `/play` is the
- * live case: it has no card on purpose, and it gets none here without anybody
- * having to remember.
+ * that should have none cannot acquire one from a copied line. `/styleguide` is
+ * the live case: it comes through here like every other page and has no card on
+ * purpose, and it gets none without anybody having to remember.
  *
  * `twitter` is `summary_large_image` because the card is 1200x630, and X falls
  * back to a plain summary where no image resolves, which is what the routes

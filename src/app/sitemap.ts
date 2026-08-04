@@ -14,8 +14,8 @@ import { absoluteUrl } from '@/lib/site'
  * literal list, because there is nothing to derive them from that would not be
  * a worse oracle than the list itself.
  *
- * The two off-site destinations on the board, the resume PDF and the mailto,
- * are not routes and are not here. A sitemap describes pages of this site.
+ * The three off-site destinations on the board are not routes and are not here.
+ * A sitemap describes pages of this site.
  *
  * ## What is deliberately out, and how that stays deliberate
  *

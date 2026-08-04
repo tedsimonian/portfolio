@@ -43,10 +43,12 @@ export function generateStaticParams(): { card: string }[] {
 
 export const dynamicParams = false
 
-// `noindex`, and then the same three refusals `/play` makes, for the same
-// reason: metadata inherits field by field, and the root layout's fields are the
-// home page's. A render target that quietly claimed `/` as its canonical and
-// unfurled as the home page would be a strange thing to leave in a build.
+// `noindex`, and then three refusals that have to be written out, because
+// metadata inherits field by field and the root layout's fields are the home
+// page's. Declaring nothing here does not mean none of them: it means this route
+// claims `/` as its canonical and unfurls as the home page, which is a strange
+// thing to leave in a build for a page that only exists to be screenshotted.
+// Verified by reading the served HTML, which is how it was found.
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
   alternates: null,
