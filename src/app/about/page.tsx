@@ -3,15 +3,15 @@ import Image from 'next/image'
 
 import { Container } from '@/components/Container'
 import {
-  type ContactLink,
   about,
   education,
   formatYearRange,
   profile,
   routeDescriptions,
 } from '@/content'
-import { pageMetadata } from '@/lib/site'
 import portrait from '@/images/ted-portrait.png'
+import { newTabProps } from '@/lib/contact'
+import { pageMetadata } from '@/lib/site'
 
 /**
  * The origin arc, landing in the present — design-decisions.md §17.
@@ -39,17 +39,6 @@ export const metadata: Metadata = pageMetadata({
   title: about.title,
   description: routeDescriptions.about,
 })
-
-/**
- * `mailto:` hands off to a mail client, so a new tab for it only leaves an
- * empty one behind. Everything else that leaves the site — the two profiles and
- * the résumé PDF — opens alongside the page rather than replacing it.
- */
-const SAME_TAB_SCHEME = 'mailto:'
-
-function opensInNewTab(link: ContactLink): boolean {
-  return link.external && !link.href.startsWith(SAME_TAB_SCHEME)
-}
 
 function RailHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -138,9 +127,7 @@ export default function About() {
                 <li key={link.id}>
                   <a
                     href={link.href}
-                    {...(opensInNewTab(link)
-                      ? { target: '_blank', rel: 'noreferrer' }
-                      : {})}
+                    {...newTabProps(link)}
                     className="text-small font-medium text-accent transition-colors duration-(--duration-quick) ease-quest hover:text-accent-hover"
                   >
                     {link.label}

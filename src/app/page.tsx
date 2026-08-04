@@ -5,31 +5,36 @@ import { Container } from '@/components/Container'
 import { HexBoard } from '@/components/HexBoard'
 import { MetricProse } from '@/components/MetricProse'
 import { Section } from '@/components/Section'
-import { GitHubIcon, LinkedInIcon } from '@/components/SocialIcons'
 import { TimelineRow } from '@/components/TimelineRow'
 import {
   type CaseStudy,
-  type ContactLink,
   caseStudies,
   caseStudyHref,
   condensedTimeline,
-  contactLink,
   hero,
   impactStrip,
   landingSections,
 } from '@/content'
 
 /**
- * The landing page — design-decisions.md §7's five sections, in its order:
- * board hero, impact strip, condensed timeline, featured case studies, contact.
+ * The landing page — design-decisions.md §7's sections, in its order: board
+ * hero, impact strip, condensed timeline, featured case studies.
+ *
+ * **§7's fifth section, contact, is no longer one of them.** It moved into the
+ * `Footer`, which puts §19's block under every page rather than under this one,
+ * and Ted settled that on 4 Aug 2026. Read `Footer`'s doc block before
+ * concluding the decision was dropped: the requirement was not weakened, it was
+ * widened, and a reader who arrives on a case study from a search result can now
+ * reach Ted without coming back here first. Do not restore a contact section to
+ * this page; two copies of one address within a screen was the reason it left.
  *
  * **The thing this page has to get right is §5.** The board owns the first
  * viewport and is the primary way in, but nothing is gated behind it: a reader
  * who never touches a tile scrolls straight past the hero into the proof, the
- * dates, the work and an email address. Every destination the board offers is
- * reachable from the scroll as well — `/work` from the timeline and the
- * featured strip, the résumé and the inbox from the contact block — so the
- * board is the hero rather than the door.
+ * dates and the work, and off the bottom into an email address. Every
+ * destination the board offers is reachable from the scroll as well — `/work`
+ * from the timeline and the featured strip, the résumé and the inbox from the
+ * footer — so the board is the hero rather than the door.
  *
  * Every word here comes from `src/content`. There is no sentence in this file.
  * The two mechanisms behind that are not the same one, and it is worth knowing
@@ -160,65 +165,6 @@ function Featured() {
 }
 
 /* --------------------------------------------------------------------------
-   Contact — design-decisions.md §19. Direct email, prominent, visible as plain
-   text; LinkedIn, GitHub and the résumé alongside. No form, no scheduling link.
-   -------------------------------------------------------------------------- */
-
-const CONTACT_ICONS: Partial<
-  Record<ContactLink['id'], React.ComponentType<{ className?: string }>>
-> = {
-  linkedin: LinkedInIcon,
-  github: GitHubIcon,
-}
-
-function AlongsideLink({ link }: { link: ContactLink }) {
-  const Icon = CONTACT_ICONS[link.id]
-
-  return (
-    <a
-      href={link.href}
-      {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-      className="group flex items-center gap-2 text-small font-medium text-ink-muted transition-colors duration-(--duration-quick) ease-quest hover:text-ink"
-    >
-      {Icon ? (
-        <Icon className="h-5 w-5 fill-ink-faint transition-colors duration-(--duration-quick) ease-quest group-hover:fill-ink" />
-      ) : null}
-      {link.label}
-    </a>
-  )
-}
-
-function Contact() {
-  const email = contactLink('email')
-
-  return (
-    <Section {...landingSections.contact} id="contact">
-      <div className={MEASURE}>
-        {/* The address itself, and the largest thing in the block — §19 wants
-            it visible as plain text, so the mailto is a convenience on top of
-            the address rather than a substitute for it.
-
-            One step down below `sm`: `text-heading` bottoms out at 1.625rem,
-            which is a shade too wide for the address inside a 320px viewport
-            and breaks it mid-word. It is still the loudest thing on the screen
-            at `text-subheading`, which is the part that matters. */}
-        <a
-          href={email.href}
-          className="text-subheading break-words text-accent transition-colors duration-(--duration-quick) ease-quest hover:text-accent-hover sm:text-heading"
-        >
-          {email.label}
-        </a>
-        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <AlongsideLink link={contactLink('linkedin')} />
-          <AlongsideLink link={contactLink('github')} />
-          <AlongsideLink link={contactLink('resume')} />
-        </div>
-      </div>
-    </Section>
-  )
-}
-
-/* --------------------------------------------------------------------------
    The page
    -------------------------------------------------------------------------- */
 
@@ -229,7 +175,6 @@ export default function Home() {
       <ImpactStrip />
       <Timeline />
       <Featured />
-      <Contact />
     </>
   )
 }

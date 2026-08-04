@@ -84,6 +84,13 @@ Of the links checked so far, one guessed Adobe URL was a soft 404 served as `200
 `design-decisions.md` §21 governs what may be linked at all, and no private repository ever may be.
 Its claim that `tedsimonian/equity-agent` is private is stale; that repository is public and its link is allowed.
 
+## Contact
+
+`design-decisions.md` §19's block is the footer, on every page, and the landing page has no contact section: Ted moved it there on 2026-08-04 and the reasoning is in `src/components/Footer.tsx`'s doc block.
+Read that before concluding §19 was dropped, and do not add a contact section back to `src/app/page.tsx`; two copies of one address within a screen is what removing it bought.
+The About page's "Elsewhere" rail is a different thing on a different page and stays.
+Every address, URL and label comes from `profile.links`, the new-tab rule from `src/lib/contact.ts`, and the lead-in and legal line from `src/content/footer.ts`; nothing about reaching Ted is written into a component.
+
 ## Header navigation
 
 `src/components/Header.tsx` carries the routes that exist, in `boardTiles` order, and each new route's ticket adds its own link.
