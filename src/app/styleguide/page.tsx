@@ -194,7 +194,7 @@ const RING = [
   { label: 'Builds', dx: 0, dy: 1 },
   { label: 'Play', dx: -0.8660254, dy: 0.5 },
   { label: 'About', dx: -0.8660254, dy: -0.5 },
-  { label: 'Résumé', dx: 0, dy: -1 },
+  { label: 'Resume', dx: 0, dy: -1 },
   { label: 'Contact', dx: 0.8660254, dy: -0.5 },
 ] as const
 
@@ -673,7 +673,7 @@ export default function StyleGuide() {
         </div>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Button href="/ted-simonian-resume.pdf">Download résumé</Button>
+          <Button href="/ted-simonian-resume.pdf">Download resume</Button>
           <Button href="/about" variant="secondary">
             Read the about page
           </Button>

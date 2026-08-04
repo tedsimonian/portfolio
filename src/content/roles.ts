@@ -286,6 +286,19 @@ export const detailedRoles: readonly Role[] = timeline.filter(
   (entry): entry is Role => entry.kind === 'role' && entry.tier === 'detailed',
 )
 
+/**
+ * What the landing page's condensed strip shows — §7 asks for recent roles
+ * only, with `/work` carrying the rest.
+ *
+ * The detailed four, and any break that falls between them. The break stays:
+ * §11 keeps it on the site deliberately, and a strip that prints its own dates
+ * would otherwise show a year-long hole with nothing accounting for it, which
+ * is the reading §11 was avoiding in the first place.
+ */
+export const condensedTimeline: readonly TimelineEntry[] = timeline.filter(
+  (entry) => entry.kind === 'break' || entry.tier === 'detailed',
+)
+
 /** The pre-2019 entries, which §11 collapses into a compact list. */
 export const compactRoles: readonly Role[] = timeline.filter(
   (entry): entry is Role => entry.kind === 'role' && entry.tier === 'compact',

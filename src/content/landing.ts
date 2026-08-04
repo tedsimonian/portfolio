@@ -124,6 +124,53 @@ export const impactStrip: ImpactStrip = {
 }
 
 /* --------------------------------------------------------------------------
+   The sections under the strip
+   -------------------------------------------------------------------------- */
+
+/**
+ * A quiet "see all" affordance, per `reference-notes.md` §1 — a link on the
+ * section's own line rather than a button under it.
+ */
+export type SeeAll = {
+  readonly label: string
+  readonly href: string
+}
+
+export type LandingSection = {
+  /** Small and calm, like the strip's. The content is the loud part. */
+  readonly heading: string
+  readonly seeAll?: SeeAll
+}
+
+/**
+ * Headings for §7's last three sections — the condensed timeline, the featured
+ * case studies, and contact.
+ *
+ * **These are the only strings on the landing page issue #8 did not settle.**
+ * That session locked the hero, the strip and the six tiles and stopped there,
+ * so these were written when the page was built. They are deliberately flat
+ * labels rather than voice, which keeps them out of the way of the whole-site
+ * copy pass issue #1 has waiting under "Not yet specified".
+ *
+ * There is no contact heading with a sentence under it: §19 wants the address
+ * itself to be the prominent thing, and a line of framing above it would be the
+ * loudest object in a block whose whole job is to hand over an email.
+ */
+export const landingSections = {
+  timeline: {
+    heading: 'Recent roles',
+    seeAll: { label: 'Full timeline', href: '/work' },
+  },
+  featured: {
+    heading: 'Featured work',
+    seeAll: { label: 'All four case studies', href: '/work' },
+  },
+  contact: {
+    heading: 'Contact',
+  },
+} as const satisfies Record<string, LandingSection>
+
+/* --------------------------------------------------------------------------
    Board tiles — design-decisions.md §15, worded on issue #8
    -------------------------------------------------------------------------- */
 
@@ -143,9 +190,9 @@ export type BoardTile = {
  * `text-micro` inside a tile `2R` wide with `px-3` padding — which is why none
  * of them names a project or an employer. That was tried and ruled out on #8.
  *
- * `Résumé` lost its accents on #8, everywhere on the site. The board component
- * still spells it the old way and still carries its own copy of these strings;
- * swapping it onto this module is the landing-page ticket's job, not this one's.
+ * `Résumé` lost its accents on #8, everywhere on the site. `HexBoard` reads its
+ * six destinations straight off this array, so the labels, the hints and the
+ * spelling all have exactly one home.
  */
 export const boardTiles: readonly BoardTile[] = [
   { label: 'Work', hint: 'four case studies', href: '/work' },
