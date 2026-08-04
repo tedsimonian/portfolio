@@ -10,16 +10,17 @@
   // only narrow it.
 
   "rules": {
-    // The site is being rebuilt foundation-first: the typed content data layer
-    // (#7) lands before the pages that consume it, and MDX/motion are installed
-    // for routes that don't exist yet. Under the default `error` these rules fail
-    // the commit gate on work that is correct and forward-declared.
-    // Demoted to advisory for the rebuild; restore to `error` at #18 "Verify the
-    // whole site", when every route exists and a genuinely unused export is a bug.
-    "unused-exports": "warn",
-    "unused-files": "warn",
-    "unused-types": "warn",
-    "unused-dependencies": "warn",
+    // These four were advisory for the rebuild, because the site was built
+    // foundation-first: the typed content data layer (#7) landed before the pages
+    // that consume it, and MDX/motion were installed for routes that did not exist
+    // yet, so under the default `error` they failed the commit gate on work that
+    // was correct and forward-declared.
+    // Restored to `error` at #18 "Verify the whole site". Every route now exists,
+    // nothing is forward-declared any more, and a genuinely unused export is a bug.
+    "unused-exports": "error",
+    "unused-files": "error",
+    "unused-types": "error",
+    "unused-dependencies": "error",
 
     // Opt-in API-hygiene check, off by default. Worth having while the content
     // data layer is designed: a public signature leaking a same-file private type

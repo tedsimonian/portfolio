@@ -55,7 +55,8 @@ The timeline's plain strings are checked too, not only its `Claim`s: `check-cont
 A shipped string that deliberately departs from the vault needs an entry in `NORMALIZED_DECODES` there, which pins both the vault's wording and the site's.
 The comparison itself is never loosened, and editing either half of a pinned pair fails the test.
 
-Those four bodies are still lorem, so no page may send a reader to one: `CASE_STUDY_BODIES_ARE_PLACEHOLDERS` in `src/content/case-studies.ts` gates the project cards, and issue #11 flips it when it lands.
+The four bodies carry real copy as of #11, and every page that names a study now links to it; the `CASE_STUDY_BODIES_ARE_PLACEHOLDERS` gate that held those links back is gone with it.
+They are written to the claim ceiling above, so read §10 before editing one.
 
 Prettier's MDX parser is MDX v1 era and escapes the delimiters of a **multi-line** `{/* … */}` comment, leaving a file MDX 3 cannot parse.
 Write one comment per line in `.mdx`, or `pnpm format` and `pnpm build` will disagree.
@@ -79,10 +80,12 @@ The manifest route is `/og-manifest.json` and must never move under `/og`, where
 
 ## Outbound links
 
-Open a URL in a browser before shipping it; a status code alone proves nothing.
-Of the links checked so far, one guessed Adobe URL was a soft 404 served as `200`, and `agreementexpress.com` 301s onto the acquirer's site.
+Open a URL in a browser before shipping it; a status code alone proves nothing, in either direction.
+One guessed Adobe URL was a soft 404 served as `200`, and `agreementexpress.com` 301s onto the acquirer's site.
+The Figma Community link fails the other way: CloudFront answers a headless browser with `403 Request blocked` and an ordinary user agent with the real page, so set a normal UA before calling it dead.
 `design-decisions.md` §21 governs what may be linked at all, and no private repository ever may be.
 Its claim that `tedsimonian/equity-agent` is private is stale; that repository is public and its link is allowed.
+Every outbound link was opened and recorded in `docs/verification.md` on 2026-08-04.
 
 ## Contact
 
@@ -97,6 +100,15 @@ Every address, URL and label comes from `profile.links`, the new-tab rule from `
 The nav is the routes only: three of `boardTiles`' six destinations leave the site and none of them belongs here.
 The row no longer has a width to run out of: the nav wraps to its own line when it stops fitting beside the wordmark, so a fifth and sixth destination need no spacing decision.
 Check 320px anyway when you add one.
+
+## Commit gate
+
+The four structural fallow rules went back to `error` at #18, so new dead code fails the gate.
+The gate only enforces what a change _introduces_: `fallow audit` excludes inherited findings, which is why it passes while `fallow dead-code` reports far more.
+That wider report is expected, not a regression. Twenty-one exports are exported and never imported, and `motion` is a dependency nothing imports; both are known, traced, and listed under "Open for Ted" in `docs/verification.md`.
+`remark-gfm` is flagged there too and must not be removed: `next.config.mjs` names it as a string because Turbopack serialises that config, so no static analysis can see it.
+
+`docs/verification.md` is the whole-site verification record, per route and per gate. Re-run its checks after changing copy, routing, dependencies or the motion tokens, and update it in place.
 
 ## Maintaining this file
 
