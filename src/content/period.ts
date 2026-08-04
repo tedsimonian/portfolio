@@ -86,6 +86,17 @@ export function durationOf(period: Period): string {
   return formatDuration(monthsInPeriod(period))
 }
 
+/**
+ * Whole years in a period, floored — `12 yrs 11 mos` is twelve years.
+ *
+ * The rounding direction is the point: this exists so prose can say how long
+ * something has been going on without overstating it, and rounding up would
+ * quietly add a year of work that has not happened yet.
+ */
+export function yearsInPeriod(period: Period): number {
+  return Math.floor(monthsInPeriod(period) / MONTHS_PER_YEAR)
+}
+
 /** `2024-11` becomes `Nov 2024`. */
 export function formatYearMonth(yearMonth: YearMonth): string {
   const { year, month } = partsOf(yearMonth)
@@ -101,4 +112,16 @@ export function formatYearMonth(yearMonth: YearMonth): string {
 /** `Nov 2024 – Aug 2026`. */
 export function formatPeriod(period: Period): string {
   return `${formatYearMonth(period.start)} ${RANGE_SEPARATOR} ${formatYearMonth(period.end)}`
+}
+
+/**
+ * `2010 – 2012`, for the entries LinkedIn dates to the year rather than the
+ * month — education, which is why it takes two numbers instead of a `Period`.
+ *
+ * It lives here anyway, next to `formatPeriod`, because the separator is the
+ * thing worth having one copy of: two range formatters in two modules is how a
+ * page ends up printing an en dash in one place and a hyphen in another.
+ */
+export function formatYearRange(start: number, end: number): string {
+  return `${start} ${RANGE_SEPARATOR} ${end}`
 }

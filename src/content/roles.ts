@@ -1,5 +1,5 @@
 import { type Claim, fromLinkedIn } from '@/content/claims'
-import { type Period } from '@/content/period'
+import { type Period, yearsInPeriod } from '@/content/period'
 
 /**
  * The career timeline — `design-decisions.md` §11, decoded from
@@ -290,6 +290,38 @@ export const detailedRoles: readonly Role[] = timeline.filter(
 export const compactRoles: readonly Role[] = timeline.filter(
   (entry): entry is Role => entry.kind === 'role' && entry.tier === 'compact',
 )
+
+/**
+ * The span of shipped work: the earliest role's start to the latest role's end.
+ *
+ * Derived rather than written down, because the About page says out loud how
+ * long Ted has been at this, and a figure typed into a sentence goes stale the
+ * first time a role's dates move — silently, since nothing else in the repo
+ * would disagree with it. `YearMonth` is zero-padded, so lexical order is
+ * chronological order and a string comparison is the whole of the arithmetic.
+ *
+ * Roles only. The relocation break falls inside the span either way, and the
+ * claim being made is about time spent working rather than time elapsed.
+ *
+ * Module-local: `careerYears` below is the value pages actually want, and an
+ * exported span with no consumer is just dead surface. Export it when a page
+ * needs to print the range itself.
+ */
+const careerSpan: Period = timeline
+  .filter((entry): entry is Role => entry.kind === 'role')
+  .map((role) => role.period)
+  .reduce((span, period) => ({
+    start: period.start < span.start ? period.start : span.start,
+    end: period.end > span.end ? period.end : span.end,
+  }))
+
+/**
+ * Whole years of shipped work, floored.
+ *
+ * Comes out at the "over 12 years of experience" the résumé summary claims,
+ * which is the check that the derivation matches what Ted already publishes.
+ */
+export const careerYears: number = yearsInPeriod(careerSpan)
 
 /**
  * The role a cross-reference names — the resolver for `CaseStudy.roleId`.

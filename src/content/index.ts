@@ -19,6 +19,8 @@
  * - `projects.ts` / `play.ts` / `case-studies.ts` — §13's two project tiers,
  *   §21's `/play` entries, and §9's four case studies with their slugs.
  * - `landing.ts` — the hero, impact strip and board tiles settled on issue #8.
+ * - `about.ts` — the origin arc, rewritten on issue #15 from the copy vaulted
+ *   in `original-site-copy.md`.
  * - `period.ts` — dated ranges, and LinkedIn's inclusive duration arithmetic.
  *
  * Nothing here renders. There is no JSX and no React import in this directory,
@@ -26,6 +28,7 @@
  * handler, and from a server component alike.
  */
 
+export * from '@/content/about'
 export * from '@/content/case-studies'
 export * from '@/content/claims'
 export * from '@/content/landing'
