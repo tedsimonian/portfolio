@@ -16,7 +16,7 @@
  *    and not another, or drift between the landing page and a case study.
  *    Adding a ninth metric means editing this file, directly under
  *    `EXCLUDED_CLAIMS`, which is §10's do-not-use list sitting there to be read
- *    and which `pnpm check:content` enforces straight out of this file.
+ *    and which `pnpm check:content` holds this module to.
  *
  * 2. **Prose has to name its source.** Every assertion about Ted's record is a
  *    `Claim`, not a `string`, and the only way to make one is to call the
@@ -98,17 +98,24 @@ export function fromPublicArtifact(text: string): Claim<'public'> {
    The ceiling — design-decisions.md §10
    -------------------------------------------------------------------------- */
 
-/** One of §10's excluded subjects, and the strings that would betray it. */
+/** One of §10's excluded subjects. */
 export type ExcludedClaim = {
-  /** The subject, worded as §10 words it. */
-  readonly claim: string
   /**
-   * What `scripts/check-content.mjs` searches the content data for. Empty where
-   * a subject has no token that could be searched for without publishing it:
-   * teammate names are the only such entry, and writing them down here in order
-   * to grep for them would defeat the exclusion.
+   * A stable key for the entry. `scripts/check-content.mjs` keys its search
+   * terms by this and fails when an id here has none, so a ninth exclusion
+   * cannot be written down and left unenforced.
    */
-  readonly terms: readonly string[]
+  readonly id: string
+  /**
+   * The subject, described by its shape rather than by its value.
+   *
+   * Several of these claims *are* a figure, and spelling one out here would put
+   * it in the source the site is built from — which is the thing the entry
+   * exists to prevent, and is not made safe by the entry never being rendered.
+   * The literal strings to search for live in the checker instead: that file is
+   * tooling and never reaches a build.
+   */
+  readonly claim: string
 }
 
 /**
@@ -119,43 +126,43 @@ export type ExcludedClaim = {
  * which is what disqualifies it. The retrospective is context for understanding
  * the work, never a source to quote.
  *
- * `pnpm check:content` reads this array and fails on any `terms` entry it finds
- * in the content data, so the enforced deny list and the documented one are one
- * list rather than two that can drift. It lives here so that what is banned and
- * what is approved are the same screen of the same file.
+ * `pnpm check:content` holds the module to this list, carrying search terms per
+ * `id` and failing when an id here has no entry there, so the documented list
+ * and the enforced one cannot drift apart. The list itself stays here so that
+ * what is banned and what is approved are the same screen of the same file.
  */
 export const EXCLUDED_CLAIMS = [
   {
-    claim: 'the Turborepo monorepo consolidation',
-    terms: ['Turborepo', 'monorepo'],
+    id: 'repositoryConsolidation',
+    claim: 'the repository consolidation work, and the tooling it named',
   },
   {
+    id: 'adrCounts',
     claim: 'ADR counts, and individual ADR numbers',
-    terms: ['ADR', 'ADRs'],
   },
   {
-    claim: 'merge-share figures, including "77% of ecosystem merge commits"',
-    terms: ['merge commits', 'merge share', '77%'],
+    id: 'mergeShare',
+    claim: 'merge-share percentages across the plugin repositories',
   },
   {
+    id: 'commitTotals',
     claim: 'commit totals, overall or per-repo',
-    terms: ['3,175'],
   },
   {
-    claim: 'the plugin likes figure (10K to 15K)',
-    terms: ['15K'],
+    id: 'pluginLikes',
+    claim: 'the plugin likes figure',
   },
   {
+    id: 'teammateNames',
     claim: 'teammate names',
-    terms: [],
   },
   {
+    id: 'moduleAndLineCounts',
     claim: 'module and line counts',
-    terms: ['89 modules', '23,655'],
   },
   {
+    id: 'insertDirection',
     claim: 'the unreleased Lottie to Figma Motion insert direction',
-    terms: ['insert direction'],
   },
 ] as const satisfies readonly ExcludedClaim[]
 

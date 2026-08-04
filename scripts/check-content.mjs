@@ -11,7 +11,8 @@
  *    rather than a paraphrase wearing LinkedIn's authority;
  * 2. that the derived duration labels agree with the ones LinkedIn prints, which
  *    is what proves no start or end month was transcribed wrong;
- * 3. that nothing §10 excludes has crept into the module.
+ * 3. that nothing §10 excludes has crept into the module, and that every one of
+ *    §10's exclusions is something this file actually looks for.
  *
  * Deliberately textual: it reads the source a reviewer reads, not a compiled
  * artifact, so it needs no runner, no bundler and no dependencies.
@@ -32,8 +33,8 @@ import process from 'node:process'
 
 // The real function the pages will call, and the real deny list they are held
 // to, imported rather than reimplemented or transcribed, so this checks the
-// shipped arithmetic and the documented exclusions rather than second copies of
-// either that could drift. Node strips the types; neither module imports
+// shipped arithmetic against the shipped exclusions rather than second copies
+// of either that could drift. Node strips the types; neither module imports
 // anything, so nothing else has to resolve. The independent oracle is
 // `PUBLISHED_DURATIONS` below, which comes from the vault rather than from this
 // codebase.
@@ -47,11 +48,30 @@ const CONTENT_DIR = 'src/content'
 const APPROVED_METRIC_COUNT = 8
 
 /**
- * Terms that would betray one of §10's excluded claims if they were published.
- * `EXCLUDED_CLAIMS` names them on purpose as the deny list, so matches inside a
- * comment or inside that array are expected; this looks at data only.
+ * The strings that would betray one of §10's excluded claims, keyed by the id
+ * `claims.ts` gives each one.
+ *
+ * They live here rather than beside the claims themselves because several of
+ * them *are* the forbidden figure, and this file is tooling: it is never
+ * bundled and never reaches a build, while `src/` is. So `EXCLUDED_CLAIMS`
+ * carries the prose, this carries the tokens, and the coverage check in part 3
+ * is what stops the two from drifting apart.
+ *
+ * `teammateNames` is empty deliberately. Every token that would find one is a
+ * name, and writing the names down in order to grep for them would publish the
+ * thing the exclusion exists to withhold. It is still listed, because coverage
+ * is what proves the entry was considered rather than forgotten.
  */
-const excludedTerms = EXCLUDED_CLAIMS.flatMap((excluded) => excluded.terms)
+const EXCLUDED_TERMS = {
+  repositoryConsolidation: ['Turborepo', 'monorepo'],
+  adrCounts: ['ADR', 'ADRs'],
+  mergeShare: ['merge commits', 'merge share', '77%'],
+  commitTotals: ['3,175'],
+  pluginLikes: ['15K'],
+  teammateNames: [],
+  moduleAndLineCounts: ['89 modules', '23,655'],
+  insertDirection: ['insert direction'],
+}
 
 /**
  * LinkedIn's published duration for each entry, newest first, matched against
@@ -165,7 +185,25 @@ periods.forEach(([, start, end], index) => {
 
 /* -- 3. the ceiling holds -------------------------------------------------- */
 
-for (const term of excludedTerms) {
+// Both directions, because both drift the same way: a ninth exclusion added to
+// §10 with nothing to search for, and a term list left behind by an exclusion
+// that was reworded or removed.
+const excludedIds = EXCLUDED_CLAIMS.map((excluded) => excluded.id)
+const unsearched = excludedIds.filter(
+  (id) => !Object.hasOwn(EXCLUDED_TERMS, id),
+)
+const orphaned = Object.keys(EXCLUDED_TERMS).filter(
+  (id) => !excludedIds.includes(id),
+)
+
+check(
+  unsearched.length === 0 && orphaned.length === 0,
+  `all ${excludedIds.length} of §10's exclusions have terms to search for`,
+)
+for (const id of unsearched) console.log(`      nothing searched for: ${id}`)
+for (const id of orphaned) console.log(`      no such exclusion: ${id}`)
+
+for (const term of Object.values(EXCLUDED_TERMS).flat()) {
   const pattern = new RegExp(
     `(?<![A-Za-z0-9])${escapeRegExp(term)}(?![A-Za-z0-9])`,
     'i',
