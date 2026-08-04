@@ -2,19 +2,23 @@ import { type Metadata } from 'next'
 
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
+import { profile } from '@/content'
 import { fontVariables } from '@/styles/fonts'
 
 import '@/styles/tailwind.css'
 
 // Placeholder metadata — factual only. Titles, descriptions, OG images, sitemap
 // and favicon are owned by the metadata ticket.
+//
+// The name and the location are read from the content module rather than typed
+// here, so design-decisions.md §21's corrections have exactly one home. The
+// wording around them is still placeholder and still that ticket's to settle.
 export const metadata: Metadata = {
   title: {
-    template: '%s - Ted Simonian',
-    default: 'Ted Simonian - Full-stack engineer and technical lead',
+    template: `%s - ${profile.name}`,
+    default: `${profile.name} - Full-stack engineer and technical lead`,
   },
-  description:
-    'Ted Simonian is a full-stack engineer and technical lead based in Goyang, South Korea, working remotely.',
+  description: `${profile.name} is a full-stack engineer and technical lead based in ${profile.location.display}, working remotely.`,
 }
 
 export default function RootLayout({

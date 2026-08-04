@@ -1,0 +1,167 @@
+import { type Claim, type Paragraph, fromTed } from '@/content/claims'
+import { contactLink, profile } from '@/content/profile'
+
+/**
+ * The landing page's own words — the hero, the impact strip, and the six board
+ * tiles.
+ *
+ * ## Where this copy comes from
+ *
+ * Every string below was settled with Ted in the grilling session recorded on
+ * **issue #8**, whose resolution says each one is final and quotable character
+ * for character. That ticket resolved copy only and changed no code, so this
+ * module is where its output lands — and it has to land somewhere, because #7's
+ * own done-condition is that every page can be built from here with no
+ * hardcoded copy, and the headline is the most-read sentence on the site.
+ *
+ * `design-decisions.md` §16 locked the *register* and left the wording open; #8
+ * closed the wording. Where the two disagree, #8 is the later decision. Two
+ * differences are deliberate and recorded there: the headline says "AI agent
+ * wrangler" rather than a seniority noun, and "ten-plus" was cut from the
+ * sub-paragraph because the strip carries it about 100px away.
+ *
+ * ## Why the strip is shaped like this
+ *
+ * §8 ruled the impact strip renders as **prose with the numbers highlighted
+ * inline**, not as a stat bar — `reference-notes.md` §1 names that as the one
+ * thing to take directly from dikun.dev, and the design system already carries a
+ * text-safe `accent` for it. So a paragraph here is a run of segments, and every
+ * number in it is a reference into `APPROVED_METRICS` rather than a literal. The
+ * page highlights the resolved segments; the ceiling holds because there is no
+ * way to write a figure into this file at all.
+ *
+ * A stat bar and a number-row-plus-prose hybrid were both ruled out on #8. Do
+ * not relitigate them.
+ */
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+/** Middle dot, spaced, as the hero eyebrow sets it. */
+const EYEBROW_SEPARATOR = ' · '
+
+export type Hero = {
+  /** Name, place, and how he works. Derived — see below. */
+  readonly eyebrow: string
+  /**
+   * A `Claim`, not a heading, and not a `Paragraph`. Not a `Paragraph` for the
+   * same reason as the sub-paragraph below: #8 put every number in the strip. A
+   * `Claim` because this one asserts what Ted is, in the most-read sentence on
+   * the site — §16's superseded wording named a seniority he never held, and #8
+   * rejected it on ceiling grounds, so restoring it should cost an explicit
+   * provenance call rather than an edit nobody notices.
+   */
+  readonly headline: Claim<'ted'>
+  /**
+   * A plain `Claim`, not a `Paragraph`, and that is the point: #8 cut
+   * "ten-plus" from this sentence and ruled that **every number on the landing
+   * page lives in the strip**. A type that cannot hold a metric reference is
+   * how that ruling survives the next person to edit the hero.
+   */
+  readonly subParagraph: Claim<'ted'>
+  readonly openToWork: string
+}
+
+export const hero: Hero = {
+  // Assembled from `profile` rather than typed out, so the §21 location
+  // correction cannot come apart from the one in the metadata and the footer.
+  eyebrow: [
+    profile.name,
+    profile.location.display,
+    ...(profile.worksRemotely ? ['remote'] : []),
+  ].join(EYEBROW_SEPARATOR),
+  headline: fromTed(
+    'Full-stack engineer, AI agent wrangler, and professional casual gamer.',
+  ),
+  subParagraph: fromTed(
+    "For two years I acted as technical lead for LottieFiles' plugins team. I build board games when nobody's watching.",
+  ),
+  openToWork: profile.openToWork.label,
+}
+
+/* --------------------------------------------------------------------------
+   Impact strip
+   -------------------------------------------------------------------------- */
+
+export type ImpactStrip = {
+  /** Small and calm; the content is the loud part. */
+  readonly heading: string
+  readonly paragraphs: readonly Paragraph[]
+}
+
+export const impactStrip: ImpactStrip = {
+  heading: 'What that looked like',
+  paragraphs: [
+    [
+      fromTed(
+        'I owned roadmap, architecture, code review and every production release across ',
+      ),
+      { metric: 'pluginSurfaces', quote: 'count' },
+      fromTed(
+        ' plugin surfaces, from Figma and After Effects to Canva, Framer, Webflow and VS Code. That came to ',
+      ),
+      { metric: 'productionReleases', quote: 'count' },
+      fromTed(' releases, and Figma plugin installs passed '),
+      { metric: 'figmaInstalls', quote: 'count' },
+      fromTed(' during my tenure.'),
+    ],
+    [
+      fromTed(
+        'I built the agent infrastructure the team worked inside: instruction architecture, a custom skills library, autonomous issue-driven development loops, and AI-in-the-loop render verification wired into the definition of done. Designers adopted it too, not just engineers.',
+      ),
+    ],
+    [
+      fromTed('The After Effects render error rate fell from '),
+      { metric: 'renderErrorRate', quote: 'before' },
+      fromTed(' to '),
+      { metric: 'renderErrorRate', quote: 'after' },
+      fromTed(
+        ' once I isolated the failure classes. On the Figma side, export failures stopped being dead ends and started explaining themselves.',
+      ),
+    ],
+  ],
+}
+
+/* --------------------------------------------------------------------------
+   Board tiles — design-decisions.md §15, worded on issue #8
+   -------------------------------------------------------------------------- */
+
+export type BoardTile = {
+  readonly label: string
+  /** One line under the label. Roughly 20 characters of room; see below. */
+  readonly hint: string
+  readonly href: string
+  readonly external?: boolean
+}
+
+/**
+ * Six tiles, one ring, nothing empty (§15). There is no writing section: Ted has
+ * no articles, and an empty section reads worse than no section.
+ *
+ * The hints have a hard ceiling of about 20 characters — the hint sits at
+ * `text-micro` inside a tile `2R` wide with `px-3` padding — which is why none
+ * of them names a project or an employer. That was tried and ruled out on #8.
+ *
+ * `Résumé` lost its accents on #8, everywhere on the site. The board component
+ * still spells it the old way and still carries its own copy of these strings;
+ * swapping it onto this module is the landing-page ticket's job, not this one's.
+ */
+export const boardTiles: readonly BoardTile[] = [
+  { label: 'Work', hint: 'four case studies', href: '/work' },
+  { label: 'Builds', hint: "everything I've built", href: '/builds' },
+  { label: 'Play', hint: 'games I made', href: '/play' },
+  { label: 'About', hint: 'how I got here', href: '/about' },
+  {
+    label: 'Resume',
+    hint: 'one page, PDF',
+    href: contactLink('resume').href,
+    external: true,
+  },
+  {
+    label: 'Contact',
+    hint: 'straight to my inbox',
+    href: contactLink('email').href,
+    external: true,
+  },
+]
