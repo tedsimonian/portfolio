@@ -91,12 +91,32 @@ function towards(
 /**
  * A rounded flat-top hexagon centred on the origin: a quadratic through each
  * vertex with the control point on it.
+ *
+ * `corner` exists for the browser icon, which is the one consumer that cannot
+ * take the tile as drawn: `CORNER` is 9.375 units, and a tile scaled to 16px
+ * renders that as 0.75px, which is antialiasing rather than rounding. So the
+ * icon rounds less. That is an optical correction for one size, not a second
+ * opinion about the shape — the vertices and the default rounding are still
+ * the ones above, which is why it is an argument here rather than a second set
+ * of coordinates in `scripts/generate-icons.mjs`.
  */
-export const HEX_TILE_PATH =
-  VERTICES.map((vertex, index) => {
-    const prev = VERTICES[(index - 1 + VERTICES.length) % VERTICES.length]
-    const next = VERTICES[(index + 1) % VERTICES.length]
-    const [ax, ay] = towards(vertex, prev, CORNER)
-    const [bx, by] = towards(vertex, next, CORNER)
-    return `${index === 0 ? 'M' : 'L'} ${ax.toFixed(2)} ${ay.toFixed(2)} Q ${vertex[0].toFixed(2)} ${vertex[1].toFixed(2)} ${bx.toFixed(2)} ${by.toFixed(2)}`
-  }).join(' ') + ' Z'
+export function hexTilePath(corner: number = CORNER): string {
+  const place = ([x, y]: readonly [number, number]) =>
+    `${x.toFixed(2)} ${y.toFixed(2)}`
+
+  return (
+    VERTICES.map((vertex, index) => {
+      const prev = VERTICES[(index - 1 + VERTICES.length) % VERTICES.length]
+      const next = VERTICES[(index + 1) % VERTICES.length]
+      const move = index === 0 ? 'M' : 'L'
+      return (
+        `${move} ${place(towards(vertex, prev, corner))}` +
+        ` Q ${place(vertex)}` +
+        ` ${place(towards(vertex, next, corner))}`
+      )
+    }).join(' ') + ' Z'
+  )
+}
+
+/** The board tile and the card motifs: the shape at its own rounding. */
+export const HEX_TILE_PATH = hexTilePath()

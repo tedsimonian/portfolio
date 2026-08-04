@@ -4,7 +4,7 @@
  * The content layer's whole value is that it is a faithful decode of
  * `.wayfinder/assets/linkedin-experience.md` and stays inside
  * `design-decisions.md` §10's claim ceiling. Types enforce as much of that as
- * types can — see the doc block in `src/content/claims.ts` — but five things
+ * types can — see the doc block in `src/content/claims.ts` — but six things
  * are beyond them, and this is where those are checked:
  *
  * 1. that every `fromLinkedIn()` string really is verbatim in the source file,
@@ -18,7 +18,10 @@
  *    free to drift the moment the first one moves;
  * 5. that every case-study body under `src/content/case-studies/` runs the
  *    five-part shape in order and stays inside §10 — MDX is the one surface
- *    TypeScript never checks, and it is where the writing goes.
+ *    TypeScript never checks, and it is where the writing goes;
+ * 6. that the hero eyebrow and the site title still join with the same
+ *    character, since the lookalikes for U+00B7 are invisible in a diff and
+ *    some of them are missing from fonts that have the real one.
  *
  * The fourth is not the content layer. It sits here because it is the same kind
  * of claim — a fact split across two files no compiler reads both of — and a
@@ -407,6 +410,48 @@ for (const name of bodyFiles) {
       check(!pattern.test(body), `${name} has no out-of-ceiling term "${term}"`)
     }
   }
+}
+
+/* -- 7. the two separators are the same character ------------------------- */
+
+// The hero eyebrow and the site title both join with a spaced middle dot, and
+// each holds its own copy: the eyebrow's is private to `landing.ts`, and
+// importing it into `metadata.ts` would couple the title to the hero for one
+// character. So they are compared here instead.
+//
+// Worth a check rather than a glance because the failure is invisible in
+// review: U+2027 HYPHENATION POINT, U+2219 BULLET OPERATOR and U+22C5 DOT
+// OPERATOR are all indistinguishable from U+00B7 in a diff, and two of them
+// are missing from fonts that have the real one.
+const SEPARATORS = [
+  {
+    file: 'src/content/landing.ts',
+    pattern: /const EYEBROW_SEPARATOR = '(.*)'/,
+  },
+  {
+    file: 'src/content/metadata.ts',
+    pattern: /const TITLE_SEPARATOR = '(.*)'/,
+  },
+]
+
+const MIDDLE_DOT = ' · '
+
+const separators = SEPARATORS.map(({ file, pattern }) => ({
+  file,
+  value: read(file).match(pattern)?.[1],
+}))
+
+for (const { file, value } of separators) {
+  const codepoints = [...(value ?? '')]
+    .map(
+      (character) =>
+        `U+${character.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`,
+    )
+    .join(' ')
+  check(
+    value === MIDDLE_DOT,
+    `${file}'s separator is a spaced U+00B7 (${codepoints || 'not found'})`,
+  )
 }
 
 console.log()
