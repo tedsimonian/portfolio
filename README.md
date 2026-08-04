@@ -42,8 +42,12 @@ fallow hooks install --target git
 
 On commit the hook runs `fallow audit` against the merge-base and fails the commit when the change introduces an error-severity finding.
 
-Four structural rules are advisory rather than blocking for the duration of the rebuild.
-The comments in `.fallowrc.jsonc` name those rules and explain why, and they go back to blocking at [Verify the whole site](https://github.com/tedsimonian/portfolio/issues/18).
+Four structural rules were advisory for the duration of the rebuild, because the site was built foundation-first and a forward-declared export is not a bug.
+They went back to blocking at [Verify the whole site](https://github.com/tedsimonian/portfolio/issues/18), now that every route exists.
+The comments in `.fallowrc.jsonc` name those rules and carry the reasoning.
+
+The gate only fails on findings a change _introduces_; it excludes the ones it inherits.
+Run `fallow dead-code` for the repo-wide picture, which is broader than what the gate enforces.
 
 ## Scripts
 
@@ -57,12 +61,17 @@ The comments in `.fallowrc.jsonc` name those rules and explain why, and they go 
 | `pnpm format:check`  | Fail if anything is unformatted                                                     |
 | `pnpm typecheck`     | `tsc --noEmit`                                                                      |
 | `pnpm check:content` | Checks the decode in `src/content/`, and the hex numbers shared with the stylesheet |
-| `pnpm test`          | Alias for `pnpm check:content` - the only test here                                 |
+| `pnpm check:icons`   | Fails if the generated icons drift from the stylesheet and `src/lib/hex.ts`         |
+| `pnpm og`            | Rebuilds the sharing cards under `public/og/` by screenshotting `/og/[card]`        |
+| `pnpm test`          | `check:content` then `check:icons`, in that order                                   |
 
 Prettier is not wired into the commit hook or CI, so `pnpm format:check` is the check to run yourself.
 What it skips, and why, is listed in `.prettierignore`.
 
 There is no test runner in this repo.
 The site's copy lives in `src/content/`, decoded from the source assets in `.wayfinder/assets/`, and `pnpm check:content` is what proves that decode is still faithful.
-It also holds `src/lib/hex.ts` to the two hex measurements it copies out of the stylesheet, since nothing else in the toolchain reads both files.
-It is plain Node with no dependencies, which is why `pnpm test` is an alias for it.
+It also holds `src/lib/hex.ts` to the two hex measurements it copies out of the stylesheet, and `src/lib/motion.ts` to the motion tokens it mirrors, since nothing else in the toolchain reads both files of either pair.
+`pnpm check:icons` does the same job for the generated icons.
+Both are plain Node with no dependencies, which is why `pnpm test` is just the two of them in sequence.
+
+`docs/verification.md` records the last whole-site verification, per route and per gate.
