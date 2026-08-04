@@ -1,7 +1,11 @@
 import Link from 'next/link'
 import clsx from 'clsx'
 
-import { caseStudyBySlug, caseStudyHref } from '@/content/case-studies'
+import {
+  CASE_STUDY_BODIES_ARE_PLACEHOLDERS,
+  caseStudyBySlug,
+  caseStudyHref,
+} from '@/content/case-studies'
 import { type Project } from '@/content/projects'
 
 /**
@@ -13,9 +17,8 @@ import { type Project } from '@/content/projects'
  * link carries the label `projects.ts` gave it, and a case study is labelled
  * with its own title from `case-studies.ts`.
  *
- * Empty is a real answer. CargoSprout has no working destination and the
- * LottieFiles plugin repositories are the employer's, so a card has to look
- * right with nothing here.
+ * Empty is a real answer. CargoSprout and Agreement Express have no working
+ * destination of their own, so a card has to look right with nothing here.
  */
 
 export type ProjectDestination = {
@@ -34,7 +37,7 @@ export function destinationsOf(
     external: true,
   }))
 
-  if (!project.caseStudy) return outbound
+  if (!project.caseStudy || CASE_STUDY_BODIES_ARE_PLACEHOLDERS) return outbound
 
   return [
     ...outbound,

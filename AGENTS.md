@@ -40,8 +40,22 @@ The timeline's plain strings are checked too, not only its `Claim`s: `check-cont
 A shipped string that deliberately departs from the vault needs an entry in `NORMALIZED_DECODES` there, which pins both the vault's wording and the site's.
 The comparison itself is never loosened, and editing either half of a pinned pair fails the test.
 
+Those four bodies are still lorem, so no page may send a reader to one: `CASE_STUDY_BODIES_ARE_PLACEHOLDERS` in `src/content/case-studies.ts` gates the project cards, and issue #11 flips it when it lands.
+
 Prettier's MDX parser is MDX v1 era and escapes the delimiters of a **multi-line** `{/* … */}` comment, leaving a file MDX 3 cannot parse.
 Write one comment per line in `.mdx`, or `pnpm format` and `pnpm build` will disagree.
+
+## Outbound links
+
+Open a URL in a browser before shipping it; a status code alone proves nothing.
+Of the links checked so far, one guessed Adobe URL was a soft 404 served as `200`, and `agreementexpress.com` 301s onto the acquirer's site.
+`design-decisions.md` §21 governs what may be linked at all, and no private repository ever may be.
+Its claim that `tedsimonian/equity-agent` is private is stale; that repository is public and its link is allowed.
+
+## Header navigation
+
+`src/components/Header.tsx` carries the routes that exist, in `boardTiles` order, and each new route's ticket adds its own link.
+The row is full at 320px, so a further text destination needs the spacing resolved rather than appended.
 
 ## Maintaining this file
 
