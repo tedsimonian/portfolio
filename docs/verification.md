@@ -121,7 +121,7 @@ Every destination was opened in a real browser, not status-checked.
 | `github.com/tedsimonian/equity-agent`            | real, and marked **Public**                                                                           |
 | `wildermarch.vercel.app`                         | the live demo, a working game lobby                                                                   |
 | `racingedge.com`                                 | real marketplace                                                                                      |
-| `www.classedup.com`                              | real                                                                                                  |
+| `www.classedup.com`                              | real, and a music theory practice app since the rescued blurb was captured                            |
 | Adobe Exchange, LottieFiles publisher            | real publisher page listing the After Effects and Premiere Pro extensions                             |
 | Figma Community, LottieFiles plugin              | real plugin page, and it independently shows 1m users                                                 |
 | `linkedin.com/in/ted-simonian-kordolia-51426465` | sign-in wall that preserves the profile path in its redirect, which is the expected logged-out result |
@@ -169,6 +169,21 @@ Four now carry the quantity without a figure and the fifth references the metric
 The assertion was watched to fail on a reintroduced "ten" and to pass once it was reverted.
 Every gate above was re-run repo-wide and the route was read back in a browser at reading width.
 
+**The Classed Up blurb now describes the product the link actually reaches, and the claims system grew a fourth source to say so honestly.**
+`www.classedup.com` was opened in a browser on 4 Aug 2026 and reads as a music theory practice and ear training app for iPad and Mac, with quizzes, note and chord trainers, a metronome, a tuner, and packages mapped to the RCM and Faber piano syllabus.
+The blurb was rewritten to match and the link kept.
+Nothing in it says anything about Ted's part in what the product became; the strip's claim is that he shipped it, which the repositioning does not touch.
+
+The rewrite is not in any vault and never will be, so calling it a public artifact of Ted's would have been a false provenance.
+It is a `fromLiveSite()` claim instead, which records the URL, the date it was read and the page's own title, and `check-content.mjs` part 12 pins all four values against a one-entry table.
+The pin was watched to fail on six separate tampers: the sentence edited alone, the pinned date edited alone, the shared URL constant edited alone, the link unpicked from the reading, the recorded title edited alone, and a second unpinned live-site claim added.
+No existing check was loosened to let the new sentence through.
+That pin is deliberately weaker than the vault comparisons and says so: it proves nobody edited half a pair, not that the page still says this.
+Re-opening the page is a human job, and this file is where the answer goes.
+
+`/builds` was read in a real browser in both themes at 1440px and at 320px.
+The strip's geometry is unchanged: the blurb wraps to the same two lines as Racing Edge at desktop width and clamps to the same two-line height at 320px, with no horizontal overflow.
+
 ## Open for Ted
 
 Nothing here is a defect, and none of it was changed unilaterally.
@@ -189,5 +204,6 @@ It is settled, and part 7's spelled-figure check leaves it alone: ten thousand i
 **The résumé states a current location** that the site deliberately does not: "Goyang, Gyeonggi, South Korea" and "I am based in Seoul".
 The résumé is settled and out of scope, but the linked PDF says what the pages are careful not to.
 
-**`classedup.com` has repositioned to music theory practice** since the blurb on `/builds` was written.
-The blurb is a faithful decode of the vaulted original copy and describes the older, general lessons platform.
+**`classedup.com` had repositioned to music theory practice** since the blurb on `/builds` was written, and that is now settled rather than open.
+Ted's call on 2026-08-04 was to rewrite the blurb and keep the link; dropping the link was the alternative and was not taken.
+The rewrite is recorded under "Since this run" above.

@@ -1,4 +1,9 @@
-import { type Claim, fromLinkedIn, fromPublicArtifact } from '@/content/claims'
+import {
+  type Claim,
+  fromLinkedIn,
+  fromLiveSite,
+  fromPublicArtifact,
+} from '@/content/claims'
 import { type CaseStudySlug } from '@/content/case-studies'
 
 /**
@@ -12,9 +17,27 @@ import { type CaseStudySlug } from '@/content/case-studies'
  * the site pointing at the Yudae Labs domain, which §11 removes entirely.
  *
  * Tier-2 blurbs are the prior site's own text, rescued into
- * `original-site-copy.md` before the pages that held them were deleted. They are
- * verbatim: this ticket does not get to rewrite marketing copy for four
- * companies, and §12's ticket can if it wants to.
+ * `original-site-copy.md` before the pages that held them were deleted. Three of
+ * the four are still verbatim, on the rule this file was written under: nothing
+ * here gets to rewrite marketing copy for a company on a whim.
+ *
+ * **Classed Up is the fourth, and is no longer verbatim.** The rescued blurb
+ * described a general lessons platform, and `classedup.com` has since
+ * repositioned to music theory practice — so a reader was being told one thing
+ * by the strip and shown another by the link. Ted authorized the rewrite on
+ * 2026-08-04 and kept the link; dropping the link and leaving the blurb was the
+ * alternative and was not taken. Its `Claim` is `fromLiveSite()` rather than
+ * `fromPublicArtifact()`, because the artifact behind it is somebody else's
+ * live homepage rather than a vaulted file, and that is a different promise.
+ * `claims.ts` carries the argument for the fourth source, and
+ * `check-content.mjs` part 12 pins the sentence to the page it was read from.
+ * The rewrite says what the product is and nothing about Ted's part in what it
+ * became: the strip's claim is that he shipped it, which is untouched by what
+ * the company did afterwards.
+ *
+ * The other three stay as they are. Agreement Express in particular is not the
+ * same problem wearing a different hat: it is unlinked, so nothing it says is
+ * contradicted by anywhere a reader can go.
  *
  * §18 rules the visuals: designed hex-motif abstractions, no screenshots. So
  * there is no image field here, and there is deliberately nothing to add one
@@ -73,6 +96,14 @@ export type Project = {
 }
 
 export const WILDERMARCH_DEMO = 'https://wildermarch.vercel.app'
+
+/**
+ * One constant for the two places Classed Up's address is needed: the link on
+ * the strip, and the reading the blurb was taken from. They are the same page by
+ * construction, which is the property that matters — a blurb read off one URL
+ * and linked to another is the exact failure the rewrite is fixing.
+ */
+const CLASSED_UP_SITE = 'https://www.classedup.com/'
 
 /**
  * The two Adobe plugins ship under one publisher page rather than two app
@@ -213,14 +244,19 @@ export const projects: readonly Project[] = [
     id: 'classed-up',
     name: 'Classed Up',
     tier: 'credibility',
-    tagline: fromPublicArtifact(
-      'An interactive and innovative way to learn and teach. Classed Up is a platform that allows teachers to create and share interactive lessons with their students.',
+    tagline: fromLiveSite(
+      'A music theory practice and ear training app for iPad and Mac: quizzes, note and chord trainers, a metronome and a tuner, and packages mapped to the RCM and Faber syllabus.',
+      {
+        url: CLASSED_UP_SITE,
+        readOn: '4 Aug 2026',
+        title: 'Music Theory Practice & Ear Training | Classed Up',
+      },
     ),
     links: [
       {
         kind: 'site',
         label: 'classedup.com',
-        href: 'https://www.classedup.com/',
+        href: CLASSED_UP_SITE,
       },
     ],
   },

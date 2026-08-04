@@ -60,6 +60,12 @@ The comparison itself is never loosened, and editing either half of a pinned pai
 The four bodies carry real copy as of #11, and every page that names a study now links to it; the `CASE_STUDY_BODIES_ARE_PLACEHOLDERS` gate that held those links back is gone with it.
 They are written to the claim ceiling above, so read §10 before editing one.
 
+`claims.ts` has a fourth source, `fromLiveSite()`, for a claim read off a third party's live website rather than a vaulted file.
+It exists because `classedup.com` repositioned after `original-site-copy.md` was captured and Ted chose on 2026-08-04 to rewrite the blurb and keep the link; the constructor requires the URL, the date it was read and the page's own title.
+It cannot promise what the other three promise, since the artifact behind it moves without anybody editing this repository, so `check-content.mjs` part 12 pins the four values instead of comparing them to a source, on `NORMALIZED_DECODES`' shape.
+A second such claim is a second pin entry and a second decision, never a relaxed rule.
+Do not use it for anything about Ted's own record, and note that an ISO date in `src/content` trips part 5's phone-number scan, which is why `readOn` is spelled the way the vault spells a date.
+
 Prettier's MDX parser is MDX v1 era and escapes the delimiters of a **multi-line** `{/* … */}` comment, leaving a file MDX 3 cannot parse.
 Write one comment per line in `.mdx`, or `pnpm format` and `pnpm build` will disagree.
 
@@ -88,6 +94,7 @@ The Figma Community link fails the other way: CloudFront answers a headless brow
 `design-decisions.md` §21 governs what may be linked at all, and no private repository ever may be.
 Its claim that `tedsimonian/equity-agent` is private is stale; that repository is public and its link is allowed.
 Every outbound link was opened and recorded in `docs/verification.md` on 2026-08-04.
+A link that resolves can still be wrong: `classedup.com` answered fine while the copy beside it described the product that URL used to reach, so read the page against what the site says about it, not just for a pulse.
 
 ## Contact
 
