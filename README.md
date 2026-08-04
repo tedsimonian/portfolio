@@ -47,10 +47,15 @@ The comments in `.fallowrc.jsonc` name those rules and explain why, and they go 
 
 ## Scripts
 
-| Script           | What it does                      |
-| ---------------- | --------------------------------- |
-| `pnpm dev`       | Dev server                        |
-| `pnpm build`     | Production build                  |
-| `pnpm start`     | Serve the production build        |
-| `pnpm lint`      | ESLint 9 flat config (`eslint .`) |
-| `pnpm typecheck` | `tsc --noEmit`                    |
+| Script              | What it does                      |
+| ------------------- | --------------------------------- |
+| `pnpm dev`          | Dev server                        |
+| `pnpm build`        | Production build                  |
+| `pnpm start`        | Serve the production build        |
+| `pnpm lint`         | ESLint 9 flat config (`eslint .`) |
+| `pnpm format`       | Rewrite the repo with Prettier    |
+| `pnpm format:check` | Fail if anything is unformatted   |
+| `pnpm typecheck`    | `tsc --noEmit`                    |
+
+Prettier is not wired into the commit hook or CI, so `pnpm format:check` is the check to run yourself.
+What it skips, and why, is listed in `.prettierignore`.

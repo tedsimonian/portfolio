@@ -4,12 +4,12 @@ import { Container } from '@/components/Container'
 
 export function Footer() {
   return (
-    <footer className="text-small text-ink-muted mt-24 py-8">
+    <footer className="mt-24 py-8 text-small text-ink-muted">
       <Container>
-        <div className="border-rule flex flex-col items-start justify-between gap-4 border-t pt-8 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-rule pt-8 sm:flex-row sm:items-center">
           <Link
             href="/about"
-            className="hover:text-ink ease-quest font-medium transition-colors duration-(--duration-quick)"
+            className="font-medium transition-colors duration-(--duration-quick) ease-quest hover:text-ink"
           >
             About
           </Link>
