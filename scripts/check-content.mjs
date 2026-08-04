@@ -4,7 +4,7 @@
  * The content layer's whole value is that it is a faithful decode of
  * `.wayfinder/assets/linkedin-experience.md` and stays inside
  * `design-decisions.md` §10's claim ceiling. Types enforce as much of that as
- * types can — see the doc block in `src/content/claims.ts` — but three things
+ * types can — see the doc block in `src/content/claims.ts` — but four things
  * are beyond them, and this is where those are checked:
  *
  * 1. that every `fromLinkedIn()` string really is verbatim in the source file,
@@ -12,7 +12,14 @@
  * 2. that the derived duration labels agree with the ones LinkedIn prints, which
  *    is what proves no start or end month was transcribed wrong;
  * 3. that nothing §10 excludes has crept into the module, and that every one of
- *    §10's exclusions is something this file actually looks for.
+ *    §10's exclusions is something this file actually looks for;
+ * 4. that the two numbers `src/lib/hex.ts` reads off `styles/tailwind.css` §5
+ *    still say what §5 says, since a value restated in a second language is
+ *    free to drift the moment the first one moves.
+ *
+ * The fourth is not the content layer. It sits here because it is the same kind
+ * of claim — a fact split across two files no compiler reads both of — and a
+ * second script carrying one assertion would be the worse answer.
  *
  * Deliberately textual: it reads the source a reviewer reads, not a compiled
  * artifact, so it needs no runner, no bundler and no dependencies.
@@ -43,6 +50,8 @@ import { durationOf } from '../src/content/period.ts'
 
 const VAULT = '.wayfinder/assets/linkedin-experience.md'
 const CONTENT_DIR = 'src/content'
+const STYLESHEET = 'src/styles/tailwind.css'
+const HEX_MODULE = 'src/lib/hex.ts'
 
 /** §10 approves exactly this many metrics. A ninth is a decision, not a typo. */
 const APPROVED_METRIC_COUNT = 8
@@ -95,6 +104,36 @@ const PUBLISHED_DURATIONS = [
   '2 yrs 8 mos', // RingPlusMedia / Level Ads
   '2 yrs 7 mos', // Agreement Express
   '4 mos', //       Self-employed, 2013
+]
+
+/**
+ * The numbers `src/lib/hex.ts` reads off §5 of the stylesheet, as the pair of
+ * patterns that finds each one: where the stylesheet declares it, and where the
+ * module restates it.
+ *
+ * Only these two. Everything else in `hex.ts` is derived inside `hex.ts` from a
+ * circumradius it picks itself, so §5 and the module are the same formulas in
+ * two languages and neither can drift from the other. A value copied across is
+ * the exception, and the exception is what gets checked.
+ *
+ * The stylesheet patterns are deliberately narrow — a three-argument `clamp()`
+ * capped in `rem`, a bare `rem` corner. A §5 that no longer looks like this is
+ * a change to the geometry's shape, and re-deriving the corner is part of
+ * making it.
+ */
+const MIRRORED_HEX_VALUES = [
+  {
+    token: '--hex-corner',
+    css: /--hex-corner:\s*([\d.]+)rem\s*;/g,
+    constant: 'HEX_CORNER_REM',
+    ts: /const HEX_CORNER_REM = ([\d.]+)/g,
+  },
+  {
+    token: "the cap of --hex-r's clamp",
+    css: /--hex-r:\s*clamp\([^,)]+,[^,)]+,\s*([\d.]+)rem\s*\)/g,
+    constant: 'HEX_MAX_RADIUS_REM',
+    ts: /const HEX_MAX_RADIUS_REM = ([\d.]+)/g,
+  },
 ]
 
 const failures = []
@@ -257,9 +296,36 @@ check(
   'no phone-shaped digit run anywhere in the content layer (§21)',
 )
 
+/* -- 5. the hexagon says the same thing in both languages ----------------- */
+
+const stylesheet = read(STYLESHEET)
+const hexModule = read(HEX_MODULE)
+
+for (const { token, css, constant, ts } of MIRRORED_HEX_VALUES) {
+  const declared = [...stylesheet.matchAll(css)]
+  const restated = [...hexModule.matchAll(ts)]
+
+  // A pattern that has stopped matching means one of the two files was
+  // reformatted or renamed, not that they agree. Comparing nothing to nothing
+  // would pass, so the count is what is checked first and the values are only
+  // compared when there is exactly one of each to compare.
+  check(
+    declared.length === 1 && restated.length === 1,
+    `${token} is declared once in ${STYLESHEET} and restated once as ${constant} in ${HEX_MODULE}`,
+  )
+  if (declared.length !== 1 || restated.length !== 1) continue
+
+  const stylesheetValue = Number(declared[0][1])
+  const moduleValue = Number(restated[0][1])
+  check(
+    stylesheetValue === moduleValue,
+    `${token} is ${stylesheetValue}rem in ${STYLESHEET}, ${constant} is ${moduleValue} in ${HEX_MODULE}`,
+  )
+}
+
 console.log()
 if (failures.length > 0) {
   console.error(`${failures.length} check(s) failed.`)
   process.exit(1)
 }
-console.log(`${contentFiles.length} files checked, all clear.`)
+console.log(`${contentFiles.length} content files checked, all clear.`)

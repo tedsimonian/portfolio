@@ -55,15 +55,25 @@ const VERTICES: ReadonlyArray<readonly [number, number]> = [
   [-HEX_RADIUS, 0],
 ]
 
+/** `--hex-corner` in §5, in rem, with its unit dropped. */
+const HEX_CORNER_REM = 0.375
+
+/** The 4rem cap of `--hex-r`'s clamp in §5 — the radius the corner is measured against. */
+const HEX_MAX_RADIUS_REM = 4
+
 /**
- * Vertex rounding, in viewBox units: `--hex-corner` (0.375rem) measured against
- * `--hex-r` at the 4rem cap of its clamp, times `HEX_RADIUS`.
+ * Vertex rounding, in viewBox units: `--hex-corner` measured against `--hex-r`
+ * at the cap of its clamp, times `HEX_RADIUS`.
  *
  * Proportional rather than a fixed length, because a viewBox unit is whatever
  * the tile has been scaled to — a fixed rounding would go blunt as a tile shrank
  * and needle-sharp as it grew.
+ *
+ * The two constants above are the only numbers in this module read off the
+ * stylesheet rather than derived here, so they are the only ones that can drift.
+ * `pnpm check:content` parses both out of §5 and fails when either moves.
  */
-const CORNER = (0.375 / 4) * HEX_RADIUS
+const CORNER = (HEX_CORNER_REM / HEX_MAX_RADIUS_REM) * HEX_RADIUS
 
 /** The point `dist` along the line from `from` towards `to`, capped at halfway. */
 function towards(

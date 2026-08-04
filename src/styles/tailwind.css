@@ -354,7 +354,9 @@
   --hex-stroke-active: 2.5px;
   /* vertex rounding for SVG tile paths. `lib/hex.ts` carries this as a viewBox
      length, measured against the 4rem cap of the clamp above; both numbers feed
-     that derivation, so moving either means moving it there too. */
+     that derivation, so moving either means moving it there too. Not something
+     to remember: `pnpm check:content` reads both out of here and fails when the
+     module has not followed. */
   --hex-corner: 0.375rem;
   --hex-clip: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
 
