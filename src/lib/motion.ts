@@ -6,8 +6,14 @@
  * animation takes its numbers from here instead — same values, seconds instead
  * of milliseconds, easings as bezier arrays.
  *
- * Nothing animated in this codebase should carry a literal number. If a value
- * is missing, add it in both places.
+ * §6 owns every one of these, easings included, so a change starts there and
+ * lands here second. Nothing animated in this codebase should carry a literal
+ * number; if a value is missing, add it in both places.
+ *
+ * That last sentence used to be the whole of the coupling, and nothing enforced
+ * it. `pnpm check:content` part 10 now holds the two files equal in both
+ * directions — the degrade below included — and carries the argument for why
+ * ownership sits in the stylesheet rather than splitting by kind.
  */
 
 /** cubic-bezier control points, shaped the way `motion` wants them. */
