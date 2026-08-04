@@ -4,7 +4,7 @@
  * The content layer's whole value is that it is a faithful decode of
  * `.wayfinder/assets/linkedin-experience.md` and stays inside
  * `design-decisions.md` §10's claim ceiling. Types enforce as much of that as
- * types can — see the doc block in `src/content/claims.ts` — but ten things
+ * types can — see the doc block in `src/content/claims.ts` — but nine things
  * are beyond them, and this is where those are checked:
  *
  * 1. that every `fromLinkedIn()` string really is verbatim in the source file,
@@ -27,14 +27,19 @@
  * 8. that the hero eyebrow and the site title still join with the same
  *    character, since the lookalikes for U+00B7 are invisible in a diff and
  *    some of them are missing from fonts that have the real one;
- * 9. that `/play`'s Wildermarch board is still the capture it claims to be —
- *    machine-written, filed by its own coordinates, and carrying the spectator
- *    redaction's signature rather than a hand-edited board;
- * 10. that the seventeen motion values `src/lib/motion.ts` copies out of
+ * 9. that the seventeen motion values `src/lib/motion.ts` copies out of
  *    `styles/tailwind.css` §6 still say what §6 says, degrade included, since
  *    that pair was coupled in prose and by nothing else.
  *
- * The sixth and the tenth are not the content layer. They sit here because they
+ * A tenth part held the Wildermarch board capture to the shape of the game's
+ * own spectator redaction. It went with `/play` on 2026-08-04, along with the
+ * artifact it guarded: no board is committed here any more, so there is nothing
+ * left for it to be right about. It sat between the eighth and the ninth, which
+ * is why the motion check is numbered one lower than it was written as. Anything
+ * that puts a game board back on this site brings that check back with it — the
+ * recipe is in the history of `src/content/wildermarch-board.ts`.
+ *
+ * The sixth and the ninth are not the content layer. They sit here because they
  * are the same kind of claim — a fact split across two files no compiler reads
  * both of — and a second script carrying them would be the worse answer.
  *
@@ -62,7 +67,7 @@ import process from 'node:process'
 // modules imports anything, so nothing else has to resolve. Each is held to an
 // oracle outside itself: the vault for parts 1 to 5, decoded below and coming
 // from LinkedIn rather than from this codebase, and the stylesheet for parts 6
-// and 10.
+// and 9.
 import { EXCLUDED_CLAIMS } from '../src/content/claims.ts'
 import { durationOf } from '../src/content/period.ts'
 import { motionTokens, reducedMotionTokens } from '../src/lib/motion.ts'
@@ -940,114 +945,7 @@ for (const { file, value } of separators) {
   )
 }
 
-/* -- 9. the Wildermarch board is still a capture ------------------------- */
-
-// `/play`'s board is the one piece of data on this site that was generated
-// rather than decoded, and the single worst thing that could happen to this
-// repository is a fabricated board presented as Ted's game. TypeScript cannot
-// help: `wildermarch-board.ts` asserts the artifact's shape with one cast, on
-// the strength of this part reading the file for real.
-//
-// Nothing here can prove the capture came out of the engine — only re-running
-// the recipe in that module's doc block can do that, and the engine is private.
-// What it can do is make a hand-written board fail. Three properties, none of
-// which survives editing by hand:
-//
-//   • every tile is filed under the key its own coordinates spell, so a tile
-//     cannot be added, moved or duplicated without the key and the coord
-//     disagreeing;
-//   • the view carries the spectator redaction's signature — no `you` block and
-//     no player's resource totals — which is what `redactFor(state, null)`
-//     leaves behind and what a state copied straight out of the engine does
-//     not;
-//   • every kind on the board is one the render has a mark for, so a tile can
-//     never be drawn blank because the vocabulary moved on.
-
-const BOARD_ARTIFACT = join(CONTENT_DIR, 'wildermarch-board.json')
-const BOARD_MODULE = join(CONTENT_DIR, 'wildermarch-board.ts')
-
-const board = JSON.parse(read(BOARD_ARTIFACT))
-const boardModule = read(BOARD_MODULE)
-
-/** What the capture has to say about itself for the page to cite it. */
-const CAPTURE_FIELDS = [
-  'engineCommit',
-  'seed',
-  'botSeed',
-  'players',
-  'generator',
-  'redaction',
-]
-
-const missingProvenance = CAPTURE_FIELDS.filter(
-  (field) => !board.capture?.[field],
-)
-check(
-  missingProvenance.length === 0,
-  `the capture records all ${CAPTURE_FIELDS.length} of its provenance fields`,
-)
-for (const field of missingProvenance) console.log(`      absent: ${field}`)
-
-const boardTileList = Object.entries(board.view?.tiles ?? {})
-check(boardTileList.length > 0, `${boardTileList.length} tiles in the capture`)
-
-/** A tile's key, spelled from the tile itself. Never from the key. */
-const keyFor = (tile) => `${tile?.coord?.q},${tile?.coord?.r}`
-
-/** Whole numbers, so a coordinate cannot be nudged half a cell to fit. */
-const onTheLattice = (tile) =>
-  Number.isInteger(tile?.coord?.q) && Number.isInteger(tile?.coord?.r)
-
-const misfiled = boardTileList.filter(
-  ([key, tile]) => !onTheLattice(tile) || key !== keyFor(tile),
-)
-check(
-  misfiled.length === 0,
-  'every tile is filed under the key its own coordinates spell',
-)
-for (const [key] of misfiled) console.log(`      misfiled: ${key}`)
-
-const leaked = (board.view?.players ?? []).filter((player) => player.resources)
-check(
-  board.view?.you === undefined && leaked.length === 0,
-  "the view carries the spectator redaction's signature: no hand, no resource totals",
-)
-for (const player of leaked) console.log(`      seat ${player.seat} has totals`)
-
-/** The union members a type in the board module declares. */
-function unionIn(typeName) {
-  const block = boardModule.match(
-    new RegExp(`export type ${typeName} =([\\s\\S]*?)\\n\\n`),
-  )
-  return block ? [...block[1].matchAll(/'([a-z]+)'/g)].map(([, id]) => id) : []
-}
-
-for (const [typeName, present] of [
-  ['WildermarchTileKind', boardTileList.map(([, tile]) => tile.kind)],
-  [
-    'WildermarchBuildingKind',
-    boardTileList.flatMap(([, tile]) =>
-      tile.building ? [tile.building.kind] : [],
-    ),
-  ],
-]) {
-  const declared = unionIn(typeName)
-  const unknown = [...new Set(present)].filter(
-    (kind) => !declared.includes(kind),
-  )
-  check(
-    declared.length > 0 && unknown.length === 0,
-    `every kind on the board is one of ${typeName}'s ${declared.length}`,
-  )
-  for (const kind of unknown) console.log(`      undeclared kind: ${kind}`)
-}
-
-check(
-  boardModule.includes("from '@/content/wildermarch-board.json'"),
-  'the board module reads the capture rather than restating it',
-)
-
-/* -- 10. the motion tokens say the same thing in both languages ----------- */
+/* -- 9. the motion tokens say the same thing in both languages ------------ */
 
 // Seventeen values are copied from §6 of the stylesheet into `src/lib/motion.ts`
 // by hand. Which file owns them, and why the mirror is total rather than split

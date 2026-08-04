@@ -223,11 +223,29 @@ export type BoardRing<T> = readonly [T, T, T, T, T, T]
  * whole, and the styleguide's ring diagram takes the labels and keeps only its
  * own vertex positions — so the labels, the hints and the spelling have exactly
  * one home.
+ *
+ * The third position was `/play` until Ted removed that route on 2026-08-04, on
+ * the grounds that the games are better reached through the demo link `/builds`
+ * already carries than through a page of their own. Half the ring's positions
+ * now leave the site, which is a change of proportion rather than of kind:
+ * `HexBoard` has always marked an external tile from `external` below, so
+ * nothing about the ring had to move to take a third one. Rebuilding the ring
+ * around five was considered and rejected — §15's geometry *is* six, which is
+ * also why `BoardRing` is a tuple.
  */
 export const boardTiles: BoardRing<BoardTile> = [
   { label: 'Work', hint: 'four case studies', href: '/work' },
   { label: 'Builds', hint: "everything I've built", href: '/builds' },
-  { label: 'Play', hint: 'games I made', href: '/play' },
+  {
+    label: 'GitHub',
+    // As long as the longest hint already on the ring and no longer, and true
+    // of the account rather than of any one repository: most of Ted's work is
+    // employer-owned or private, so a hint promising a body of source would
+    // oversell what a visitor finds there.
+    hint: 'what I push in public',
+    href: contactLink('github').href,
+    external: true,
+  },
   { label: 'About', hint: 'how I got here', href: '/about' },
   {
     label: 'Resume',
