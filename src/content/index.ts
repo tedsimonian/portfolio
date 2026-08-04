@@ -18,6 +18,10 @@
  *   `linkedin-experience.md`, plus education and the patent.
  * - `projects.ts` / `play.ts` / `case-studies.ts` — §13's two project tiers,
  *   §21's `/play` entries, and §9's four case studies with their slugs.
+ * - `wildermarch-board.ts` — the one real game board on the site, read out of
+ *   the capture committed beside it. Read its doc block before touching
+ *   anything on `/play`: it is the only module here whose data was generated
+ *   rather than decoded, and it says how to generate it again.
  * - `landing.ts` — the hero, impact strip and board tiles settled on issue #8,
  *   plus the section headings written when the page was built.
  * - `work.ts` / `builds.ts` — the titles and section headings for the two long
@@ -50,4 +54,5 @@ export * from '@/content/play'
 export * from '@/content/profile'
 export * from '@/content/projects'
 export * from '@/content/roles'
+export * from '@/content/wildermarch-board'
 export * from '@/content/work'

@@ -1,11 +1,10 @@
 import clsx from 'clsx'
 
 import {
-  HEX_HEIGHT,
-  HEX_RADIUS,
-  HEX_STEP_X,
-  HEX_STEP_Y,
   HEX_TILE_PATH,
+  type LatticeCell,
+  latticeTransform,
+  latticeViewBox,
 } from '@/lib/hex'
 
 /**
@@ -43,38 +42,11 @@ const WEIGHTS = {
 
 export type TileWeight = keyof typeof WEIGHTS
 
-export type DiagramTile = {
-  /** Lattice column. Neighbouring columns offset the row by a half. */
-  readonly column: number
-  /** Lattice row, in halves. */
-  readonly row: number
+export type DiagramTile = LatticeCell & {
   readonly weight: TileWeight
 }
 
 export type HexMotif = readonly DiagramTile[]
-
-/**
- * The gutter, as the fraction of a lattice cell a tile leaves empty. Matched by
- * eye to `--hex-gap` against a page-level `--hex-r`, which is about a twelfth of
- * a tile; the diagram cannot inherit that token because its own tiles are a
- * tenth the size and the gap does not scale.
- */
-const TILE_GUTTER = 0.085
-
-/** Half a stroke plus a little, so the hairline is never clipped by the viewBox. */
-const STROKE_MARGIN = 6
-
-function viewBoxOf(motif: HexMotif): string {
-  const xs = motif.map((tile) => tile.column * HEX_STEP_X)
-  const ys = motif.map((tile) => tile.row * HEX_STEP_Y)
-
-  const left = Math.min(...xs) - HEX_RADIUS - STROKE_MARGIN
-  const top = Math.min(...ys) - HEX_HEIGHT / 2 - STROKE_MARGIN
-  const width = Math.max(...xs) + HEX_RADIUS + STROKE_MARGIN - left
-  const height = Math.max(...ys) + HEX_HEIGHT / 2 + STROKE_MARGIN - top
-
-  return `${left} ${top} ${width} ${height}`
-}
 
 export function HexDiagram({
   motif,
@@ -85,7 +57,7 @@ export function HexDiagram({
 }) {
   return (
     <svg
-      viewBox={viewBoxOf(motif)}
+      viewBox={latticeViewBox(motif)}
       preserveAspectRatio="xMidYMid meet"
       className={clsx('h-full w-full', className)}
       aria-hidden="true"
@@ -94,7 +66,7 @@ export function HexDiagram({
         <path
           key={`${tile.column},${tile.row}`}
           d={HEX_TILE_PATH}
-          transform={`translate(${tile.column * HEX_STEP_X} ${tile.row * HEX_STEP_Y}) scale(${1 - TILE_GUTTER})`}
+          transform={latticeTransform(tile)}
           vectorEffect="non-scaling-stroke"
           strokeLinejoin="round"
           className={clsx(

@@ -34,6 +34,7 @@ Reference the table instead, so a change to §10 cannot leave a sentence behind.
 
 The motif's geometry exists twice, on purpose, and neither copy is the odd one out.
 `src/styles/tailwind.css` §5 holds it as CSS custom properties, for anything the browser lays out; `src/lib/hex.ts` holds it as viewBox constants, for anything drawn as SVG.
+The lattice belongs to the second of those too: the cell transform, the gutter, the framing viewBox and the axial-to-lattice conversion are all in `hex.ts`, so a component that draws an arrangement of tiles positions them rather than deriving where they go.
 Read §5's header before touching either, and add to one of those two rather than writing the hexagon's arithmetic a third time.
 
 ## Site content
@@ -52,6 +53,13 @@ Those four bodies are still lorem, so no page may send a reader to one: `CASE_ST
 Prettier's MDX parser is MDX v1 era and escapes the delimiters of a **multi-line** `{/* … */}` comment, leaving a file MDX 3 cannot parse.
 Write one comment per line in `.mdx`, or `pnpm format` and `pnpm build` will disagree.
 
+## The Wildermarch board
+
+`/play` renders a real game, and it is the one piece of data here that was generated rather than decoded.
+`src/content/wildermarch-board.json` is a board captured from Wildermarch's own engine and put through the game's own spectator redaction, committed unedited; `src/content/wildermarch-board.ts` is the only module that reads it and carries the recipe for generating it again.
+Read that doc block before changing anything about the board, and never hand-edit the artifact: `check-content.mjs` part 9 holds it to the redaction's signature, and a board somebody drew would be the worst thing this repository could ship.
+Captured data is all that crosses over from the game, and no game code enters this bundle (#13).
+
 ## Outbound links
 
 Open a URL in a browser before shipping it; a status code alone proves nothing.
@@ -62,7 +70,8 @@ Its claim that `tedsimonian/equity-agent` is private is stale; that repository i
 ## Header navigation
 
 `src/components/Header.tsx` carries the routes that exist, in `boardTiles` order, and each new route's ticket adds its own link.
-The row is full at 320px, so a further text destination needs the spacing resolved rather than appended.
+The row no longer has a width to run out of: the nav wraps to its own line when it stops fitting beside the wordmark, so a fifth and sixth destination need no spacing decision.
+Check 320px anyway when you add one.
 
 ## Maintaining this file
 
