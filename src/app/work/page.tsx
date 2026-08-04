@@ -1,4 +1,5 @@
 import { type Metadata } from 'next'
+import Link from 'next/link'
 
 import { Container } from '@/components/Container'
 import { Section } from '@/components/Section'
@@ -10,6 +11,7 @@ import {
   type TimelineEntry,
   caseStudies,
   caseStudyAttribution,
+  caseStudyHref,
   compactRoles,
   detailedTimeline,
   durationOf,
@@ -64,19 +66,19 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
 
   return (
     <li>
-      {/* TEMPORARY: the whole row was a `Link` to `caseStudyHref(study.slug)`,
-          with the hover state on the title. The four case-study pages are
-          serving placeholder Latin, so nothing points at them until the real
-          copy lands, and the row is inert meanwhile — the title's hover colour
-          and transition went with the link rather than leaving something that
-          reads as a control and goes nowhere. Restoring the link belongs with
-          the case-study copy, not as a later cleanup, and it is one of three:
-          the other two are the same comment in `app/page.tsx` and
-          `CASE_STUDY_BODIES_ARE_PLACEHOLDERS` in `content/case-studies.ts`,
-          which holds the project cards back. */}
-      <div className="border-b border-rule py-6">
+      {/* The whole row is the target, so the hover state is on the title
+          rather than on a separate "read more" — a second control inside a
+          control is two tab stops for one destination. `accent` matches every
+          other link on the site; the row keeps its rule so the four read as a
+          list rather than as four cards. */}
+      <Link
+        href={caseStudyHref(study.slug)}
+        className="group block border-b border-rule py-6"
+      >
         <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
-          <h3 className="text-subheading text-ink">{study.title}</h3>
+          <h3 className="text-subheading text-ink transition-colors duration-(--duration-quick) ease-quest group-hover:text-accent">
+            {study.title}
+          </h3>
           {attribution ? (
             <p className="shrink-0 font-mono tnum text-micro text-ink-faint">
               {attribution}
@@ -84,7 +86,7 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
           ) : null}
         </div>
         <p className="mt-2 max-w-2xl text-small text-ink-muted">{study.dek}</p>
-      </div>
+      </Link>
     </li>
   )
 }

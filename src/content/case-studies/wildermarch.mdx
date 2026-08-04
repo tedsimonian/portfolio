@@ -1,5 +1,12 @@
 {/* Written on issue #11. Solo ownership from the domain model to the deploy, */}
 {/* which is the whole reason this one is a case study rather than a card. */}
+{/* **This study asserts no origin story and must not acquire one.** A draft */}
+{/* opened on the game having existed physically before the software, read out */}
+{/* of §3's "physical hex-tile fantasy strategy board game"; Ted corrected it. */}
+{/* That phrase names what kind of game it is, not when it was made, and */}
+{/* chronology is not there to be read out of a genre description. */}
+{/* The opening is the rules boundary instead, which is checkable from the */}
+{/* public README and true whenever the rules were written. */}
 {/* The one study that is not employer work, so the LottieFiles ceiling does not */}
 {/* apply and its own public README is the source. It still carries no approved */}
 {/* metric, so there is no <Metric /> below, and no figure about the work goes */}
@@ -12,11 +19,11 @@
 
 <Movement of="context" />
 
-Wildermarch started as a physical game. The rules existed on a table before any of the software did, which is the single most useful thing that ever happened to the code: there was a domain model to build against instead of one to discover halfway through building.
+Wildermarch is a hex-tile strategy game for two to four players. You reveal the board as you walk onto it, run an economy of gold, wood, food and ore, raid dungeons, sabotage each other, and win through a secret condition dealt to you from a deck of eight that only you can see.
 
-It is a hex-tile strategy game for two to four players. You reveal the board as you walk onto it, run an economy of gold, wood, food and ore, raid dungeons, sabotage each other, and win through a secret condition dealt to you from a deck of eight that only you can see.
+There is one line drawn through the middle of it, and everything in this study sits downstream of that line. On one side are the rules, as a pure package with no dependencies and no I/O. On the other side is everything else: the board, the server, the balance simulator, the replays. All of them are callers.
 
-I own all of it. The tile draw, the resource economy, the network protocol, the rendering, the deploy. There is no rules person and no engine person, which means every decision below is one I made and get to answer for.
+I own both sides. The tile draw, the resource economy, the network protocol, the rendering, the deploy. There is no rules person and no engine person, which means every decision below is one I made and get to answer for.
 
 <Movement of="constraint" />
 
@@ -40,7 +47,7 @@ Four decisions, each one falling out of a constraint above.
 
 **The simulator is the same engine with nothing attached.** Bots play each other headlessly, thousands of games at a time, and balance questions get answered by running them rather than by discussing them. The engine's purity is exactly what makes this cheap: nothing to stub, because there is no I/O to stub, and a seed on every run means a surprising result is one somebody can go and look at.
 
-The through line is the boundary. One side is the rules, and it is pure, deterministic and testable. Everything else is a caller. The live game, the simulator and the replays are three callers of one implementation, so a rule fixed once is fixed in all three.
+All four are the same decision seen from different sides. The rules are pure, deterministic and testable, and the live game, the simulator and the replays are three callers of one implementation, so a rule fixed once is fixed in all three.
 
 <Movement of="cost" />
 
@@ -58,6 +65,8 @@ And the simulator only answers the questions I thought to ask. Ten thousand bot 
 
 There is a build you can open and play: [wildermarch.vercel.app](https://wildermarch.vercel.app). It is still in development, which is the normal state of a board game rather than an apology for one.
 
-What I would carry into other work is not the stack. It is that drawing the boundary around the rules first, before there was a client or a server or anything to look at, is what made every hard question afterwards answerable on one side of it. Determinism was not a testing strategy I adopted later. It was a property I could still get for free, because nothing had been built yet that would have to give it up.
+What I would carry into other work is not the stack. It is that the boundary is worth more than anything sitting on either side of it. Every hard question in this project turned out to be answerable on one side or the other, and the questions that stayed hard were the ones where I had put something on the wrong side.
+
+Determinism is the clearest case. It is not a testing strategy bolted onto the engine, it is a consequence of where the line sits, and an engine allowed to read a clock or reach the network could not have it at any price.
 
 The other half is quieter and I think it is the more useful half. A hobby project is where you get to hold a line that a deadline would have talked you out of. This one is where I found out which lines are worth holding.
