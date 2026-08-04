@@ -15,8 +15,10 @@
  * `--hex-corner` below rather than eyeballed.
  *
  * There is no gap here. §5 folds `--hex-gap` into its steps because the board's
- * tiles are separate boxes; a diagram gets its gutter by drawing each tile
- * slightly inside its lattice cell, which keeps the lattice arithmetic exact.
+ * tiles are separate boxes; a drawn arrangement gets its gutter by placing each
+ * tile slightly inside its lattice cell, which keeps the lattice arithmetic
+ * exact. That placement is the second half of this module: the shape above, and
+ * below it the lattice every drawn arrangement of the shape sits on.
  */
 
 /** √3. A flat-top hexagon's height, its row pitch and its aspect all come off it. */
@@ -37,10 +39,13 @@ export const HEX_HEIGHT = HEX_RADIUS * ROOT_3
 
 /**
  * Gapless lattice pitch. A neighbouring column sits 1.5R away and is offset half
- * a row, which is why a diagram's rows are written in halves.
+ * a row, which is why the lattice's rows below are written in halves.
+ *
+ * Private, like the width above: the two functions at the foot of this module
+ * are what callers wanted the pitch *for*, and both of them live here now.
  */
-export const HEX_STEP_X = HEX_RADIUS * 1.5
-export const HEX_STEP_Y = HEX_HEIGHT
+const HEX_STEP_X = HEX_RADIUS * 1.5
+const HEX_STEP_Y = HEX_HEIGHT
 
 /** One tile's own box, centred on the origin so a `translate()` is its position. */
 export const HEX_VIEW_BOX = `${-HEX_RADIUS} ${-HEX_HEIGHT / 2} ${HEX_WIDTH} ${HEX_HEIGHT}`
@@ -120,3 +125,71 @@ export function hexTilePath(corner: number = CORNER): string {
 
 /** The board tile and the card motifs: the shape at its own rounding. */
 export const HEX_TILE_PATH = hexTilePath()
+
+/* --------------------------------------------------------------------------
+   The lattice — where a drawn tile goes, as opposed to what it looks like.
+
+   Two consumers share it: `HexDiagram`, which draws authored motifs, and
+   `WildermarchBoard`, which draws a captured game board. Both needed the same
+   three things — the cell's transform, the gutter that keeps neighbouring
+   tiles apart, and the viewBox that frames the whole arrangement — and the
+   first of them had all three inline. They are here now because a second
+   caller would otherwise have made this file's opening claim false.
+   -------------------------------------------------------------------------- */
+
+/**
+ * A position on the lattice. Columns are whole; a neighbouring column offsets
+ * its rows by a half, which is what makes a set of these a tessellation rather
+ * than a scatter.
+ */
+export type LatticeCell = {
+  readonly column: number
+  /** In halves. */
+  readonly row: number
+}
+
+/**
+ * The gutter, as the fraction of a lattice cell a tile leaves empty. Matched by
+ * eye to `--hex-gap` against a page-level `--hex-r`, which is about a twelfth of
+ * a tile; a drawn arrangement cannot inherit that token because its tiles are a
+ * tenth the size and the gap does not scale.
+ */
+const TILE_GUTTER = 0.085
+
+/** Half a stroke plus a little, so the hairline is never clipped by the viewBox. */
+const STROKE_MARGIN = 6
+
+/** Place a tile in its cell, shrunk by the gutter so neighbours do not touch. */
+export function latticeTransform({ column, row }: LatticeCell): string {
+  return `translate(${column * HEX_STEP_X} ${row * HEX_STEP_Y}) scale(${1 - TILE_GUTTER})`
+}
+
+/** The box that frames an arrangement, hairlines included. */
+export function latticeViewBox(cells: readonly LatticeCell[]): string {
+  const xs = cells.map((cell) => cell.column * HEX_STEP_X)
+  const ys = cells.map((cell) => cell.row * HEX_STEP_Y)
+
+  const left = Math.min(...xs) - HEX_RADIUS - STROKE_MARGIN
+  const top = Math.min(...ys) - HEX_HEIGHT / 2 - STROKE_MARGIN
+  const width = Math.max(...xs) + HEX_RADIUS + STROKE_MARGIN - left
+  const height = Math.max(...ys) + HEX_HEIGHT / 2 + STROKE_MARGIN - top
+
+  return `${left} ${top} ${width} ${height}`
+}
+
+/**
+ * Axial hex coordinates onto the lattice above.
+ *
+ * Wildermarch's engine stores a board as axial `q, r` on a **pointy-top** grid;
+ * this site draws **flat-top** hexagons. Those are the same lattice rotated 30°,
+ * not two different boards: the six axial neighbours of `q, r` land on the six
+ * flat-top neighbours of `column, row` and on nothing else, so a board plotted
+ * this way keeps every adjacency the game gave it. The rotation is the whole of
+ * what changes, and it changes because the site's hexagons have a house angle.
+ *
+ * The half-row offset falls out of `q / 2` rather than being applied as a
+ * correction, which is the same halves `LatticeCell` already speaks in.
+ */
+export function axialToLattice(q: number, r: number): LatticeCell {
+  return { column: q, row: r + q / 2 }
+}

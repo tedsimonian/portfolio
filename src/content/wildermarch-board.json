@@ -1,0 +1,479 @@
+{
+  "capture": {
+    "game": "Wildermarch",
+    "engineCommit": "5d35270cf4a1f74c85e51d31ef4171a19981bdb7",
+    "seed": "sim-1",
+    "botSeed": "bot-1",
+    "players": 4,
+    "maxTurns": 200,
+    "generator": "runGame(1, 200, 4) in packages/engine/src/sim/bots.ts",
+    "redaction": "redactFor(state, null) in packages/engine/src/redact.ts",
+    "moment": "the last state the run produced, with the game already won"
+  },
+  "view": {
+    "turn": 20,
+    "currentPlayer": 2,
+    "phase": "action",
+    "turnState": {
+      "actionsUsed": ["build"],
+      "artifactsUsed": [],
+      "collected": true,
+      "movementRoll": 1,
+      "movementFace": 1,
+      "movementRemaining": 0
+    },
+    "tiles": {
+      "0,0": {
+        "coord": {
+          "q": 0,
+          "r": 0
+        },
+        "kind": "dungeon",
+        "faceUp": true
+      },
+      "1,-1": {
+        "coord": {
+          "q": 1,
+          "r": -1
+        },
+        "kind": "dungeon",
+        "faceUp": true
+      },
+      "0,-1": {
+        "coord": {
+          "q": 0,
+          "r": -1
+        },
+        "kind": "buildable",
+        "faceUp": true,
+        "building": {
+          "kind": "city",
+          "owner": 1
+        },
+        "claimedBy": 1
+      },
+      "1,0": {
+        "coord": {
+          "q": 1,
+          "r": 0
+        },
+        "kind": "dungeon",
+        "faceUp": true
+      },
+      "2,-1": {
+        "coord": {
+          "q": 2,
+          "r": -1
+        },
+        "kind": "buildable",
+        "faceUp": true,
+        "building": {
+          "kind": "lumberyard",
+          "owner": 0
+        },
+        "claimedBy": 0,
+        "rich": true
+      },
+      "2,0": {
+        "coord": {
+          "q": 2,
+          "r": 0
+        },
+        "kind": "buildable",
+        "faceUp": true,
+        "building": {
+          "kind": "lumberyard",
+          "owner": 3
+        },
+        "claimedBy": 3
+      },
+      "3,-1": {
+        "coord": {
+          "q": 3,
+          "r": -1
+        },
+        "kind": "buildable",
+        "faceUp": true,
+        "building": {
+          "kind": "mine",
+          "owner": 3
+        },
+        "claimedBy": 3
+      },
+      "2,-2": {
+        "coord": {
+          "q": 2,
+          "r": -2
+        },
+        "kind": "buildable",
+        "faceUp": true,
+        "building": {
+          "kind": "farm",
+          "owner": 1
+        },
+        "claimedBy": 1
+      },
+      "0,1": {
+        "coord": {
+          "q": 0,
+          "r": 1
+        },
+        "kind": "buildable",
+        "faceUp": true,
+        "building": {
+          "kind": "farm",
+          "owner": 2
+        },
+        "claimedBy": 2
+      },
+      "1,1": {
+        "coord": {
+          "q": 1,
+          "r": 1
+        },
+        "kind": "buildable",
+        "faceUp": true
+      },
+      "1,-2": {
+        "coord": {
+          "q": 1,
+          "r": -2
+        },
+        "kind": "buildable",
+        "faceUp": true,
+        "building": {
+          "kind": "lumberyard",
+          "owner": 1
+        },
+        "claimedBy": 1
+      },
+      "3,-2": {
+        "coord": {
+          "q": 3,
+          "r": -2
+        },
+        "kind": "buildable",
+        "faceUp": true,
+        "building": {
+          "kind": "village",
+          "owner": 0
+        },
+        "claimedBy": 0
+      },
+      "0,2": {
+        "coord": {
+          "q": 0,
+          "r": 2
+        },
+        "kind": "buildable",
+        "faceUp": true,
+        "building": {
+          "kind": "mine",
+          "owner": 2
+        },
+        "claimedBy": 2
+      },
+      "-1,1": {
+        "coord": {
+          "q": -1,
+          "r": 1
+        },
+        "kind": "unknown",
+        "faceUp": false
+      },
+      "-1,2": {
+        "coord": {
+          "q": -1,
+          "r": 2
+        },
+        "kind": "buildable",
+        "faceUp": true,
+        "building": {
+          "kind": "lumberyard",
+          "owner": 2
+        },
+        "claimedBy": 2
+      },
+      "0,-2": {
+        "coord": {
+          "q": 0,
+          "r": -2
+        },
+        "kind": "unknown",
+        "faceUp": false
+      },
+      "3,0": {
+        "coord": {
+          "q": 3,
+          "r": 0
+        },
+        "kind": "buildable",
+        "faceUp": true,
+        "building": {
+          "kind": "farm",
+          "owner": 3
+        },
+        "claimedBy": 3,
+        "rich": true
+      },
+      "2,-3": {
+        "coord": {
+          "q": 2,
+          "r": -3
+        },
+        "kind": "buildable",
+        "faceUp": true,
+        "building": {
+          "kind": "mine",
+          "owner": 1
+        },
+        "claimedBy": 1
+      },
+      "4,-2": {
+        "coord": {
+          "q": 4,
+          "r": -2
+        },
+        "kind": "dungeon",
+        "faceUp": true
+      },
+      "2,1": {
+        "coord": {
+          "q": 2,
+          "r": 1
+        },
+        "kind": "buildable",
+        "faceUp": true,
+        "building": {
+          "kind": "lumberyard",
+          "owner": 3
+        },
+        "claimedBy": 3
+      },
+      "3,-3": {
+        "coord": {
+          "q": 3,
+          "r": -3
+        },
+        "kind": "unknown",
+        "faceUp": false
+      },
+      "3,1": {
+        "coord": {
+          "q": 3,
+          "r": 1
+        },
+        "kind": "unknown",
+        "faceUp": false
+      },
+      "4,0": {
+        "coord": {
+          "q": 4,
+          "r": 0
+        },
+        "kind": "unknown",
+        "faceUp": false
+      },
+      "-2,2": {
+        "coord": {
+          "q": -2,
+          "r": 2
+        },
+        "kind": "unknown",
+        "faceUp": false
+      },
+      "-2,3": {
+        "coord": {
+          "q": -2,
+          "r": 3
+        },
+        "kind": "temple",
+        "faceUp": true
+      },
+      "2,2": {
+        "coord": {
+          "q": 2,
+          "r": 2
+        },
+        "kind": "unknown",
+        "faceUp": false
+      },
+      "-3,3": {
+        "coord": {
+          "q": -3,
+          "r": 3
+        },
+        "kind": "unknown",
+        "faceUp": false
+      },
+      "-1,3": {
+        "coord": {
+          "q": -1,
+          "r": 3
+        },
+        "kind": "buildable",
+        "faceUp": true,
+        "building": {
+          "kind": "farm",
+          "owner": 2
+        },
+        "claimedBy": 2,
+        "rich": true
+      },
+      "1,-3": {
+        "coord": {
+          "q": 1,
+          "r": -3
+        },
+        "kind": "unknown",
+        "faceUp": false
+      },
+      "2,-4": {
+        "coord": {
+          "q": 2,
+          "r": -4
+        },
+        "kind": "unknown",
+        "faceUp": false
+      },
+      "0,-3": {
+        "coord": {
+          "q": 0,
+          "r": -3
+        },
+        "kind": "unknown",
+        "faceUp": false
+      },
+      "-1,0": {
+        "coord": {
+          "q": -1,
+          "r": 0
+        },
+        "kind": "unknown",
+        "faceUp": false
+      }
+    },
+    "tileDeckCount": 0,
+    "frontierDeckCount": 12,
+    "winConditionDeckCount": 5,
+    "deckCounts": {
+      "artifact": 46,
+      "event": 50,
+      "playerCard": 44
+    },
+    "artifactDiscard": [],
+    "eventDiscard": [],
+    "playerCardDiscard": ["player_card_39", "player_card_50"],
+    "marketRow": [
+      "player_card_11",
+      "player_card_31",
+      "player_card_34",
+      "player_card_21"
+    ],
+    "marketRowEntryTurns": {
+      "player_card_11": 0,
+      "player_card_31": 0,
+      "player_card_50": 0,
+      "player_card_39": 0,
+      "player_card_21": 4,
+      "player_card_34": 5
+    },
+    "charterHolder": 2,
+    "disasterTokensAvailable": 15,
+    "doomTrack": 23,
+    "players": [
+      {
+        "seat": 0,
+        "nickname": "Alice",
+        "color": "red",
+        "coord": {
+          "q": 0,
+          "r": 0
+        },
+        "artifacts": ["artifact_08", "artifact_04", "artifact_33"],
+        "artifactCooldowns": {},
+        "playerCardCount": 0,
+        "winConditionCount": 2,
+        "tokens": {
+          "mine": 10,
+          "farm": 10,
+          "lumberyard": 9,
+          "village": 9,
+          "city": 5,
+          "kingdom": 3
+        }
+      },
+      {
+        "seat": 1,
+        "nickname": "Bob",
+        "color": "blue",
+        "coord": {
+          "q": 2,
+          "r": -3
+        },
+        "artifacts": ["artifact_05"],
+        "artifactCooldowns": {},
+        "playerCardCount": 0,
+        "winConditionCount": 2,
+        "tokens": {
+          "mine": 9,
+          "farm": 9,
+          "lumberyard": 9,
+          "village": 10,
+          "city": 4,
+          "kingdom": 3
+        }
+      },
+      {
+        "seat": 2,
+        "nickname": "Cleo",
+        "color": "white",
+        "coord": {
+          "q": 0,
+          "r": 1
+        },
+        "artifacts": [],
+        "artifactCooldowns": {},
+        "playerCardCount": 0,
+        "winConditionCount": 2,
+        "tokens": {
+          "mine": 9,
+          "farm": 8,
+          "lumberyard": 9,
+          "village": 10,
+          "city": 5,
+          "kingdom": 3
+        }
+      },
+      {
+        "seat": 3,
+        "nickname": "Dara",
+        "color": "black",
+        "coord": {
+          "q": 1,
+          "r": 1
+        },
+        "coffers": {
+          "gold": 0,
+          "wood": 5,
+          "food": 5,
+          "ore": 4
+        },
+        "artifacts": [],
+        "artifactCooldowns": {},
+        "playerCardCount": 0,
+        "winConditionCount": 2,
+        "tokens": {
+          "mine": 9,
+          "farm": 9,
+          "lumberyard": 8,
+          "village": 10,
+          "city": 5,
+          "kingdom": 3
+        }
+      }
+    ],
+    "winner": 2,
+    "winningCondition": "win_production_5"
+  }
+}

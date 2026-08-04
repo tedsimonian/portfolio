@@ -101,13 +101,18 @@ export function Header() {
   return (
     <header className="py-8">
       <Container>
-        <div className="flex items-center justify-between gap-4">
-          {/* `shrink-0` and a tighter nav gap below, together: the wordmark is
-              a name, and a name that wraps to two lines reads as a layout bug.
-              A third destination is what made 320px the binding case — the
-              wordmark, three labels and the toggle do not fit a 288px row at
-              the desktop gap, and the 24px the narrower gap gives back is what
-              buys the name its one line. */}
+        {/* Wrapping, rather than a breakpoint. A third destination made 288px
+            the binding case and a tighter gap bought the row back; a fourth
+            spends that again, and there are two more routes still to land, so
+            the answer had to stop being an adjustment. The nav drops to its own
+            line exactly when it no longer fits beside the name — which is a
+            continuous function of the label widths rather than a width somebody
+            measured once, and it holds however many more destinations arrive.
+            `justify-between` still puts the two apart on one line wherever
+            there is room for one. */}
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          {/* `shrink-0` and `whitespace-nowrap`: the wordmark is a name, and a
+              name that wraps to two lines reads as a layout bug. */}
           <Link
             href="/"
             className="shrink-0 text-small font-medium whitespace-nowrap text-ink"
@@ -115,12 +120,12 @@ export function Header() {
             Ted Simonian
           </Link>
           <nav className="flex items-center gap-3 text-small font-medium sm:gap-6">
-            {/* The routes that exist, in `boardTiles` order. `/play` joins
-                them on its own ticket; the résumé and the inbox are the two
-                tiles that leave the site, and they belong to the contact block
-                rather than to a text nav. */}
+            {/* The routes that exist, in `boardTiles` order. The résumé and the
+                inbox are the two tiles that leave the site, and they belong to
+                the contact block rather than to a text nav. */}
             <NavLink href="/work">Work</NavLink>
             <NavLink href="/builds">Builds</NavLink>
+            <NavLink href="/play">Play</NavLink>
             <NavLink href="/about">About</NavLink>
             <ThemeToggle />
           </nav>
