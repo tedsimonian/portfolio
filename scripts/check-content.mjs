@@ -4,26 +4,29 @@
  * The content layer's whole value is that it is a faithful decode of
  * `.wayfinder/assets/linkedin-experience.md` and stays inside
  * `design-decisions.md` §10's claim ceiling. Types enforce as much of that as
- * types can — see the doc block in `src/content/claims.ts` — but six things
+ * types can — see the doc block in `src/content/claims.ts` — but seven things
  * are beyond them, and this is where those are checked:
  *
  * 1. that every `fromLinkedIn()` string really is verbatim in the source file,
  *    rather than a paraphrase wearing LinkedIn's authority;
  * 2. that the derived duration labels agree with the ones LinkedIn prints, which
  *    is what proves no start or end month was transcribed wrong;
- * 3. that nothing §10 excludes has crept into the module, and that every one of
+ * 3. that the timeline's *plain* strings — the job titles, the employers, the
+ *    locations — are the ones the vault gives that same entry, since a `Claim`
+ *    is the wrong shape for a label and nothing else was watching them;
+ * 4. that nothing §10 excludes has crept into the module, and that every one of
  *    §10's exclusions is something this file actually looks for;
- * 4. that the two numbers `src/lib/hex.ts` reads off `styles/tailwind.css` §5
+ * 5. that the two numbers `src/lib/hex.ts` reads off `styles/tailwind.css` §5
  *    still say what §5 says, since a value restated in a second language is
  *    free to drift the moment the first one moves;
- * 5. that every case-study body under `src/content/case-studies/` runs the
+ * 6. that every case-study body under `src/content/case-studies/` runs the
  *    five-part shape in order and stays inside §10 — MDX is the one surface
  *    TypeScript never checks, and it is where the writing goes;
- * 6. that the hero eyebrow and the site title still join with the same
+ * 7. that the hero eyebrow and the site title still join with the same
  *    character, since the lookalikes for U+00B7 are invisible in a diff and
  *    some of them are missing from fonts that have the real one.
  *
- * The fourth is not the content layer. It sits here because it is the same kind
+ * The fifth is not the content layer. It sits here because it is the same kind
  * of claim — a fact split across two files no compiler reads both of — and a
  * second script carrying one assertion would be the worse answer.
  *
@@ -48,9 +51,9 @@ import process from 'node:process'
 // to, imported rather than reimplemented or transcribed, so this checks the
 // shipped arithmetic against the shipped exclusions rather than second copies
 // of either that could drift. Node strips the types; neither module imports
-// anything, so nothing else has to resolve. The independent oracle is
-// `PUBLISHED_DURATIONS` below, which comes from the vault rather than from this
-// codebase.
+// anything, so nothing else has to resolve. The independent oracle every one of
+// these is held to is the vault itself, decoded below, which comes from
+// LinkedIn rather than from this codebase.
 import { EXCLUDED_CLAIMS } from '../src/content/claims.ts'
 import { durationOf } from '../src/content/period.ts'
 
@@ -68,7 +71,7 @@ const APPROVED_METRIC_COUNT = 8
  *
  * Named rather than written as `[]`, because an empty list is also what a
  * deleted token leaves behind, and the two must not look alike: one is a
- * decision and the other is a hole. Part 3 accepts this and rejects `[]`.
+ * decision and the other is a hole. Part 4 accepts this and rejects `[]`.
  */
 const NOT_SEARCHABLE = Symbol('not searchable')
 
@@ -79,7 +82,7 @@ const NOT_SEARCHABLE = Symbol('not searchable')
  * They live here rather than beside the claims themselves because several of
  * them *are* the forbidden figure, and this file is tooling: it is never
  * bundled and never reaches a build, while `src/` is. So `EXCLUDED_CLAIMS`
- * carries the prose, this carries the tokens, and the coverage check in part 3
+ * carries the prose, this carries the tokens, and the coverage check in part 4
  * is what stops the two from drifting apart.
  */
 const EXCLUDED_TERMS = {
@@ -96,21 +99,98 @@ const EXCLUDED_TERMS = {
 }
 
 /**
- * LinkedIn's published duration for each entry, newest first, matched against
- * what `period.ts` derives from the same dates. LottieFiles is dated to Aug 2026
- * per §12, which is the range the vault says the site will render.
+ * A dated range as the vault writes one — `Nov 2024 – Present`, en dash.
+ *
+ * This is the landmark the entry parser steers by: it is the only token in an
+ * entry's meta block whose *shape* identifies it, so finding it fixes the
+ * position of everything around it without the parser having to recognize an
+ * employment type or an arrangement by value. Recognizing them by value is how
+ * a check ends up accepting a location in the arrangement's slot.
  */
-const PUBLISHED_DURATIONS = [
-  '1 yr 10 mos', // LottieFiles
-  '1 yr 1 mo', //   Relocation career break
-  '1 yr 1 mo', //   CargoSprout
-  '1 yr 9 mos', //  Self-employed consultancy
-  '2 yrs', //       Wildbunch Software
-  '3 mos', //       Self-employed, 2019
-  '2 yrs 8 mos', // RingPlusMedia / Level Ads
-  '2 yrs 7 mos', // Agreement Express
-  '4 mos', //       Self-employed, 2013
+const VAULT_DATE_RANGE = /^\w{3} \d{4} – (?:\w{3} \d{4}|Present)$/
+
+/**
+ * Where an entry's meta block stops.
+ *
+ * A blank line, the next heading, a bullet, a block quote, or an italic aside —
+ * `**bold**` is deliberately not in that last case, because the employer line
+ * starts with it.
+ */
+const VAULT_META_ENDS = /^(?:#|>|- |\*(?!\*))/
+
+/**
+ * The vault's meta fields are separated by this, on one line or several. The
+ * parser joins an entry's meta lines with it so a two-line block and a one-line
+ * block — the vault writes both — read out as the same ordered token list.
+ */
+const VAULT_SEPARATOR = ' · '
+
+/** LinkedIn's own duration, and then §12's note about what the site renders. */
+const VAULT_DURATION_NOTE = / — .*$/
+
+/**
+ * The one shipped string allowed to differ from the vault, by value, on both
+ * sides.
+ *
+ * The LottieFiles title is the only one of the nine carrying an em dash, and
+ * Ted's writing rule bars the em dash from anything the site ships, so the site
+ * sets a hyphen. That is a real deviation from a verbatim decode and it belongs
+ * written down rather than absorbed.
+ *
+ * **The comparison is never relaxed to accommodate it.** No dash-insensitive
+ * normalizing, no ignore-punctuation pass: a loosened comparison would permit
+ * the next nine deviations silently, which is the whole failure this check
+ * exists to prevent. Both halves are pinned, so editing the vault's dash fails
+ * here just as editing the site's does — it is a locked pair, not a hole.
+ *
+ * A second deviation, if one is ever needed, is a second entry below.
+ */
+const NORMALIZED_DECODES = [
+  {
+    entry: 'lottiefiles',
+    field: 'title',
+    vault: 'Senior Full Stack Engineer — Plugins Team',
+    shipped: 'Senior Full Stack Engineer - Plugins Team',
+    reason: "Ted's writing rule bars the em dash from anything the site ships",
+  },
 ]
+
+/**
+ * Every field `Role` declares, and what holds it to the vault.
+ *
+ * An object means this check compares it, against the named property of the
+ * parsed vault entry. A string is prose saying who else covers it, and is the
+ * place to record a decision that a field is not vault text at all.
+ *
+ * The inventory is checked against the type declaration itself, not merely used
+ * — so a tenth field arriving on `Role` is a red test naming that field, rather
+ * than a sixth unguarded string nobody notices. That is the failure this whole
+ * part is a response to: `title` sat unchecked next to two checked `Claim`s for
+ * as long as it did because nothing made the difference visible.
+ */
+const ROLE_FIELDS = {
+  kind: 'the union tag, not text',
+  id: 'a closed union, and cross-referenced from case-studies.ts',
+  title: { vault: 'title' },
+  organization: { vault: 'subject' },
+  employmentType: { vault: 'employmentType' },
+  period: 'dates, checked against the printed duration in part 2',
+  location: { vault: 'location' },
+  arrangement: { vault: 'arrangement' },
+  tier: 'a presentation hint the vault has no opinion on',
+  summary: 'a Claim, checked verbatim in part 1',
+  bullets: 'Claims, checked verbatim in part 1',
+}
+
+/** The same inventory for `CareerBreak`. Its `label` is the vault's bold line. */
+const BREAK_FIELDS = {
+  kind: 'the union tag, not text',
+  id: 'internal, and not published anywhere',
+  title: { vault: 'title' },
+  label: { vault: 'subject' },
+  period: 'dates, checked against the printed duration in part 2',
+  location: { vault: 'location' },
+}
 
 /**
  * The numbers `src/lib/hex.ts` reads off §5 of the stylesheet, as the pair of
@@ -176,13 +256,161 @@ function dataOnly(source) {
     .replace(/^\s*\/\/.*$/gm, '')
 }
 
+/** A value as a failure message should show it, absence included. */
+function show(value) {
+  return value === undefined ? '(absent)' : `"${value}"`
+}
+
 const contentFiles = readdirSync(CONTENT_DIR)
   .filter((name) => name.endsWith('.ts'))
   .map((name) => join(CONTENT_DIR, name))
 
 const content = contentFiles.map(read).join('\n')
 const contentData = dataOnly(content)
-const vault = collapseWhitespace(read(VAULT))
+const vaultSource = read(VAULT)
+const vault = collapseWhitespace(vaultSource)
+
+/* -- the vault, decoded the way a reader decodes it ----------------------- */
+
+/**
+ * An entry's meta block: the run of lines under a heading, before the prose.
+ *
+ * One blank line is allowed between the two. The vault writes it that way for
+ * the detailed roles and omits it for the compact ones, and neither spelling is
+ * more correct than the other.
+ */
+function metaLinesUnder(lines, heading) {
+  const rest = lines.slice(heading + (lines[heading + 1] === '' ? 2 : 1))
+  const ends = rest.findIndex(
+    (line) => line === '' || VAULT_META_ENDS.test(line),
+  )
+  return ends === -1 ? rest : rest.slice(0, ends)
+}
+
+/**
+ * A meta block as its ordered fields.
+ *
+ * The vault breaks the block across lines differently for a detailed role than
+ * for a compact one, so the lines are joined before the tokens are read and the
+ * layout stops mattering.
+ */
+function metaTokens(meta) {
+  return meta
+    .join(VAULT_SEPARATOR)
+    .replace(/\*\*/g, '')
+    .split('·')
+    .map((token) => token.trim())
+    .filter(Boolean)
+}
+
+/**
+ * One entry, or `undefined` where the heading is not one.
+ *
+ * Position identifies a field, anchored on the date range, which is the one
+ * token recognizable by shape:
+ *
+ *     subject · [employment type] · dates · duration · location · [arrangement]
+ *
+ * The two optional fields are why anchoring matters. An employment type sits
+ * before the dates and an arrangement after the location, so both are found by
+ * where they are rather than by what they say, and a location that turned up in
+ * the arrangement's slot is a failure instead of a match.
+ *
+ * A heading with no date range under it is not an entry — the compact tier's
+ * own heading, education, the résumé facts — and drops out here.
+ */
+function vaultEntry(title, tokens) {
+  const dates = tokens.findIndex((token) => VAULT_DATE_RANGE.test(token))
+  if (dates < 1) return undefined
+
+  return {
+    title,
+    subject: tokens[0],
+    // Everything between the subject and the dates, which is an employment
+    // type where LinkedIn publishes one and nothing where it does not.
+    employmentType:
+      dates > 1 ? tokens.slice(1, dates).join(VAULT_SEPARATOR) : undefined,
+    duration: tokens[dates + 1]?.replace(VAULT_DURATION_NOTE, ''),
+    location: tokens[dates + 2],
+    arrangement: tokens[dates + 3],
+  }
+}
+
+/**
+ * Every dated entry in the vault, newest first — the order the file is written
+ * in and the order `roles.ts` keeps.
+ *
+ * An entry is a heading followed by a meta block opening with the employer, or
+ * with LinkedIn's entry-type label, in bold.
+ */
+function decodeVault(source) {
+  const lines = source.split('\n')
+
+  return lines
+    .map((line, index) => {
+      const heading = line.match(/^##+ (.+)$/)
+      return heading
+        ? vaultEntry(heading[1], metaTokens(metaLinesUnder(lines, index)))
+        : undefined
+    })
+    .filter(Boolean)
+}
+
+const vaultEntries = decodeVault(vaultSource)
+
+// A parser that has stopped finding entries would make parts 2 and 3 pass by
+// comparing nothing, so it says so here rather than downstream.
+check(
+  vaultEntries.length > 0,
+  `${vaultEntries.length} entries decoded from ${VAULT}`,
+)
+
+/* -- and the timeline, decoded the same way ------------------------------- */
+
+/** One `'…'` property of a timeline entry, or `undefined` where it has none. */
+function stringField(entry, name) {
+  const match = entry.match(
+    new RegExp(`^ {4}${name}: '((?:[^'\\\\]|\\\\.)*)',$`, 'm'),
+  )
+  return match ? match[1].replace(/\\(.)/g, '$1') : undefined
+}
+
+/**
+ * The `timeline` array's entries as their own source text, in file order.
+ *
+ * Textual, like the rest of this script and for the same reason: `roles.ts`
+ * imports through the `@/` alias, which Node does not resolve, so importing it
+ * the way `claims.ts` and `period.ts` are imported would mean giving this file
+ * a loader it exists to do without.
+ */
+function decodeTimeline(source) {
+  const array = source.match(
+    /export const timeline = \[\n([\s\S]*?)\n\] as const/,
+  )
+  if (!array) return []
+
+  return [...array[1].matchAll(/^ {2}\{\n([\s\S]*?)\n {2}\},$/gm)].map(
+    ([, entry]) => ({
+      entry,
+      kind: stringField(entry, 'kind'),
+      id: stringField(entry, 'id'),
+      period: entry.match(
+        /^ {4}period: \{ start: '(\d{4}-\d{2})', end: '(\d{4}-\d{2})' \},$/m,
+      ),
+    }),
+  )
+}
+
+const rolesSource = read(join(CONTENT_DIR, 'roles.ts'))
+const shippedEntries = decodeTimeline(rolesSource)
+
+// Parts 2 and 3 both pair the two lists off by position, which is only sound
+// while they are the same length. An entry added to one and not the other shows
+// up here rather than as eight quiet successes and one absent comparison.
+check(
+  shippedEntries.length === vaultEntries.length,
+  `${shippedEntries.length} entries on the timeline, ${vaultEntries.length} in ${VAULT}`,
+)
 
 /* -- 1. every LinkedIn claim is verbatim ---------------------------------- */
 
@@ -215,27 +443,141 @@ for (const text of paraphrased) console.log(`      not in the vault: ${text}`)
 
 /* -- 2. derived durations agree with the ones LinkedIn prints -------------- */
 
-const periods = [
-  ...read(join(CONTENT_DIR, 'roles.ts')).matchAll(
-    /period: \{ start: '(\d{4}-\d{2})', end: '(\d{4}-\d{2})' \}/g,
-  ),
-]
+// The printed side is read off the vault rather than transcribed into a table
+// here. It is still the independent oracle the derivation is being held to —
+// it comes from the vault and not from this codebase — and one fewer hand-copied
+// column is one fewer place a wrong duration can be agreed with.
+shippedEntries.forEach((entry, index) => {
+  check(Boolean(entry.period), `${entry.id} stores a period`)
+  if (!entry.period) return
 
-check(
-  periods.length === PUBLISHED_DURATIONS.length,
-  `${periods.length} dated entries, expecting ${PUBLISHED_DURATIONS.length}`,
-)
-
-periods.forEach(([, start, end], index) => {
+  const [, start, end] = entry.period
   const derived = durationOf({ start, end })
-  const published = PUBLISHED_DURATIONS[index]
+  const published = vaultEntries[index]?.duration
   check(
     derived === published,
-    `${start} to ${end} derives "${derived}", LinkedIn prints "${published}"`,
+    `${entry.id}: ${start} to ${end} derives "${derived}", LinkedIn prints ${show(published)}`,
   )
 })
 
-/* -- 3. the ceiling holds -------------------------------------------------- */
+/* -- 3. the timeline's plain strings are the vault's ---------------------- */
+
+// The job titles, the employers, the employment types, the locations and the
+// arrangements. None of them is a `Claim`, and none of them should be: a
+// `Claim` asserts something about Ted's record and carries a source, while
+// these are labels the vault happens to spell one particular way. But "not a
+// claim" is not "not worth checking" — a published job title is one of the
+// highest-consequence strings on the site — and until this part existed the
+// employment record was the only thing here with nothing holding it to source.
+//
+// Held per entry rather than by searching the vault for each string, because
+// every one of these values is short and several recur: `Self-employed`,
+// `Full-time` and `Vancouver, BC` are all somewhere in the vault no matter which
+// role they are written against, so a whole-file substring test would accept
+// them permuted across the nine and could not name which entry was wrong.
+
+/** The field names one of the timeline's types declares, in declaration order. */
+function declaredIn(typeName) {
+  const block = rolesSource.match(
+    new RegExp(`^export type ${typeName} = \\{$([\\s\\S]*?)^\\}$`, 'm'),
+  )
+  return block
+    ? [...block[1].matchAll(/^ {2}readonly (\w+)\??:/gm)].map(
+        ([, name]) => name,
+      )
+    : []
+}
+
+for (const [typeName, fields] of [
+  ['Role', ROLE_FIELDS],
+  ['CareerBreak', BREAK_FIELDS],
+]) {
+  const declared = declaredIn(typeName)
+  const inventoried = Object.keys(fields)
+  const matches = declared.join(', ') === inventoried.join(', ')
+  check(
+    matches,
+    `${typeName} declares the ${inventoried.length} fields this check has an answer for`,
+  )
+  if (!matches) {
+    console.log(`      it declares: ${declared.join(', ') || '(none found)'}`)
+    console.log(`      answered here: ${inventoried.join(', ')}`)
+  }
+}
+
+const usedNormalizations = new Set()
+
+/**
+ * One field of one entry, against the vault entry it was decoded from.
+ *
+ * Where a normalization is recorded for the pair, **both** halves are compared
+ * to it rather than to each other, so the pair is locked from either side:
+ * editing the vault's em dash fails here exactly as editing the site's hyphen
+ * does. That is what makes the exception a recorded deviation rather than a
+ * permanent hole, and it is why nothing below relaxes the comparison itself.
+ */
+function checkField(entry, source, name, rule) {
+  const shipped = stringField(entry.entry, name)
+  const published = source[rule.vault]
+  const normalized = NORMALIZED_DECODES.find(
+    (decode) => decode.entry === entry.id && decode.field === name,
+  )
+
+  if (!normalized) {
+    check(
+      shipped === published,
+      `${entry.id}.${name} ships ${show(shipped)}, the vault says ${show(published)}`,
+    )
+    return
+  }
+
+  usedNormalizations.add(normalized)
+  const locked =
+    published === normalized.vault && shipped === normalized.shipped
+  check(
+    locked,
+    `${entry.id}.${name} normalizes the vault's ${show(normalized.vault)} to ${show(normalized.shipped)} — ${normalized.reason}`,
+  )
+  if (!locked) {
+    console.log(
+      `      the vault says ${show(published)}, the site ships ${show(shipped)}`,
+    )
+  }
+}
+
+/**
+ * The fields this part compares for a timeline variant, as `[name, rule]` pairs.
+ * The prose-valued entries of an inventory belong to another part, and drop out.
+ */
+function comparedFields(kind) {
+  const fields = kind === 'break' ? BREAK_FIELDS : ROLE_FIELDS
+  return Object.entries(fields).filter(([, rule]) => typeof rule !== 'string')
+}
+
+shippedEntries.forEach((entry, index) => {
+  const source = vaultEntries[index]
+  if (!source) return
+
+  for (const [name, rule] of comparedFields(entry.kind)) {
+    checkField(entry, source, name, rule)
+  }
+})
+
+// A normalization left behind by a field that was renamed or a role that was
+// dropped is an exemption nobody is watching, which is the shape of the hole
+// this part closed.
+const stale = NORMALIZED_DECODES.filter(
+  (decode) => !usedNormalizations.has(decode),
+)
+check(
+  stale.length === 0,
+  `all ${NORMALIZED_DECODES.length} recorded normalization(s) name a field that is still on the timeline`,
+)
+for (const decode of stale) {
+  console.log(`      no such field: ${decode.entry}.${decode.field}`)
+}
+
+/* -- 4. the ceiling holds -------------------------------------------------- */
 
 // Three ways the two lists drift, all of them quiet: a ninth exclusion added to
 // §10 with nothing here to find it, a term list left behind by an exclusion that
@@ -283,7 +625,7 @@ check(
   `${metricCount} metrics encoded, §10 approves ${APPROVED_METRIC_COUNT}`,
 )
 
-/* -- 4. §11 and §21's removals and corrections ---------------------------- */
+/* -- 5. §11 and §21's removals and corrections ---------------------------- */
 
 check(!/Yudae/.test(contentData), 'Yudae Labs is absent (§11)')
 check(!/Fundmeister/.test(contentData), 'Fundmeister is absent (§13)')
@@ -302,7 +644,7 @@ check(
   'no phone-shaped digit run anywhere in the content layer (§21)',
 )
 
-/* -- 5. the hexagon says the same thing in both languages ----------------- */
+/* -- 6. the hexagon says the same thing in both languages ----------------- */
 
 const stylesheet = read(STYLESHEET)
 const hexModule = read(HEX_MODULE)
@@ -329,7 +671,7 @@ for (const { token, css, constant, ts } of MIRRORED_HEX_VALUES) {
   )
 }
 
-/* -- 6. the case-study bodies --------------------------------------------- */
+/* -- 7. the case-study bodies --------------------------------------------- */
 
 // MDX is the one surface in the repository TypeScript never checks, and it is
 // where the writing goes. Two things are worth holding it to from out here.
@@ -341,7 +683,7 @@ for (const { token, css, constant, ts } of MIRRORED_HEX_VALUES) {
 // prints the headings, so it cannot be wrong about their wording; what it
 // cannot see is whether a body used all five, once each, in order.
 //
-// Then the ceiling. §10 governs prose wherever prose lives, and part 3 above
+// Then the ceiling. §10 governs prose wherever prose lives, and part 4 above
 // only ever looked at `src/content/*.ts` because that is where prose lived when
 // it was written. A 1,500-word body is a far easier place to lose track of what
 // is quotable than a one-line dek.
@@ -412,7 +754,7 @@ for (const name of bodyFiles) {
   }
 }
 
-/* -- 7. the two separators are the same character ------------------------- */
+/* -- 8. the two separators are the same character ------------------------- */
 
 // The hero eyebrow and the site title both join with a spaced middle dot, and
 // each holds its own copy: the eyebrow's is private to `landing.ts`, and

@@ -34,6 +34,10 @@ Start at `src/content/claims.ts`, which encodes the ceiling as types: the approv
 The four case-study bodies are the exception to "no JSX in `src/content`": they are MDX under `src/content/case-studies/`, rendered by the template at `src/app/work/[slug]/`, whose doc block is the contract they are written against.
 `pnpm check:content` verifies all of it against the vault it was decoded from, bodies included.
 
+The timeline's plain strings are checked too, not only its `Claim`s: `check-content.mjs` part 3 compares every title, employer, employment type, location and arrangement against the vault entry it was decoded from, per entry.
+A shipped string that deliberately departs from the vault needs an entry in `NORMALIZED_DECODES` there, which pins both the vault's wording and the site's.
+The comparison itself is never loosened, and editing either half of a pinned pair fails the test.
+
 Prettier's MDX parser is MDX v1 era and escapes the delimiters of a **multi-line** `{/* … */}` comment, leaving a file MDX 3 cannot parse.
 Write one comment per line in `.mdx`, or `pnpm format` and `pnpm build` will disagree.
 
