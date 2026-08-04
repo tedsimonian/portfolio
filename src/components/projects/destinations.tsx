@@ -1,11 +1,7 @@
 import Link from 'next/link'
 import clsx from 'clsx'
 
-import {
-  CASE_STUDY_BODIES_ARE_PLACEHOLDERS,
-  caseStudyBySlug,
-  caseStudyHref,
-} from '@/content/case-studies'
+import { caseStudyBySlug, caseStudyHref } from '@/content/case-studies'
 import { type Project } from '@/content/projects'
 
 /**
@@ -37,7 +33,7 @@ export function destinationsOf(
     external: true,
   }))
 
-  if (!project.caseStudy || CASE_STUDY_BODIES_ARE_PLACEHOLDERS) return outbound
+  if (!project.caseStudy) return outbound
 
   return [
     ...outbound,

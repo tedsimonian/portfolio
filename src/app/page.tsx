@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
@@ -10,6 +11,7 @@ import {
   type CaseStudy,
   type ContactLink,
   caseStudies,
+  caseStudyHref,
   condensedTimeline,
   contactLink,
   hero,
@@ -129,19 +131,18 @@ function Timeline() {
 function FeaturedCase({ study }: { study: CaseStudy }) {
   return (
     <li>
-      {/* TEMPORARY: this card was a `Link` to `caseStudyHref(study.slug)`. The
-          four case-study pages are serving placeholder Latin, so nothing points
-          at them until the real copy lands, and the card is a plain panel
-          meanwhile — the hover border and the transition went with the link
-          rather than leaving a control that goes nowhere. Restoring the link
-          belongs with the case-study copy, not as a later cleanup, and it is
-          one of three: the other two are the same comment in
-          `app/work/page.tsx` and `CASE_STUDY_BODIES_ARE_PLACEHOLDERS` in
-          `content/case-studies.ts`, which holds the project cards back. */}
-      <div className="h-full rounded-lg border border-edge bg-surface p-6">
+      <Link
+        href={caseStudyHref(study.slug)}
+        // `edge` at rest, because the outline is the only thing marking the
+        // card as a control, and `accent` rather than `brand` on hover: the
+        // board pairs `brand` with a thicker stroke so the indicator gains
+        // overall, and there is no width change here to pay for the 2.0:1
+        // `brand` makes on parchment.
+        className="block h-full rounded-lg border border-edge bg-surface p-6 transition-colors duration-(--duration-base) ease-quest hover:border-accent"
+      >
         <h3 className="text-subheading text-ink">{study.title}</h3>
         <p className="mt-3 text-small text-ink-muted">{study.dek}</p>
-      </div>
+      </Link>
     </li>
   )
 }

@@ -23,6 +23,13 @@ Ted's phone number appears nowhere, not on the site and not in the résumé (§2
 No page names where Ted lives now either (#35), and `Profile` has no field for it, for the same reason it has none for a phone number; `src/content/profile.ts`'s doc block has the argument.
 The per-role `location` in `src/content/roles.ts` is employment history, not a current place, and stays.
 
+Six LinkedIn bullets cannot literally supply a page of prose, so the working rule the case studies were written under is this: **copy may develop, explain and take a position on what LinkedIn already asserts, and may never introduce a new checkable specific about the record.**
+No new number, system, date, count, version, ticket, tool or person.
+Method, reasoning and cost carry no independent check, which is what makes them safe to write and also means only Ted can confirm they are true, so list them for him rather than settling them yourself.
+
+A figure spelled out in words ("four percent") is still a figure and evades `<Metric />` entirely, which no check catches.
+Reference the table instead, so a change to §10 cannot leave a sentence behind.
+
 ## The hexagon
 
 The motif's geometry exists twice, on purpose, and neither copy is the odd one out.
