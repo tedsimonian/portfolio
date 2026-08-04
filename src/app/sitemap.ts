@@ -19,21 +19,23 @@ import { absoluteUrl } from '@/lib/site'
  *
  * ## What is deliberately out, and how that stays deliberate
  *
- * `/styleguide`, and only `/styleguide`. It is an internal design reference:
- * every token in both modes, for whoever is working on the design system. It is
- * linked from nothing, it says nothing about Ted, and a recruiter who found it
- * through a search would have found the site's scaffolding rather than the site.
- * It carries `noindex` of its own as well, which is the half a crawler arriving
- * by some other route obeys; keeping it out of here is the half that stops it
- * being offered in the first place. It is deliberately *not* disallowed in
- * `robots.txt`, since a blocked crawler never reads the `noindex` it is being
+ * Two routes, for the same reason.
+ *
+ * `/styleguide` and `/og/[card]` are internal: the design system's own scratch
+ * page, and the render target the sharing cards are captured from. Neither is
+ * linked from anywhere, neither says anything about Ted, and a recruiter who
+ * found either through a search would have found the site's scaffolding rather
+ * than the site. Both carry `noindex` of their own as well, which is the half a
+ * crawler arriving by some other route obeys; keeping them out of here is the
+ * half that stops them being offered in the first place. Neither is disallowed
+ * in `robots.txt`, since a blocked crawler never reads the `noindex` it is being
  * told to obey.
  *
- * That is the only omission, and it is not left to be noticed. `pnpm
- * check:content` walks `src/app` and requires every route on disk to be either
- * in this file or in the exclusion list it carries, so a page added next month
- * cannot go missing from search by being forgotten. Leaving another one out
- * stays possible; it costs a line in the checker saying so.
+ * That is the whole of the omissions, and neither is left to be noticed.
+ * `pnpm check:content` walks `src/app` and requires every route on disk to be
+ * either in this file or in the exclusion list it carries, so a page added next
+ * month cannot go missing from search by being forgotten. Leaving another one
+ * out stays possible; it costs a line in the checker saying so.
  *
  * ## Why the entries carry nothing but a URL
  *

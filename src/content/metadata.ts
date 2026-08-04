@@ -124,6 +124,9 @@ export const siteDescription = `${profile.name} is a full-stack engineer and tec
  * These were written on issue #17 rather than settled with Ted, unlike the title
  * above. They are inside the ceiling by construction, per the paragraph above,
  * but the *wording* is not his the way the hero and the About page are.
+ *
+ * The home page is not here: its description is the site's, above, since the two
+ * describe the same thing. `/styleguide` has none either, being internal.
  */
 export const routeDescriptions = {
   about: `Where ${profile.name} started, what he builds now, and the taste that connects the two.`,

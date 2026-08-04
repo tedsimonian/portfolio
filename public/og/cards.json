@@ -1,0 +1,63 @@
+{
+  "design": "5af2eca1fcc7bb71a876648a88a402813b915af4c3204b4ce945daaf1fa94ea6",
+  "width": 1200,
+  "height": 630,
+  "cards": [
+    {
+      "id": "home",
+      "path": "/",
+      "eyebrow": "Ted Simonian · remote",
+      "headline": "Full-stack engineer, AI agent wrangler, and professional casual gamer.",
+      "standfirst": "open to senior / staff roles"
+    },
+    {
+      "id": "work",
+      "path": "/work",
+      "eyebrow": "Ted Simonian · remote",
+      "headline": "Work",
+      "standfirst": "Four case studies, and the career timeline they came out of."
+    },
+    {
+      "id": "builds",
+      "path": "/builds",
+      "eyebrow": "Ted Simonian · remote",
+      "headline": "Builds",
+      "standfirst": "The projects Ted Simonian owns, and the products he has shipped for other people."
+    },
+    {
+      "id": "about",
+      "path": "/about",
+      "eyebrow": "Ted Simonian · remote",
+      "headline": "About",
+      "standfirst": "Where Ted Simonian started, what he builds now, and the taste that connects the two."
+    },
+    {
+      "id": "owning-the-plugin-ecosystem",
+      "path": "/work/owning-the-plugin-ecosystem",
+      "eyebrow": "LottieFiles · Nov 2024 – Aug 2026",
+      "headline": "Owning the plugin ecosystem",
+      "standfirst": "Acting technical lead for the plugins team at LottieFiles: what planning, review and release have to become when the unit of ownership is an entire surface area rather than one product."
+    },
+    {
+      "id": "after-effects-render-crisis",
+      "path": "/work/after-effects-render-crisis",
+      "eyebrow": "LottieFiles · Nov 2024 – Aug 2026",
+      "headline": "The After Effects render crisis",
+      "standfirst": "A render pipeline failing in the field with no account of why: the work of separating one undifferentiated problem into failure classes specific enough to fix one at a time."
+    },
+    {
+      "id": "agentic-development-infrastructure",
+      "path": "/work/agentic-development-infrastructure",
+      "eyebrow": "LottieFiles · Nov 2024 – Aug 2026",
+      "headline": "Agentic development infrastructure",
+      "standfirst": "Agents as something a team builds on rather than as a personal habit: what had to exist, and what had to be proved, before a whole team would work inside them by default."
+    },
+    {
+      "id": "wildermarch",
+      "path": "/work/wildermarch",
+      "eyebrow": "Ted Simonian · remote",
+      "headline": "Wildermarch",
+      "standfirst": "A 2 to 4 player fantasy hex-tile strategy game: face-down tile exploration, a four-resource economy, dungeon raids, and secret win conditions."
+    }
+  ]
+}

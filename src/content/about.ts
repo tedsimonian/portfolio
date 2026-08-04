@@ -119,6 +119,12 @@ export type ClosingParagraph = {
 }
 
 export type AboutContent = {
+  /**
+   * What the page is called when it is not the page: the browser tab, the
+   * sharing card, the nav. A label, not a claim, and deliberately not `heading`
+   * below, which is a sentence and would truncate to nothing in either place.
+   */
+  readonly title: string
   /** The page's one h1. Carries the name, interpolated. No place — see below. */
   readonly heading: Claim<'ted'>
   /** The opening paragraph, set as the standfirst. */
@@ -134,6 +140,11 @@ export type AboutContent = {
 }
 
 export const about: AboutContent = {
+  // The word on the board tile that sends readers here, matching `/work` and
+  // `/builds`. A page that renames itself between the tile and the tab makes
+  // the reader check they arrived where they meant to.
+  title: 'About',
+
   // No location here, and that is a decision rather than an omission: Ted is
   // "moving a lot", so the About page is deliberately agnostic about where he
   // lives. This page went first (#15); issue #35 took the place name off the

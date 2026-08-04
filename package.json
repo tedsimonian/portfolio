@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test": "pnpm check:content && pnpm check:icons",
     "check:content": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-content.mjs",
-    "check:icons": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-icons.mjs --check"
+    "check:icons": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-icons.mjs --check",
+    "og": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/capture-og.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -38,6 +39,7 @@
     "eslint-config-next": "^16.2.12",
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "puppeteer-core": "^25.5.0",
     "sharp": "^0.35.3",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3"

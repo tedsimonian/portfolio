@@ -1,6 +1,12 @@
 import { type Metadata } from 'next'
 
 import { profile, siteDescription, siteTitle } from '@/content'
+import {
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
+  ogCardFor,
+  ogImagePath,
+} from '@/lib/og-cards'
 
 /**
  * The site as a *published* thing: where it lives, whether this deployment is
@@ -138,9 +144,16 @@ export type PageMetadataInput = {
  * would put that decision in this file for every caller to read past, when it
  * belongs at the one call site making it.
  *
- * `twitter` is `summary_large_image` because the 1200x630 card this site
- * generates is that format. X falls back to a plain summary when no image
- * resolves, so declaring it costs nothing before the images land.
+ * **The picture is looked up rather than passed in.** `og-cards.ts` keys a card
+ * on the route it belongs to, and this function already knows the route, so a
+ * new page cannot ship carrying the home page's card by omission and a route
+ * that should have none cannot acquire one from a copied line. `/play` is the
+ * live case: it has no card on purpose, and it gets none here without anybody
+ * having to remember.
+ *
+ * `twitter` is `summary_large_image` because the card is 1200x630, and X falls
+ * back to a plain summary where no image resolves, which is what the routes
+ * without a card get.
  */
 export function pageMetadata({
   path,
@@ -152,6 +165,21 @@ export function pageMetadata({
   // description: a preview that said two different things about one page would
   // be two previews.
   const heading = title ? socialTitle(title) : siteTitle.default
+  const card = ogCardFor(path)
+
+  // The alt text is the card's own headline, which is what the picture says in
+  // words. A card is a picture of a sentence, so describing it as anything else
+  // would be describing something the reader is not being shown.
+  const images = card
+    ? [
+        {
+          url: ogImagePath(card.id),
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
+          alt: card.headline,
+        },
+      ]
+    : undefined
 
   return {
     title,
@@ -164,8 +192,14 @@ export function pageMetadata({
       url: path,
       siteName: profile.name,
       locale: LOCALE,
+      images,
     },
-    twitter: { card: 'summary_large_image', title: heading, description },
+    twitter: {
+      card: 'summary_large_image',
+      title: heading,
+      description,
+      images,
+    },
   }
 }
 

@@ -36,7 +36,7 @@ import portrait from '@/images/ted-portrait.png'
 
 export const metadata: Metadata = pageMetadata({
   path: '/about',
-  title: 'About',
+  title: about.title,
   description: routeDescriptions.about,
 })
 
