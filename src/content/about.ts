@@ -35,9 +35,14 @@ import { careerYears } from '@/content/roles'
  * The games paragraph's *first* sentence is the exception, and always was: it
  * is a hinge rather than his material, so it is worded for whatever precedes
  * it. It has been rewritten twice, once on the reorder and once when he read
- * that rewrite and called it awkward.
+ * that rewrite and called it awkward, and he picked the wording that stands.
+ * A third rewrite of it is a normal consequence of moving the paragraph again,
+ * not a licence to touch the sentences after it.
  *
  * ## What those reads changed, and two things they overruled
+ *
+ * Items 1 to 3 came from the reads before the page first shipped; 4 to 6 are
+ * the reorder, which he asked for after reading it live.
  *
  * 1. **The patent is gone.** §17 and issue #15 both asked for it as the closing
  *    punchline; Ted removed it outright, as "irrelevant to programming and what
@@ -72,8 +77,9 @@ import { careerYears } from '@/content/roles'
  *    rather than in spite of it.
  * 6. **"These days" is gone from the remote sentence.** Also his, and a hiring
  *    signal rather than a style note: it read as a phase that could end, and he
- *    is not open to hybrid. The note on that paragraph has the bound this puts
- *    on how far the claim may go.
+ *    is not open to hybrid. He chose the plain deletion over a wording that
+ *    asserted the permanence, having read what that costs. The note on that
+ *    paragraph says why nothing may be added to compensate.
  *
  * Two of the prior page's assertions are gone rather than reworded: it said he
  * lives in Vancouver, which §21 corrects, and it framed him as someone who
@@ -176,18 +182,22 @@ export const about: AboutContent = {
     fromTed(
       `Getting paid to build and make things better turned out to suit me. In ${careerYears}+ years that has meant building features for an enterprise CRM that handled merchant onboarding for banks, leading the development of a racing marketplace with a real-time auction house, and spearheading an AI automation platform for freight logistics. Most recently I spent two years acting technical lead for LottieFiles' plugins team.`,
     ),
-    // "Remote is how I work" replaced "These days I work remotely" on Ted's
-    // instruction, and the reason is a hiring signal rather than a style
-    // preference: "These days" reads as a phase that could end, which invites a
-    // recruiter to ask about hybrid, and he is not open to it. So the clause
-    // states remote as a fact about how he works — once, and not as a condition
-    // he is imposing, which on this page would read as a term sheet.
+    // This paragraph used to open "These days I work remotely". Ted cut the
+    // phase, and the reason is a hiring signal rather than a style preference:
+    // it read as an arrangement that could end, which invites a recruiter to
+    // ask about hybrid, and he is not open to it.
     //
-    // It does not say how long it has been true, and must not: `roles.ts` has
-    // three `Hybrid` arrangements in the timeline this site renders, so any
-    // "always" or "for years" would contradict the résumé two pages over.
+    // He chose the pure deletion over a wording that asserted the permanence,
+    // with the cost of that choice stated in front of him: removing the phase
+    // does not put the permanence back. That is settled. **Do not strengthen
+    // this sentence, and do not reintroduce the assertion further down the
+    // paragraph.**
+    //
+    // It would be wrong anyway. `roles.ts` carries three `Hybrid` arrangements
+    // in the timeline this site renders on `/work` and in the résumé, so an
+    // "always" or a "for years" here would contradict the page two clicks over.
     fromTed(
-      'Remote is how I work, and most of my attention goes to agent infrastructure: instruction architecture, skills libraries, and the autonomous loops that let a team hand real work to an agent and get back something worth reviewing.',
+      'I work remotely, and most of my attention goes to agent infrastructure: instruction architecture, skills libraries, and the autonomous loops that let a team hand real work to an agent and get back something worth reviewing.',
     ),
     // Ted's own words from the second sentence on, mechanics only. Do not
     // tighten those; the last one is what makes the paragraph a design
