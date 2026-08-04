@@ -10,8 +10,9 @@ import { careerYears } from '@/content/roles'
  *
  * The arc is not new. It is the prior site's own origin story, rescued into
  * `.wayfinder/assets/original-site-copy.md` before the pages holding it were
- * deleted, and §17 keeps its beats in that order: Lego, the first program in
- * high school, Mario at six, the years of shipping, and then the present.
+ * deleted. §17 fixes its beats as Lego, the first program in high school, Mario
+ * at six, the years of shipping, and then the present; the games beat now lands
+ * last instead of third, which is Ted's own reorder and is item 4 below.
  *
  * The prose is Ted's. He read it twice, marked it up line by line both times
  * and sent back rewrites rather than tweaks, so every string here is `fromTed`
@@ -20,16 +21,21 @@ import { careerYears } from '@/content/roles'
  * was held against. Warmer than that reads as a personal blog; colder reads as
  * a CV.
  *
- * **Two passages are his own text, used as written.** The games paragraph, and
- * the sentence about software being the thing he could keep iterating on
- * without cost. Only mechanics were fixed in the first: tense, spelling,
- * hyphenation, and the preposition that made him live inside deep stories
- * rather than inside worlds that had them. Do not tighten either one. The games
- * paragraph is what turns the childhood material into where his taste came
- * from, which is the whole reason §17 keeps it, and the software line is the
- * bridge from Lego into the career.
+ * **Two passages are his own text, used as written.** The games paragraph from
+ * its second sentence on, and the sentence about software being the thing he
+ * could keep iterating on without cost. Only mechanics were fixed in the first:
+ * tense, spelling, hyphenation, and the preposition that made him live inside
+ * deep stories rather than inside worlds that had them. Do not tighten either
+ * one. The games paragraph is what turns the childhood material into where his
+ * taste came from, which is the whole reason §17 keeps it, and the software
+ * line is the bridge from Lego into the career — a bridge the reorder makes
+ * literal, since the career paragraph now follows it directly.
  *
- * ## What those reads changed, and one thing they reversed
+ * The games paragraph's *first* sentence is the exception, and always was: it
+ * is a hinge rather than his material, so it is worded for whatever precedes
+ * it. It has been rewritten once already, on the reorder.
+ *
+ * ## What those reads changed, and two things they overruled
  *
  * 1. **The patent is gone.** §17 and issue #15 both asked for it as the closing
  *    punchline; Ted removed it outright, as "irrelevant to programming and what
@@ -45,6 +51,17 @@ import { careerYears } from '@/content/roles'
  * 3. **The heading carries no location.** It also lost the prior site's "where
  *    I hoard starter projects professionally", which was years stale. See the
  *    note on `heading` below: the missing location is a decision.
+ * 4. **The games beat moved to the end.** Ted's instruction, 4 Aug 2026, after
+ *    reading the page as it shipped: the work should come before the hobbies,
+ *    "due to that it flows better than we go from work to my personal hobbies
+ *    and passions", with Wildermarch still last and games directly above it.
+ *    That is the second deviation from §17 on this page, so it is called out in
+ *    the PR alongside the patent rather than left to look like an oversight.
+ *    It also buys something the shipped order could not: his line about caring
+ *    for crafted worlds more than the scores now sits against the closer's
+ *    "nothing as simple as a score to chase", one sentence apart instead of two
+ *    paragraphs. The three joins below were rewritten for the new order; a
+ *    reorder on its own would have left three dangling references.
  *
  * Two of the prior page's assertions are gone rather than reworded: it said he
  * lives in Vancouver, which §21 corrects, and it framed him as someone who
@@ -123,12 +140,6 @@ export const about: AboutContent = {
     fromTed(
       'Then I wrote my first program in high school, and that was that. Software was the one thing I could keep iterating on without cost.',
     ),
-    // Ted's own words, mechanics only. Do not tighten this one; the last
-    // sentence is what makes the paragraph a design sensibility rather than a
-    // childhood anecdote, and the closer below answers it directly.
-    fromTed(
-      'The love I had for computers was also the same love I have for games. Mario is what first got me started, at six years old, and that quickly escalated into other genres. I spent most of my childhood living in carefully crafted worlds, with deep stories and well-thought-out characters. I came to appreciate these qualities more than just the scores the games provided.',
-    ),
     // The three projects are described from the LinkedIn bullets in `roles.ts`
     // rather than compressed into a category each, which is what Ted rejected
     // in the first draft. The verbs track what the bullets actually claim: he
@@ -139,23 +150,52 @@ export const about: AboutContent = {
     // instruction, and it matches the "over 12 years" his résumé already
     // claims. The two years at LottieFiles is a literal, and "acting" is not
     // optional — he never held the title, and the landing page says the same.
+    //
+    // The opening sentence is the reorder's first join. It used to read "That
+    // taste followed me into the work", pointing back at a games paragraph that
+    // is now two places later; it picks up the line above it instead, so the
+    // career arrives as the thing that pays for the iterating rather than as a
+    // consequence of a paragraph the reader has not met yet. What it no longer
+    // says is that the *taste* followed him into the work — the games hinge
+    // below now carries that claim, later and in reverse.
     fromTed(
-      `That taste followed me into the work, and it turned out to suit me. In ${careerYears}+ years that has meant building features for an enterprise CRM that handled merchant onboarding for banks, leading the development of a racing marketplace with a real-time auction house, and spearheading an AI automation platform for freight logistics. Most recently I spent two years acting technical lead for LottieFiles' plugins team.`,
+      `Getting paid to keep iterating turned out to suit me. In ${careerYears}+ years that has meant building features for an enterprise CRM that handled merchant onboarding for banks, leading the development of a racing marketplace with a real-time auction house, and spearheading an AI automation platform for freight logistics. Most recently I spent two years acting technical lead for LottieFiles' plugins team.`,
     ),
     fromTed(
       'These days I work remotely, and most of my attention goes to agent infrastructure: instruction architecture, skills libraries, and the autonomous loops that let a team hand real work to an agent and get back something worth reviewing.',
     ),
+    // Ted's own words from the second sentence on, mechanics only. Do not
+    // tighten those; the last one is what makes the paragraph a design
+    // sensibility rather than a childhood anecdote, and the closer now answers
+    // it across a single paragraph break.
+    //
+    // The first sentence is the hinge and is not his material. It has to turn
+    // out of present-tense agent work and into being six, so it does two things
+    // at once: it keeps his equation of the two loves, which is what licenses
+    // reading the childhood as taste rather than trivia, and "the games came
+    // earlier" makes the jump backwards deliberate instead of a stumble.
+    fromTed(
+      'The work runs on the same love I have for games, and the games came earlier. Mario is what first got me started, at six years old, and that quickly escalated into other genres. I spent most of my childhood living in carefully crafted worlds, with deep stories and well-thought-out characters. I came to appreciate these qualities more than just the scores the games provided.',
+    ),
   ],
 
   closer: {
-    before: fromTed('The rest of it goes to a world of my own. '),
+    // "The rest of it" used to divide his attention with the agent-infrastructure
+    // paragraph directly above. That paragraph is now two back, so the reference
+    // is gone and the sentence lands off the games one instead: he spent a
+    // childhood in worlds somebody else had built, and then wanted one. It keeps
+    // "a world of my own" because that phrase was the good half of the original.
+    before: fromTed('Eventually I wanted a world of my own. '),
     linkLabel: 'Wildermarch',
     linkHref: WILDERMARCH_DEMO,
     // "still building" is an accuracy fix, not a hedge: the game is in active
     // development and the previous wording read as finished. It is carried by
     // the tense rather than by a status label bolted on the end, because this
     // paragraph is the ending of the page and a label would flatten it. The
-    // last clause answers his own line about scores and does not change.
+    // last clause answers his own line about scores and does not change — and
+    // since the reorder that line is the sentence immediately before it, which
+    // is the strongest join on the page and the reason the reorder is right
+    // rather than merely preferred.
     after: fromTed(
       " is a hex-tile strategy game I'm still building, end to end from the rules engine out: face-down tiles to explore, secret win conditions dealt to each player, and nothing as simple as a score to chase. The board on the front of this site is made from its tiles.",
     ),
