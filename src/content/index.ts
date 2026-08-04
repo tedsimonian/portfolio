@@ -23,6 +23,8 @@
  * - `work.ts` — `/work`'s title and section headings. The four case-study
  *   *bodies* are MDX and live in `case-studies/`, which is the one place in
  *   this directory that renders.
+ * - `metadata.ts` — the tab, bookmark and search-result title, settled with Ted
+ *   on issue #17 against what a ten-tab window can actually show.
  * - `about.ts` — the origin arc, rewritten on issue #15 from the copy vaulted
  *   in `original-site-copy.md`.
  * - `period.ts` — dated ranges, and LinkedIn's inclusive duration arithmetic.
@@ -41,6 +43,7 @@ export * from '@/content/about'
 export * from '@/content/case-studies'
 export * from '@/content/claims'
 export * from '@/content/landing'
+export * from '@/content/metadata'
 export * from '@/content/period'
 export * from '@/content/play'
 export * from '@/content/profile'
