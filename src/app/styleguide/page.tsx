@@ -453,7 +453,7 @@ export default function StyleGuide() {
       {/* ---------------------------------------------------------------- */}
       <Section
         title="Hex geometry"
-        intro="One set of numbers for the board hero and the project cards, so the two are the same object at two scales. Flat-top hexagons: width 2R, height √3R, neighbours √3R apart. To rescale a board, set --hex-r on an element carrying .hex-scale, which re-derives the five lengths marked derived below; a field takes --hex-field-r on its own. And a field cannot be faded in place — .hex-field owns the mask, so the fade goes on a wrapper."
+        intro="One set of numbers for the board hero and the project cards, so the two are the same object at two scales. Flat-top hexagons: width 2R, height √3R, neighbours √3R apart. To rescale a board, set --hex-r on an element carrying .hex-scale, which re-derives the five lengths marked derived below; a field takes --hex-field-r on its own. And a field cannot be faded in place — .hex-field owns the mask, so the fade goes on a wrapper. src/lib/hex.ts mirrors these in viewBox units for the hexagons drawn as SVG, since a length is no use inside a viewBox."
       >
         <div className="grid gap-8 lg:grid-cols-2">
           <div className="relative overflow-hidden rounded-lg border border-rule bg-surface">
