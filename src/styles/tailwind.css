@@ -314,6 +314,13 @@
    Flat-top hexagons: width 2R, height √3R, so a tile is 1.155 : 1. Neighbour
    centres sit √3R apart; a column advances 1.5R.
 
+   `src/lib/hex.ts` states those same three facts a second time, in viewBox
+   units, for the hexagons drawn as one `<svg>` rather than laid out by the
+   browser: the board's tile path, and the card motifs. Two forms, not two
+   sources of truth — a length is no use inside a viewBox, and a bare
+   coordinate is no use to a layout. Put a new hexagon number in one of the
+   two, never in a third place.
+
    `--hex-r` and `--hex-field-r` are the two radii. What comes off them is the
    board's `--hex-w`, `--hex-h`, `--hex-step-x`, `--hex-step-y` and
    `--hex-neighbour`, plus the field's tile size derived inside `hex-field`.
@@ -345,7 +352,12 @@
   --hex-gap: clamp(0.25rem, 0.6vw, 0.5rem);
   --hex-stroke: 1.5px;
   --hex-stroke-active: 2.5px;
-  --hex-corner: 0.375rem; /* vertex rounding for SVG tile paths */
+  /* vertex rounding for SVG tile paths. `lib/hex.ts` carries this as a viewBox
+     length, measured against the 4rem cap of the clamp above; both numbers feed
+     that derivation, so moving either means moving it there too. Not something
+     to remember: `pnpm check:content` reads both out of here and fails when the
+     module has not followed. */
+  --hex-corner: 0.375rem;
   --hex-clip: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
 
   /* the decorative hex field printed behind cards — same shape, smaller. Its

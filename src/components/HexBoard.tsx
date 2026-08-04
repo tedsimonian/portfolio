@@ -2,6 +2,7 @@ import Image from 'next/image'
 
 import { type BoardRing, type BoardTile, boardTiles } from '@/content'
 import portrait from '@/images/ted-portrait.png'
+import { HEX_TILE_PATH, HEX_VIEW_BOX } from '@/lib/hex'
 
 /**
  * The hex quest board — the site's primary navigation (design-decisions.md §4).
@@ -24,45 +25,8 @@ import portrait from '@/images/ted-portrait.png'
  */
 
 /* --------------------------------------------------------------------------
-   Geometry
+   Geometry — the shape itself is `lib/hex.ts`, shared with the card motifs.
    -------------------------------------------------------------------------- */
-
-/** √3 × 100 — a flat-top hexagon of circumradius 100 is 200 wide, 173.2 tall. */
-const VIEWBOX_H = 173.205
-
-const VERTICES: Array<[number, number]> = [
-  [50, 0],
-  [150, 0],
-  [200, VIEWBOX_H / 2],
-  [150, VIEWBOX_H],
-  [50, VIEWBOX_H],
-  [0, VIEWBOX_H / 2],
-]
-
-/** Corner rounding, in viewBox units, so it stays proportional as tiles scale. */
-const CORNER = 9
-
-function towards(
-  [fx, fy]: [number, number],
-  [tx, ty]: [number, number],
-  dist: number,
-): [number, number] {
-  const dx = tx - fx
-  const dy = ty - fy
-  const len = Math.hypot(dx, dy)
-  const t = Math.min(dist, len / 2) / len
-  return [fx + dx * t, fy + dy * t]
-}
-
-/** Rounded hexagon: a quadratic through each vertex, control point on it. */
-const TILE_PATH =
-  VERTICES.map((vertex, i) => {
-    const prev = VERTICES[(i - 1 + VERTICES.length) % VERTICES.length]
-    const next = VERTICES[(i + 1) % VERTICES.length]
-    const [ax, ay] = towards(vertex, prev, CORNER)
-    const [bx, by] = towards(vertex, next, CORNER)
-    return `${i === 0 ? 'M' : 'L'} ${ax.toFixed(2)} ${ay.toFixed(2)} Q ${vertex[0]} ${vertex[1]} ${bx.toFixed(2)} ${by.toFixed(2)}`
-  }).join(' ') + ' Z'
 
 /**
  * The ring is 5R + 1.73·gap across, so 17vw keeps it inside a 320px phone while
@@ -131,12 +95,12 @@ function Tile({ index, tile }: { index: number; tile: BoardTile }) {
             className="group relative block aspect-(--hex-aspect) rounded-lg transition-transform duration-(--duration-base) ease-lift hover:-translate-y-(--lift-tile) hover:drop-shadow-hex-glow focus-visible:-translate-y-(--lift-tile) focus-visible:drop-shadow-hex-glow"
           >
             <svg
-              viewBox={`0 0 200 ${VIEWBOX_H}`}
+              viewBox={HEX_VIEW_BOX}
               className="pointer-events-none absolute inset-0 h-full w-full"
               aria-hidden="true"
             >
               <path
-                d={TILE_PATH}
+                d={HEX_TILE_PATH}
                 vectorEffect="non-scaling-stroke"
                 strokeLinejoin="round"
                 // `edge`, not `rule`: the outline is the only thing marking
