@@ -49,6 +49,8 @@ The comments in `.fallowrc.jsonc` name those rules and carry the reasoning.
 The gate only fails on findings a change _introduces_; it excludes the ones it inherits.
 Run `fallow dead-code` for the repo-wide picture, which is broader than what the gate enforces.
 
+The hook is a convenience, not the bar this repo is held to: the audit, the typecheck and the lint and format checks are required once over the whole branch before it merges, per `AGENTS.md` under "Gate policy".
+
 ## Scripts
 
 | Script               | What it does                                                                        |

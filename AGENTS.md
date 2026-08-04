@@ -110,6 +110,11 @@ The nav is the routes only: three of `boardTiles`' six destinations leave the si
 The row no longer has a width to run out of: the nav wraps to its own line when it stops fitting beside the wordmark, so a fifth and sixth destination need no spacing decision.
 Check 320px anyway when you add one.
 
+## Gate policy
+
+Ted decided on 4 Aug 2026 that the three checks (the `fallow` audit, typecheck, then lint and format) run once over the whole branch before it merges, not before every commit.
+The bar here is that nothing unchecked reaches `main`, because every merge to `main` deploys straight to production on a live domain; commits stay cheap while the work is in progress.
+
 ## Commit gate
 
 The four structural fallow rules went back to `error` at #18, so new dead code fails the gate.
