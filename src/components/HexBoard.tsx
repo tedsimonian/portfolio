@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-import { type BoardTile, boardTiles } from '@/content'
+import { type BoardRing, type BoardTile, boardTiles } from '@/content'
 import portrait from '@/images/ted-portrait.png'
 
 /**
@@ -79,8 +79,13 @@ const FIELD_SCALE = '2.5rem'
 /**
  * Clockwise from the top, in units of (--hex-step-x, --hex-step-y): the six
  * neighbours of a flat-top hex — two vertical, four diagonal.
+ *
+ * `BoardRing` rather than an array, and the same type `boardTiles` carries: a
+ * tile is placed at the offset with its own index, so the two lengths are one
+ * constraint spanning a module boundary. Stating it in the type is what makes a
+ * seventh destination fail the build instead of the server render.
  */
-const RING: Array<[number, number]> = [
+const RING: BoardRing<[number, number]> = [
   [0, -1],
   [1, -0.5],
   [1, 0.5],

@@ -163,7 +163,11 @@ export const landingSections = {
   },
   featured: {
     heading: 'Featured work',
-    seeAll: { label: 'All four case studies', href: '/work' },
+    // Not "all four": §9 fixes the set at exactly four and the section shows
+    // every one of them, so a label promising the full set would promise what
+    // the reader has just scrolled past. `/work` is where they are read, not
+    // where more of them appear.
+    seeAll: { label: 'Read the case studies', href: '/work' },
   },
   contact: {
     heading: 'Contact',
@@ -183,6 +187,17 @@ export type BoardTile = {
 }
 
 /**
+ * Exactly six of something, one per ring position.
+ *
+ * A tuple rather than an array because the ring is not a list that happens to
+ * have six things in it: §15's geometry *is* six, and a consumer places each
+ * entry at the position with its index. `HexBoard` holds its six offsets in this
+ * shape too, so a seventh destination is a type error at the array that gained
+ * it rather than an `undefined` position at render.
+ */
+export type BoardRing<T> = readonly [T, T, T, T, T, T]
+
+/**
  * Six tiles, one ring, nothing empty (§15). There is no writing section: Ted has
  * no articles, and an empty section reads worse than no section.
  *
@@ -190,11 +205,13 @@ export type BoardTile = {
  * `text-micro` inside a tile `2R` wide with `px-3` padding — which is why none
  * of them names a project or an employer. That was tried and ruled out on #8.
  *
- * `Résumé` lost its accents on #8, everywhere on the site. `HexBoard` reads its
- * six destinations straight off this array, so the labels, the hints and the
- * spelling all have exactly one home.
+ * `Résumé` lost its accents on #8, everywhere on the site. Both boards on the
+ * site read their labels off this array — `HexBoard` takes the destinations
+ * whole, and the styleguide's ring diagram takes the labels and keeps only its
+ * own vertex positions — so the labels, the hints and the spelling have exactly
+ * one home.
  */
-export const boardTiles: readonly BoardTile[] = [
+export const boardTiles: BoardRing<BoardTile> = [
   { label: 'Work', hint: 'four case studies', href: '/work' },
   { label: 'Builds', hint: "everything I've built", href: '/builds' },
   { label: 'Play', hint: 'games I made', href: '/play' },

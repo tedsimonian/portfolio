@@ -97,6 +97,16 @@ export function yearsInPeriod(period: Period): number {
   return Math.floor(monthsInPeriod(period) / MONTHS_PER_YEAR)
 }
 
+/**
+ * Whether one period falls inside another, both endpoints included.
+ *
+ * `YearMonth` is zero-padded to a fixed width, so lexicographic order over the
+ * two strings *is* chronological order and there is nothing to parse.
+ */
+export function periodContains(outer: Period, inner: Period): boolean {
+  return inner.start >= outer.start && inner.end <= outer.end
+}
+
 /** `2024-11` becomes `Nov 2024`. */
 export function formatYearMonth(yearMonth: YearMonth): string {
   const { year, month } = partsOf(yearMonth)

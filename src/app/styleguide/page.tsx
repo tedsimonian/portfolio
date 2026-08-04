@@ -2,6 +2,7 @@ import { type Metadata } from 'next'
 
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
+import { type BoardRing, boardTiles } from '@/content'
 
 // The scratch page for the design system. It exists so every token can be seen
 // in both modes at once — flip the theme toggle in the header and nothing here
@@ -188,15 +189,27 @@ const REDUCED = [
 
 /* Six tiles, one ring — the geometry §15 asks for, drawn straight from the
    tokens. This is a geometry check, not the board design; that is its own
-   prototype ticket. Neighbour directions for a flat-top hex are 30° + k·60°. */
-const RING = [
-  { label: 'Work', dx: 0.8660254, dy: 0.5 },
-  { label: 'Builds', dx: 0, dy: 1 },
-  { label: 'Play', dx: -0.8660254, dy: 0.5 },
-  { label: 'About', dx: -0.8660254, dy: -0.5 },
-  { label: 'Resume', dx: 0, dy: -1 },
-  { label: 'Contact', dx: 0.8660254, dy: -0.5 },
-] as const
+   prototype ticket. Neighbour directions for a flat-top hex are 30° + k·60°.
+
+   Only the positions are this page's own: it starts at a different vertex from
+   `HexBoard` on purpose, because what it is checking is the ring, not the
+   arrangement. The labels come from `boardTiles`, so the copy settled on issue
+   #8 has one home and this diagram cannot drift from the board it illustrates. */
+type RingPosition = { readonly dx: number; readonly dy: number }
+
+const RING_POSITIONS: BoardRing<RingPosition> = [
+  { dx: 0.8660254, dy: 0.5 },
+  { dx: 0, dy: 1 },
+  { dx: -0.8660254, dy: 0.5 },
+  { dx: -0.8660254, dy: -0.5 },
+  { dx: 0, dy: -1 },
+  { dx: 0.8660254, dy: -0.5 },
+]
+
+const RING = boardTiles.map((tile, index) => ({
+  label: tile.label,
+  ...RING_POSITIONS[index],
+}))
 
 function Section({
   title,

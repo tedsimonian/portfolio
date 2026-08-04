@@ -1,8 +1,8 @@
 import {
   type Claim,
   type MetricId,
-  fromLinkedIn,
   fromPublicArtifact,
+  fromTed,
 } from '@/content/claims'
 import { type RoleId } from '@/content/roles'
 
@@ -24,6 +24,25 @@ import { type RoleId } from '@/content/roles'
  * metrics live in the ecosystem study alone, with a paragraph of setup to make
  * them land, and never on the landing page — that ruling is the `savesPerUser`
  * and `figmaExports` entries below, and nowhere else in the module.
+ *
+ * ## What a dek is for
+ *
+ * A dek says what its study is *about*: the situation, the scope, the thing at
+ * stake. It is the door to a piece of writing, not a summary of it, so the
+ * outcome is left inside for the reader to find.
+ *
+ * **No dek carries a figure.** Issue #8 put every number on the landing page in
+ * the impact strip, and the featured cards sit two sections below that strip;
+ * the three LottieFiles deks used to quote the same LinkedIn bullets the strip
+ * resolves, which landed the same figures twice on the one page whose job is to
+ * be read in a minute. Wanting a number back in a dek is the sign that the
+ * sentence is trying to be the strip again.
+ *
+ * That rewrite is why three of the four deks are `fromTed` rather than
+ * `fromLinkedIn`: they are Ted's own words, settled by him with the strip and
+ * the cards side by side, so they are inside §10 by judgment rather than by
+ * quotation. Describing scope and subject stays well under the ceiling; a dek
+ * that reaches for a new impressive-sounding specific does not.
  */
 
 export type CaseStudySlug =
@@ -52,8 +71,8 @@ export const caseStudies: readonly CaseStudy[] = [
   {
     slug: 'owning-the-plugin-ecosystem',
     title: 'Owning the plugin ecosystem',
-    dek: fromLinkedIn(
-      'Owned engineering across 10+ plugin surfaces (Figma, After Effects, Canva, Framer, Webflow, VS Code, etc), shipping 200+ production releases combined.',
+    dek: fromTed(
+      'Technical lead for the plugins team at LottieFiles, where the unit of ownership was an entire surface area rather than one product. What planning, review and release have to become to survive that.',
     ),
     // Figma Motion and the export validation system are beats inside this study
     // per §9, never the lead — §8 is explicit that Figma Motion is not the story
@@ -72,8 +91,8 @@ export const caseStudies: readonly CaseStudy[] = [
   {
     slug: 'after-effects-render-crisis',
     title: 'The After Effects render crisis',
-    dek: fromLinkedIn(
-      'Reduced After Effects render error rate from ~4% to ~0.3% by isolating failure classes.',
+    dek: fromTed(
+      'Renders were failing in the field, and the failures had not been sorted into causes anyone could act on. The work of isolating them into classes specific enough to fix one at a time.',
     ),
     metrics: ['renderErrorRate'],
     roleId: 'lottiefiles',
@@ -81,8 +100,8 @@ export const caseStudies: readonly CaseStudy[] = [
   {
     slug: 'agentic-development-infrastructure',
     title: 'Agentic development infrastructure',
-    dek: fromLinkedIn(
-      'Built the agentic development infrastructure the team worked inside: agent instruction architecture, a custom skills library, autonomous issue-driven development loops, MCP integration, and AI-in-the-loop render verification wired into the definition of done. Adopted by engineers and designers.',
+    dek: fromTed(
+      'Agents as team infrastructure rather than as a personal habit. What had to be built, and what had to be proved, before a whole team would work inside them by default.',
     ),
     // The claim this study rests on is a sentence, not a figure. §10 approves no
     // metric for it, and there is deliberately none to reach for.

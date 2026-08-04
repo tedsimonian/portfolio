@@ -32,9 +32,14 @@ import {
  * featured strip, the résumé and the inbox from the contact block — so the
  * board is the hero rather than the door.
  *
- * Every word here comes from `src/content`. There is no sentence in this file,
- * and the strip's figures are references into the approved metric table that
- * `MetricProse` resolves, so a number cannot be typed onto the page at all.
+ * Every word here comes from `src/content`. There is no sentence in this file.
+ * The two mechanisms behind that are not the same one, and it is worth knowing
+ * which is holding what: the strip's figures are references into the approved
+ * metric table that `MetricProse` resolves at render, so no figure can be
+ * *written* into the strip, while everything else on the page — the hero, the
+ * timeline, the case-study deks — is prose that names its source in the type
+ * system and is held to §10 by `pnpm check:content`. The strip is closed. The
+ * rest is bounded.
  *
  * No client JavaScript, matching `HexBoard`: nothing below the fold animates on
  * scroll, which would need it. The entry reveal on the hero is the one piece of

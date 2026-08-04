@@ -1,5 +1,5 @@
 import { type Claim, fromLinkedIn } from '@/content/claims'
-import { type Period, yearsInPeriod } from '@/content/period'
+import { type Period, periodContains, yearsInPeriod } from '@/content/period'
 
 /**
  * The career timeline — `design-decisions.md` §11, decoded from
@@ -10,6 +10,12 @@ import { type Period, yearsInPeriod } from '@/content/period'
  * repeated here so nobody re-introduces them: CargoSprout ends **Nov** 2023, not
  * Oct, and the LottieFiles role is worked from **South Korea**, not Vancouver.
  * LottieFiles is dated to Aug 2026 rather than "Present" per §12.
+ *
+ * One deviation, and it is punctuation rather than substance: the LottieFiles
+ * title separates with a plain hyphen where LinkedIn sets an em dash. Ted's
+ * writing rule bars the em dash from anything the site ships, that title is the
+ * only one of the nine that carries one, and it renders on the landing page. A
+ * `Claim` would not have been normalized this way; a title is a label.
  *
  * **Yudae Labs is absent**, per §11 — it appears nowhere on LinkedIn, and an
  * unverifiable founder title next to verifiable work invites scrutiny. It is not
@@ -96,7 +102,7 @@ export const timeline: readonly TimelineEntry[] = [
   {
     kind: 'role',
     id: 'lottiefiles',
-    title: 'Senior Full Stack Engineer — Plugins Team',
+    title: 'Senior Full Stack Engineer - Plugins Team',
     organization: 'LottieFiles',
     employmentType: 'Full-time',
     // "Present" on LinkedIn; §12 dates the role to Aug 2026 on the site, and
@@ -287,6 +293,15 @@ export const detailedRoles: readonly Role[] = timeline.filter(
 )
 
 /**
+ * The years the detailed roles cover. The timeline is newest first, so the span
+ * runs from the last of them to the first.
+ */
+const detailedSpan: Period = {
+  start: detailedRoles[detailedRoles.length - 1].period.start,
+  end: detailedRoles[0].period.end,
+}
+
+/**
  * What the landing page's condensed strip shows — §7 asks for recent roles
  * only, with `/work` carrying the rest.
  *
@@ -294,9 +309,17 @@ export const detailedRoles: readonly Role[] = timeline.filter(
  * §11 keeps it on the site deliberately, and a strip that prints its own dates
  * would otherwise show a year-long hole with nothing accounting for it, which
  * is the reading §11 was avoiding in the first place.
+ *
+ * The same reasoning is why a break has to be *inside* `detailedSpan` rather
+ * than merely present: one dated outside it would arrive in the strip with no
+ * surrounding role to account for it, which is that unexplained hole again with
+ * the terms reversed.
  */
 export const condensedTimeline: readonly TimelineEntry[] = timeline.filter(
-  (entry) => entry.kind === 'break' || entry.tier === 'detailed',
+  (entry) =>
+    entry.kind === 'break'
+      ? periodContains(detailedSpan, entry.period)
+      : entry.tier === 'detailed',
 )
 
 /** The pre-2019 entries, which §11 collapses into a compact list. */
