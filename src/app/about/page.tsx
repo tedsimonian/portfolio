@@ -85,10 +85,20 @@ export default function About() {
               </p>
             ))}
 
+            {/* The close. Its one link is the Wildermarch demo, whose href is
+                the content module's — §21 allows the live demo and forbids the
+                repository, so the page never assembles a URL of its own. */}
             <p className="text-body text-ink-muted">
-              {about.patentLine.before}
-              <em className="font-medium text-ink">{about.patentLine.title}</em>
-              {about.patentLine.after}
+              {about.closer.before}
+              <a
+                href={about.closer.linkHref}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-accent transition-colors duration-(--duration-quick) ease-quest hover:text-accent-hover"
+              >
+                {about.closer.linkLabel}
+              </a>
+              {about.closer.after}
             </p>
           </div>
         </div>

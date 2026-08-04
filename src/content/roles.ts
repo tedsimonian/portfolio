@@ -345,10 +345,8 @@ export function roleById(id: RoleId): Role {
 /**
  * The education and patent lines from `linkedin-experience.md`.
  *
- * Not in issue #7's enumerated scope, but §17 puts the patent on the About page
- * as its closing punchline, and there is no other module for it to live in — it
- * would otherwise be typed straight into a component, which is the one thing
- * this layer exists to prevent.
+ * Not in issue #7's enumerated scope. Education renders on the About page;
+ * the patent below no longer renders anywhere — see the note on it.
  */
 export type Education = {
   readonly institution: string
@@ -371,7 +369,20 @@ export const education: readonly Education[] = [
   },
 ]
 
-/** §17 wants this delivered dry, as the last line of the origin arc. */
+/**
+ * The patent, carried and deliberately unrendered.
+ *
+ * §17 and issue #15 both asked for it as the About page's closing punchline.
+ * Ted removed it on his read of that draft: "irrelevant to programming and what
+ * I am trying to market". That reverses the ticket, which is his call to make.
+ *
+ * It stays here because it is real, it is on the résumé, and the résumé ticket
+ * may still want it. Decoding it again from the vault later would be work
+ * repeated for no reason, and deleting a true credential to satisfy a dead-code
+ * report is the tail wagging the dog — hence the suppression rather than a
+ * removal. If a later ticket renders it, delete the line below with it.
+ */
+// fallow-ignore-next-line unused-export
 export const patent: Claim<'linkedin'> = fromLinkedIn(
   'Medical Device for Heart Stimulations',
 )
