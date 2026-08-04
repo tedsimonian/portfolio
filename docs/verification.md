@@ -161,6 +161,14 @@ The commit gate stays green: it enforces what a change introduces and excludes w
 
 The README's script table had drifted from `package.json` and is corrected.
 
+### Since this run
+
+**The spelled-out plugin count is gone, and the hole it came through is closed.**
+`owning-the-plugin-ecosystem.mdx` wrote "ten" in five sentences where §10 approves `10+`, which is a floor rather than a count, so each one asserted something narrower than the record supports.
+Four now carry the quantity without a figure and the fifth references the metric table, and `check-content.mjs` part 7 fails any case-study body that spells an approved figure as a word outside a `<Metric />`.
+The assertion was watched to fail on a reintroduced "ten" and to pass once it was reverted.
+Every gate above was re-run repo-wide and the route was read back in a browser at reading width.
+
 ## Open for Ted
 
 Nothing here is a defect, and none of it was changed unilaterally.
@@ -174,11 +182,9 @@ Narrowing that surface is a decision about the content layer's interface, not a 
 Removing the dependency would remove that module's reason to exist, which the CLAUDE.md motion contract treats as deliberate, so it is a design call.
 `remark-gfm`, `@mdx-js/loader` and `@mdx-js/react` are flagged alongside it and are false positives: the first is named as a string in `next.config.mjs` because Turbopack serialises that config, and the other two are peers of `@next/mdx`.
 
-**Four sentences in `owning-the-plugin-ecosystem.mdx` spell "ten" where the approved figure is `10+`.**
-The sharpest is the last paragraph, which renders as "10+ surfaces read as one ecosystem instead of ten products sharing a logo", using the metric table and a hardcoded word for the same quantity in one sentence.
-A figure written as a word evades `<Metric />` and no check catches it, so a change to §10 would leave these behind.
-
 **"Ten thousand bot games" in `wildermarch.mdx`** is a checkable specific about Ted's own project that only he can confirm.
+Ted was asked on 2026-08-04 and kept the line, on the grounds that it reads as rhetoric rather than as a measurement.
+It is settled, and part 7's spelled-figure check leaves it alone: ten thousand is not the number `10+` spells.
 
 **The résumé states a current location** that the site deliberately does not: "Goyang, Gyeonggi, South Korea" and "I am based in Seoul".
 The résumé is settled and out of scope, but the linked PDF says what the pages are careful not to.

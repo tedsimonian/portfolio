@@ -22,8 +22,9 @@
  *    still say what §5 says, since a value restated in a second language is
  *    free to drift the moment the first one moves;
  * 7. that every case-study body under `src/content/case-studies/` runs the
- *    five-part shape in order and stays inside §10 — MDX is the one surface
- *    TypeScript never checks, and it is where the writing goes;
+ *    five-part shape in order, stays inside §10, and never spells an approved
+ *    figure as a word — MDX is the one surface TypeScript never checks, it is
+ *    where the writing goes, and `<Metric />` guards the numerals only;
  * 8. that the hero eyebrow and the site title still join with the same
  *    character, since the lookalikes for U+00B7 are invisible in a diff and
  *    some of them are missing from fonts that have the real one;
@@ -75,7 +76,7 @@ import process from 'node:process'
 // oracle outside itself: the vault for parts 1 to 5, decoded below and coming
 // from LinkedIn rather than from this codebase, and the stylesheet for parts 6
 // and 9.
-import { EXCLUDED_CLAIMS } from '../src/content/claims.ts'
+import { APPROVED_METRICS, EXCLUDED_CLAIMS } from '../src/content/claims.ts'
 import { durationOf } from '../src/content/period.ts'
 import { motionTokens, reducedMotionTokens } from '../src/lib/motion.ts'
 
@@ -120,6 +121,61 @@ const EXCLUDED_TERMS = {
   moduleAndLineCounts: ['89 modules', '23,655'],
   insertDirection: ['insert direction'],
 }
+
+/**
+ * What an approved figure carries when no English word spells it.
+ *
+ * The counterpart to `NOT_SEARCHABLE` above, and named for the same reason: a
+ * figure nobody could write out in words is a decision, and it must not look
+ * like a row somebody forgot to fill in. `1M+` and `~0.3%` are here honestly —
+ * "one million" and "nought point three percent" are not sentences anyone
+ * writes — and part 7 rejects an empty string in their place.
+ */
+const NOT_SPELLABLE = Symbol('no word spells this figure')
+
+/**
+ * How each approved figure would read if a sentence spelled it out, keyed by the
+ * exact string `claims.ts` approves.
+ *
+ * `<Metric />` closes the numerals and nothing closed the words. Five sentences
+ * of the plugin-ecosystem study said "ten" where the table approves `10+`, which
+ * is not a maintenance smell: `10+` is a floor and "ten" is an exact count, so
+ * the word was a narrower claim about Ted's record than LinkedIn supports. The
+ * rule was already written down in `AGENTS.md` and the prose broke it anyway,
+ * which is the argument for checking it rather than restating it.
+ *
+ * Two things about the shape. The unit travels with the number, because a bare
+ * "four" is a plurality and "four percent" is a claim. The study says "four
+ * different ways" in the same paragraph as the sentence this part was written
+ * for, and that one is not about the render error rate. The whole table is keyed
+ * by value rather than by metric id, so two metrics quoting one figure share a
+ * row and the coverage check below can hold every quoted value to having one.
+ */
+const SPELLED_FIGURES = {
+  '10+': 'ten',
+  '200+': 'two hundred',
+  '1M+': NOT_SPELLABLE,
+  '~4%': 'four percent',
+  '~0.3%': NOT_SPELLABLE,
+  2.07: NOT_SPELLABLE,
+  '~3.08': NOT_SPELLABLE,
+  '+48%': 'forty-eight percent',
+  '+20%': 'twenty percent',
+  '48 hours': 'forty-eight hours',
+  'self-diagnosing guidance': NOT_SPELLABLE,
+}
+
+/**
+ * The words that turn a number word into a different number.
+ *
+ * "Ten thousand" spells 10,000, so it is not the approved `10+` written out and
+ * part 7 has no business failing it. This is a fact about English rather than an
+ * exemption carved for one sentence, which matters: the Wildermarch study's
+ * "Ten thousand bot games" is the line that would otherwise trip, Ted was asked
+ * about it directly on 2026-08-04 and kept it, and a rule contorted around a
+ * single sentence would have been the wrong answer to that.
+ */
+const MULTIPLIER_WORDS = ['hundred', 'thousand', 'million', 'billion']
 
 /**
  * A dated range as the vault writes one — `Nov 2024 – Present`, en dash.
@@ -830,7 +886,7 @@ for (const { token, css, constant, ts } of MIRRORED_HEX_VALUES) {
 /* -- 7. the case-study bodies --------------------------------------------- */
 
 // MDX is the one surface in the repository TypeScript never checks, and it is
-// where the writing goes. Two things are worth holding it to from out here.
+// where the writing goes. Three things are worth holding it to from out here.
 //
 // The five-part shape first. `reference-notes.md` gives a case study an order —
 // context, the constraint, what was decided, what it cost, what it returned —
@@ -844,9 +900,17 @@ for (const { token, css, constant, ts } of MIRRORED_HEX_VALUES) {
 // it was written. A 1,500-word body is a far easier place to lose track of what
 // is quotable than a one-line dek.
 //
-// Both are read out of the sources rather than restated here: the slugs and the
-// movement ids come from `case-studies.ts`, so a fifth study or a sixth
-// movement arrives in this check without anyone remembering to add it.
+// Then the figures, which is the ceiling again from the other side. `<Metric />`
+// makes a numeral impossible to write by hand and does nothing at all about the
+// same quantity written as a word, so a body can assert a figure the table never
+// approved without touching the component that exists to stop exactly that.
+// `SPELLED_FIGURES` above carries how each approved figure would read spelled
+// out, and the argument for the shape of that table.
+//
+// All three are read out of the sources rather than restated here: the slugs and
+// the movement ids come from `case-studies.ts` and the figures from `claims.ts`,
+// so a fifth study, a sixth movement or a ninth metric arrives in this check
+// without anyone remembering to add it.
 
 const BODY_DIR = join(CONTENT_DIR, 'case-studies')
 const caseStudySource = read(join(CONTENT_DIR, 'case-studies.ts'))
@@ -889,6 +953,54 @@ for (const name of bodyFiles.filter(
 
 const expectedShape = movementIds.join(' → ')
 
+// The same three ways part 4's two lists drift, on the two lists here: a ninth
+// metric approved with no spelling written down for it, a spelling left behind
+// by a figure that was reworded or dropped, and a spelling emptied to shut up a
+// false positive. `NOT_SPELLABLE` is the one way out and it has to be said.
+const quotedFigures = [
+  ...new Set(
+    Object.values(APPROVED_METRICS).flatMap((metric) =>
+      Object.values(metric.quote),
+    ),
+  ),
+]
+const spellings = Object.entries(SPELLED_FIGURES)
+
+const unspelled = quotedFigures.filter(
+  (figure) => !Object.hasOwn(SPELLED_FIGURES, figure),
+)
+const orphanedSpellings = spellings
+  .filter(([figure]) => !quotedFigures.includes(figure))
+  .map(([figure]) => figure)
+const emptiedSpellings = spellings
+  .filter(([, word]) => word !== NOT_SPELLABLE && word.trim().length === 0)
+  .map(([figure]) => figure)
+
+const spelled = spellings.filter(
+  ([, word]) => word !== NOT_SPELLABLE && word.trim().length > 0,
+)
+const unspellable = spellings.filter(([, word]) => word === NOT_SPELLABLE)
+
+check(
+  unspelled.length === 0 &&
+    orphanedSpellings.length === 0 &&
+    emptiedSpellings.length === 0,
+  `${spelled.length} of §10's ${quotedFigures.length} approved figures have a spelling the bodies are held to, ${unspellable.length} have no word that spells them`,
+)
+for (const figure of unspelled) {
+  console.log(`      no spelling written down here: ${figure}`)
+}
+for (const figure of orphanedSpellings) {
+  console.log(`      no such approved figure: ${figure}`)
+}
+for (const figure of emptiedSpellings) {
+  console.log(`      spelling emptied: ${figure}`)
+}
+
+// A number word followed by a multiplier is a different number, so the lookahead
+// is part of what the word *is* rather than an exemption bolted onto the search.
+const MULTIPLIED = `(?!\\s+(?:${MULTIPLIER_WORDS.join('|')}))`
+
 for (const name of bodyFiles) {
   const body = read(join(BODY_DIR, name))
   const declared = [...body.matchAll(/<Movement of="([a-z]+)"/g)].map(
@@ -906,6 +1018,25 @@ for (const name of bodyFiles) {
         'i',
       )
       check(!pattern.test(body), `${name} has no out-of-ceiling term "${term}"`)
+    }
+  }
+
+  // Outside a `<Metric />`, which is the whole point: inside one the figure is a
+  // reference the table resolves, and the tags come out first so the search can
+  // say plainly that what is left is prose nobody is holding to anything.
+  const prose = body.replace(/<Metric\b[^>]*\/>/g, '')
+
+  for (const [figure, word] of spelled) {
+    const pattern = new RegExp(
+      `(?<![A-Za-z0-9])${escapeRegExp(word)}(?![A-Za-z0-9])${MULTIPLIED}`,
+      'i',
+    )
+    const spelling = prose.match(pattern)
+    check(!spelling, `${name} does not spell out the approved ${figure}`)
+    if (spelling) {
+      console.log(
+        `      "${spelling[0]}" is written where ${figure} is what §10 approves`,
+      )
     }
   }
 }
