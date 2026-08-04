@@ -38,8 +38,9 @@ import { type Period, periodContains, yearsInPeriod } from '@/content/period'
  * as the anchor roles rather than an exhaustive whitelist.
  *
  * Bullets are stored for every role regardless of tier, because this file's job
- * is to be a faithful decode of the source. `tier` is a presentation hint; the
- * work and landing tickets decide what a compact entry actually shows.
+ * is to be a faithful decode of the source. `tier` is a presentation hint;
+ * `condensedTimeline` below is what the landing page made of it, and the `/work`
+ * ticket still decides what a compact entry actually shows.
  */
 
 /** How much of an entry a page is expected to show. */

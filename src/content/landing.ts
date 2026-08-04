@@ -2,17 +2,20 @@ import { type Claim, type Paragraph, fromTed } from '@/content/claims'
 import { contactLink, profile } from '@/content/profile'
 
 /**
- * The landing page's own words — the hero, the impact strip, and the six board
- * tiles.
+ * The landing page's own words — the hero, the impact strip, the headings for
+ * the sections under it, and the six board tiles.
  *
  * ## Where this copy comes from
  *
  * Every string below was settled with Ted in the grilling session recorded on
  * **issue #8**, whose resolution says each one is final and quotable character
- * for character. That ticket resolved copy only and changed no code, so this
- * module is where its output lands — and it has to land somewhere, because #7's
- * own done-condition is that every page can be built from here with no
- * hardcoded copy, and the headline is the most-read sentence on the site.
+ * for character — with one exception, the section headings in
+ * `landingSections`, which that session did not reach and which account for
+ * themselves where they are declared. That ticket resolved copy only and
+ * changed no code, so this module is where its output lands — and it has to
+ * land somewhere, because #7's own done-condition is that every page can be
+ * built from here with no hardcoded copy, and the headline is the most-read
+ * sentence on the site.
  *
  * `design-decisions.md` §16 locked the *register* and left the wording open; #8
  * closed the wording. Where the two disagree, #8 is the later decision. Two
