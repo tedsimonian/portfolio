@@ -48,6 +48,16 @@ const CONTENT_DIR = 'src/content'
 const APPROVED_METRIC_COUNT = 8
 
 /**
+ * What an exclusion carries when there is no token that could be searched for
+ * without publishing the very thing being withheld.
+ *
+ * Named rather than written as `[]`, because an empty list is also what a
+ * deleted token leaves behind, and the two must not look alike: one is a
+ * decision and the other is a hole. Part 3 accepts this and rejects `[]`.
+ */
+const NOT_SEARCHABLE = Symbol('not searchable')
+
+/**
  * The strings that would betray one of §10's excluded claims, keyed by the id
  * `claims.ts` gives each one.
  *
@@ -56,11 +66,6 @@ const APPROVED_METRIC_COUNT = 8
  * bundled and never reaches a build, while `src/` is. So `EXCLUDED_CLAIMS`
  * carries the prose, this carries the tokens, and the coverage check in part 3
  * is what stops the two from drifting apart.
- *
- * `teammateNames` is empty deliberately. Every token that would find one is a
- * name, and writing the names down in order to grep for them would publish the
- * thing the exclusion exists to withhold. It is still listed, because coverage
- * is what proves the entry was considered rather than forgotten.
  */
 const EXCLUDED_TERMS = {
   repositoryConsolidation: ['Turborepo', 'monorepo'],
@@ -68,7 +73,9 @@ const EXCLUDED_TERMS = {
   mergeShare: ['merge commits', 'merge share', '77%'],
   commitTotals: ['3,175'],
   pluginLikes: ['15K'],
-  teammateNames: [],
+  // Every token that would find one is a name, so grepping for them would mean
+  // writing them into the repository.
+  teammateNames: NOT_SEARCHABLE,
   moduleAndLineCounts: ['89 modules', '23,655'],
   insertDirection: ['insert direction'],
 }
@@ -185,30 +192,42 @@ periods.forEach(([, start, end], index) => {
 
 /* -- 3. the ceiling holds -------------------------------------------------- */
 
-// Both directions, because both drift the same way: a ninth exclusion added to
-// §10 with nothing to search for, and a term list left behind by an exclusion
-// that was reworded or removed.
+// Three ways the two lists drift, all of them quiet: a ninth exclusion added to
+// §10 with nothing here to find it, a term list left behind by an exclusion that
+// was reworded or dropped, and an exclusion whose last token was deleted because
+// it false-positived once.
 const excludedIds = EXCLUDED_CLAIMS.map((excluded) => excluded.id)
-const unsearched = excludedIds.filter(
-  (id) => !Object.hasOwn(EXCLUDED_TERMS, id),
+const listed = Object.entries(EXCLUDED_TERMS)
+
+const missing = excludedIds.filter((id) => !Object.hasOwn(EXCLUDED_TERMS, id))
+const orphaned = listed
+  .filter(([id]) => !excludedIds.includes(id))
+  .map(([id]) => id)
+const emptied = listed
+  .filter(([, terms]) => terms !== NOT_SEARCHABLE && terms.length === 0)
+  .map(([id]) => id)
+
+const searched = listed.filter(
+  ([, terms]) => terms !== NOT_SEARCHABLE && terms.length > 0,
 )
-const orphaned = Object.keys(EXCLUDED_TERMS).filter(
-  (id) => !excludedIds.includes(id),
-)
+const unsearchable = listed.filter(([, terms]) => terms === NOT_SEARCHABLE)
 
 check(
-  unsearched.length === 0 && orphaned.length === 0,
-  `all ${excludedIds.length} of §10's exclusions have terms to search for`,
+  missing.length === 0 && orphaned.length === 0 && emptied.length === 0,
+  `${searched.length} of §10's ${excludedIds.length} exclusions are searched for, ${unsearchable.length} cannot be`,
 )
-for (const id of unsearched) console.log(`      nothing searched for: ${id}`)
+for (const id of missing) console.log(`      no terms listed here: ${id}`)
 for (const id of orphaned) console.log(`      no such exclusion: ${id}`)
+for (const id of emptied) console.log(`      term list emptied: ${id}`)
 
-for (const term of Object.values(EXCLUDED_TERMS).flat()) {
-  const pattern = new RegExp(
-    `(?<![A-Za-z0-9])${escapeRegExp(term)}(?![A-Za-z0-9])`,
-    'i',
-  )
-  check(!pattern.test(contentData), `no out-of-ceiling term "${term}"`)
+for (const [, terms] of searched) {
+  for (const term of terms) {
+    const pattern = new RegExp(
+      `(?<![A-Za-z0-9])${escapeRegExp(term)}(?![A-Za-z0-9])`,
+      'i',
+    )
+    check(!pattern.test(contentData), `no out-of-ceiling term "${term}"`)
+  }
 }
 
 const metricCount = (
