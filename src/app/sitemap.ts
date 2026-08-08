@@ -1,6 +1,5 @@
 import { type MetadataRoute } from 'next'
 
-import { caseStudies, caseStudyHref } from '@/content'
 import { absoluteUrl } from '@/lib/site'
 
 /**
@@ -8,11 +7,14 @@ import { absoluteUrl } from '@/lib/site'
  *
  * ## What is in it
  *
- * The home page, the three section routes, and the four case studies. Nothing
- * else. The studies are read off `case-studies.ts` rather than listed again, so
- * a fifth study is in the sitemap the moment it exists; the static four are a
- * literal list, because there is nothing to derive them from that would not be
- * a worse oracle than the list itself.
+ * The home page and the three section routes. Nothing else. They are a literal
+ * list, because there is nothing to derive them from that would not be a worse
+ * oracle than the list itself.
+ *
+ * Four case-study URLs were derived from `case-studies.ts` and appended here
+ * until Ted removed the studies on 8 Aug 2026. They are gone rather than left as
+ * an empty `map`: a sitemap offering a crawler a URL that answers 404 is worse
+ * than a shorter sitemap.
  *
  * The three off-site destinations on the board are not routes and are not here.
  * A sitemap describes pages of this site.
@@ -42,18 +44,13 @@ import { absoluteUrl } from '@/lib/site'
  * `changeFrequency` and `priority` are both in the sitemap spec and both ignored
  * by every major crawler, and `lastModified` would have to be invented: a build
  * timestamp says the whole site changed on every deploy, which is a claim about
- * freshness that is false on seven pages out of eight. A URL is the part the
+ * freshness that is false on three pages out of four. A URL is the part the
  * file exists to carry, so a URL is what it carries.
  */
 
-/** The routes that are not a case study. Ordered as the header lists them. */
-const STATIC_PATHS = ['/', '/work', '/builds', '/about'] as const
+/** Every page of the site, ordered as the header lists them. */
+const PATHS = ['/', '/work', '/builds', '/about'] as const
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [
-    ...STATIC_PATHS,
-    ...caseStudies.map((study) => caseStudyHref(study.slug)),
-  ]
-
-  return paths.map((path) => ({ url: absoluteUrl(path) }))
+  return PATHS.map((path) => ({ url: absoluteUrl(path) }))
 }

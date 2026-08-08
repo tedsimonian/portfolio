@@ -122,7 +122,12 @@ const TYPE = [
   ['text-heading', 'clamp(1.625rem → 2.125rem)', 'section h2', 'font-display'],
   ['text-subheading', '1.375rem', 'h3, card titles', 'font-display'],
   ['text-lead', '1.1875rem', 'standfirst', 'font-sans'],
-  ['text-body', '1.0625rem / 1.7', 'long-form — the case studies', 'font-sans'],
+  [
+    'text-body',
+    '1.0625rem / 1.7',
+    'long-form — role and project prose',
+    'font-sans',
+  ],
   ['text-small', '0.9375rem', 'UI, captions', 'font-sans'],
   ['text-label', '0.8125rem / +0.08em', 'tile labels, eyebrows', 'font-mono'],
   ['text-micro', '0.75rem', 'fine print', 'font-mono'],

@@ -3,18 +3,19 @@
 
   // No `entry` on purpose. `fallow recommend` proposes src/index.* and src/main.*,
   // neither of which exists here - this is a Next App Router app. Fallow's plugins
-  // already resolve the 9 real entrypoints without help: the five App Router files
-  // under src/app/, plus mdx-components.tsx and next.config.mjs from the next plugin
-  // and eslint.config.mjs and prettier.config.js from the eslint plugin. Re-derive
-  // the current list with `fallow list --entry-points`; hand-written globs would
-  // only narrow it.
+  // already resolve the real entrypoints without help: the App Router files under
+  // src/app/, plus next.config.mjs from the next plugin and eslint.config.mjs and
+  // prettier.config.js from the eslint plugin. Re-derive the current list with
+  // `fallow list --entry-points`; hand-written globs would only narrow it.
+  // mdx-components.tsx was one of them until the case studies were removed on
+  // 8 Aug 2026 and MDX went with them.
 
   "rules": {
     // These four were advisory for the rebuild, because the site was built
     // foundation-first: the typed content data layer (#7) landed before the pages
-    // that consume it, and MDX/motion were installed for routes that did not exist
-    // yet, so under the default `error` they failed the commit gate on work that
-    // was correct and forward-declared.
+    // that consume it, and MDX and motion were installed for routes that did not
+    // exist yet, so under the default `error` they failed the commit gate on work
+    // that was correct and forward-declared.
     // Restored to `error` at #18 "Verify the whole site". Every route now exists,
     // nothing is forward-declared any more, and a genuinely unused export is a bug.
     "unused-exports": "error",

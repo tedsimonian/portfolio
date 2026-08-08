@@ -59,13 +59,15 @@ export type RoleTier = 'detailed' | 'compact'
 export type WorkArrangement = 'Remote' | 'Hybrid'
 
 /**
- * Every role's id, closed the same way `CaseStudySlug` is.
+ * Every role's id, closed.
  *
- * `case-studies.ts` points back at a role through this, and that reference is
- * silent when it is wrong: a page looks the id up, finds nothing, and drops the
- * role attribution with no error anywhere. Closing the union turns a mistyped id
- * into a red build, both at the cross-reference and in the timeline below, so a
- * new role that is not listed here does not compile.
+ * It was closed because `case-studies.ts` pointed back at a role through it and
+ * a wrong id there failed silently: a page looked the id up, found nothing, and
+ * dropped the role attribution with no error anywhere. Ted removed the studies
+ * on 8 Aug 2026, so the cross-reference and its resolver went too, and the
+ * union stays closed for what is left of the reason: an id is how the timeline
+ * below names an entry, and a mistyped one should be a red build rather than a
+ * row that quietly does not match.
  */
 export type RoleId =
   | 'lottiefiles'
@@ -421,21 +423,6 @@ const careerSpan: Period = timeline
  * which is the check that the derivation matches what Ted already publishes.
  */
 export const careerYears: number = yearsInPeriod(careerSpan)
-
-/**
- * The role a cross-reference names — the resolver for `CaseStudy.roleId`.
- *
- * Throws rather than returning `undefined`, matching `caseStudyBySlug` and
- * `contactLink`: an id that resolves to nothing is a build-time mistake, and the
- * failure a page would otherwise show is a heading quietly missing its employer.
- */
-export function roleById(id: RoleId): Role {
-  const role = timeline.find(
-    (entry): entry is RoleOf => entry.kind === 'role' && entry.id === id,
-  )
-  if (!role) throw new Error(`No role is defined for "${id}".`)
-  return role
-}
 
 /* --------------------------------------------------------------------------
    Credentials

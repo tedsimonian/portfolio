@@ -23,14 +23,15 @@ Ted's phone number appears nowhere, not on the site and not in the résumé (§2
 No page names where Ted lives now either (#35), and `Profile` has no field for it, for the same reason it has none for a phone number; `src/content/profile.ts`'s doc block has the argument.
 The per-role `location` in `src/content/roles.ts` is employment history, not a current place, and stays.
 
-Six LinkedIn bullets cannot literally supply a page of prose, so the working rule the case studies were written under is this: **copy may develop, explain and take a position on what LinkedIn already asserts, and may never introduce a new checkable specific about the record.**
+Six LinkedIn bullets cannot literally supply a page of prose, so the working rule any long-form copy is written under is this: **copy may develop, explain and take a position on what LinkedIn already asserts, and may never introduce a new checkable specific about the record.**
 No new number, system, date, count, version, ticket, tool or person.
 Method, reasoning and cost carry no independent check, which is what makes them safe to write and also means only Ted can confirm they are true, so list them for him rather than settling them yourself.
 
-A figure spelled out in words ("four percent") is still a figure and evades `<Metric />` entirely.
+A figure spelled out in words ("four percent") is still a figure and evades a metric reference entirely.
 Reference the table instead, so a change to §10 cannot leave a sentence behind.
-`check-content.mjs` part 7 now fails a case-study body that spells an approved figure out, and `SPELLED_FIGURES` there carries how each one reads in words, so a ninth metric has to say how it would be spelled before the check will pass.
-The rule was written here first and the prose broke it anyway, which is why it is enforced rather than restated.
+That rule was written here first, the case-study prose broke it anyway, and `check-content.mjs` part 7 was written to enforce it.
+Ted removed the studies on 8 Aug 2026 and that check went with its subject, so the rule is unenforced again.
+Nothing on the site currently writes long-form prose; the day something does, bring part 7 and its `SPELLED_FIGURES` table back from history rather than trusting the rule to hold on its own.
 
 ## The hexagon
 
@@ -50,15 +51,20 @@ Change the stylesheet first and the module second, and never put a literal durat
 
 All site copy lives in `src/content/`, never inside a component.
 Start at `src/content/claims.ts`, which encodes the ceiling as types: the approved metric table is closed, and prose references it rather than containing numbers.
-The four case-study bodies are the exception to "no JSX in `src/content`": they are MDX under `src/content/case-studies/`, rendered by the template at `src/app/work/[slug]/`, whose doc block is the contract they are written against.
-`pnpm check:content` verifies all of it against the vault it was decoded from, bodies included.
+Nothing in `src/content/` contains JSX or imports React, so the barrel is usable from `generateMetadata`, a route handler and a server component alike.
+`pnpm check:content` verifies all of it against the vault it was decoded from.
+Four of the eight approved metrics are currently unrendered, because the case studies were where they were quoted; the table is §10's approved list rather than an inventory of what the site draws, so do not prune it.
 
 The timeline's plain strings are checked too, not only its `Claim`s: `check-content.mjs` part 3 compares every title, employer, employment type, location and arrangement against the vault entry it was decoded from, per entry.
 A shipped string that deliberately departs from the vault needs an entry in `NORMALIZED_DECODES` there, which pins both the vault's wording and the site's.
 The comparison itself is never loosened, and editing either half of a pinned pair fails the test.
 
-The four bodies carry real copy as of #11, and every page that names a study now links to it; the `CASE_STUDY_BODIES_ARE_PLACEHOLDERS` gate that held those links back is gone with it.
-They are written to the claim ceiling above, so read §10 before editing one.
+## The case studies are gone
+
+Ted removed all four on 8 Aug 2026, on the grounds that the writing was not good enough to publish and wants revisiting rather than patching.
+Out with them went the MDX bodies, `src/content/case-studies.ts`, the `/work/[slug]` route and its template, `mdx-components.tsx`, the four sharing-card PNGs, every link that reached a study, the whole MDX toolchain (`@next/mdx`, `@mdx-js/*`, `remark-gfm`, `@types/mdx`), `@tailwindcss/typography` with the `.prose` block that configured it, and `check-content.mjs` part 7.
+`/work` stays and is the career record; only the per-study pages under it were removed.
+Nothing is commented out or feature-flagged - `git show 3484827` is where the old copy lives, and bringing a study back means bringing all of the above back with it.
 
 `claims.ts` has a fourth source, `fromLiveSite()`, for a claim read off a third party's live website rather than a vaulted file.
 It exists because `classedup.com` repositioned after `original-site-copy.md` was captured and Ted chose on 2026-08-04 to rewrite the blurb and keep the link; the constructor requires the URL, the date it was read and the page's own title.
@@ -66,13 +72,10 @@ It cannot promise what the other three promise, since the artifact behind it mov
 A second such claim is a second pin entry and a second decision, never a relaxed rule.
 Do not use it for anything about Ted's own record, and note that an ISO date in `src/content` trips part 5's phone-number scan, which is why `readOn` is spelled the way the vault spells a date.
 
-Prettier's MDX parser is MDX v1 era and escapes the delimiters of a **multi-line** `{/* … */}` comment, leaving a file MDX 3 cannot parse.
-Write one comment per line in `.mdx`, or `pnpm format` and `pnpm build` will disagree.
-
 ## Wildermarch
 
 The game reaches this site as a link and nothing else.
-Ted removed `/play` and its captured board on 2026-08-04 (#14 shipped it, then was reversed), so the surviving route to the game is the demo link on the Wildermarch card on `/builds`, whose URL is `WILDERMARCH_DEMO` in `src/content/projects.ts` and is also what the case study and the About page use.
+Ted removed `/play` and its captured board on 2026-08-04 (#14 shipped it, then was reversed), so the surviving route to the game is the demo link on the Wildermarch card on `/builds`, whose URL is `WILDERMARCH_DEMO` in `src/content/projects.ts` and is also what the About page uses.
 No game code has ever entered this bundle (#13) and no game data does now.
 If a board ever comes back, `git log -- src/content/wildermarch-board.ts` has the capture recipe and the history of `scripts/check-content.mjs` has the check that held it to the game's own spectator redaction; a board somebody drew would be the worst thing this repository could ship.
 
@@ -119,8 +122,9 @@ The bar here is that nothing unchecked reaches `main`, because every merge to `m
 
 The four structural fallow rules went back to `error` at #18, so new dead code fails the gate.
 The gate only enforces what a change _introduces_: `fallow audit` excludes inherited findings, which is why it passes while `fallow dead-code` reports far more.
-That wider report is expected, not a regression. Twenty-one exports are exported and never imported, and `motion` is a dependency nothing imports; both are known, traced, and listed under "Open for Ted" in `docs/verification.md`.
-`remark-gfm` is flagged there too and must not be removed: `next.config.mjs` names it as a string because Turbopack serialises that config, so no static analysis can see it.
+That wider report is expected, not a regression. A number of exports are exported and never imported, and `motion` is a dependency nothing imports; both are known, traced, and listed under "Open for Ted" in `docs/verification.md`.
+`remark-gfm` used to be flagged there as a false positive that must not be removed, because `next.config.mjs` named it as a string that no static analysis could see.
+That no longer applies: the case studies were the only MDX and the whole toolchain went with them on 8 Aug 2026.
 
 `docs/verification.md` is the whole-site verification record, per route and per gate. Re-run its checks after changing copy, routing, dependencies or the motion tokens, and update it in place.
 

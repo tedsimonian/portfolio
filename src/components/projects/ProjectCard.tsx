@@ -20,13 +20,12 @@ import { type Project, credibilityProjects } from '@/content/projects'
  * **Two costs, both known and both accepted when this was chosen.** A motif is
  * authored, so a fourth featured project is a design task rather than a data
  * entry. And at a third of the container the card is a doorway rather than the
- * story: `description` and `pullQuote` do not fit and are left to the case
- * study. Both fields are still carried in `projects.ts` and are the strongest
- * writing on either project, so #12 should decide deliberately where they land
- * rather than assume they were dropped.
+ * story: `description` and `pullQuote` do not fit. They were left to the case
+ * study when that existed and issue #12 landed them beside the card on
+ * `/builds`, which is where they still are and now the only place they are read.
  *
  * No copy is written here. Names, taglines, stacks and link labels all come from
- * `content/projects.ts`, and a case study is labelled with its own title.
+ * `content/projects.ts`.
  */
 
 /* --------------------------------------------------------------------------

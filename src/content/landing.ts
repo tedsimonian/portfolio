@@ -3,8 +3,8 @@ import { contactLink, profile } from '@/content/profile'
 import { CAREER_ANCHOR } from '@/content/work'
 
 /**
- * The landing page's own words — the hero, the impact strip, the headings for
- * the sections under it, and the six board tiles.
+ * The landing page's own words — the hero, the impact strip, the heading for
+ * the section under it, and the six board tiles.
  *
  * ## Where this copy comes from
  *
@@ -152,8 +152,7 @@ type LandingSection = {
 }
 
 /**
- * Headings for the two sections under the strip — the condensed timeline and
- * the featured case studies.
+ * The heading for the one section under the strip, the condensed timeline.
  *
  * **These are the only strings on the landing page issue #8 did not settle.**
  * That session locked the hero, the strip and the six tiles and stopped there,
@@ -161,27 +160,24 @@ type LandingSection = {
  * labels rather than voice, which keeps them out of the way of the whole-site
  * copy pass issue #1 has waiting under "Not yet specified".
  *
- * There was a third, `contact`, and it went with the section it titled when
- * §19's block moved into the footer on 4 Aug 2026. Its replacement is
+ * Two others have gone since. `contact` went with the section it titled when
+ * §19's block moved into the footer on 4 Aug 2026; its replacement is
  * `footer.heading`, which is a lead-in to the same address on every page rather
- * than a section title on this one.
+ * than a section title on this one. `featured` went with the case studies on 8
+ * Aug 2026, along with the `Read the case studies` link it carried.
+ *
+ * A record rather than a single object, because the shape is what a `Section`
+ * is spread from and a second section is a normal thing for this page to grow
+ * again.
  */
 export const landingSections = {
   timeline: {
     heading: 'Recent roles',
-    // Anchored, not bare `/work`: that page leads with the four case studies,
-    // so a link promising the full timeline that lands above them delivers
-    // something else first. The featured strip's link below is the one that
-    // wants the top of the page.
+    // Anchored, not bare `/work`: the page has more on it than the timeline,
+    // and a link promising the full timeline should land on the timeline. That
+    // was a stronger argument when the case-study index sat above it, and it is
+    // still the right link: `#career` is a URL people already have.
     seeAll: { label: 'Full timeline', href: `/work#${CAREER_ANCHOR}` },
-  },
-  featured: {
-    heading: 'Featured work',
-    // Not "all four": §9 fixes the set at exactly four and the section shows
-    // every one of them, so a label promising the full set would promise what
-    // the reader has just scrolled past. `/work` is where they are read, not
-    // where more of them appear.
-    seeAll: { label: 'Read the case studies', href: '/work' },
   },
 } as const satisfies Record<string, LandingSection>
 
@@ -232,7 +228,9 @@ export type BoardRing<T> = readonly [T, T, T, T, T, T]
  * also why `BoardRing` is a tuple.
  */
 export const boardTiles: BoardRing<BoardTile> = [
-  { label: 'Work', hint: 'four case studies', href: '/work' },
+  // The hint used to promise "four case studies". They were removed on 8 Aug
+  // 2026, so it names what the page now holds: the career record.
+  { label: 'Work', hint: 'where I have worked', href: '/work' },
   { label: 'Builds', hint: "everything I've built", href: '/builds' },
   {
     label: 'GitHub',

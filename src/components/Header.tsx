@@ -78,9 +78,11 @@ function NavLink({
   href: string
   children: React.ReactNode
 }) {
-  // A section stays marked while the reader is inside it, so `/work` reads as
-  // current on a case study at `/work/[slug]` rather than going dark the moment
-  // someone opens one.
+  // A section stays marked while the reader is inside it, so a link stays
+  // current on any page nested under it rather than going dark the moment
+  // someone opens one. No route has children today - `/work/[slug]` did until
+  // the case studies were removed - and the rule stays because it is the
+  // behaviour a nested route should get, not a special case one route needed.
   //
   // The root is the one href that cannot go through that test: every path on
   // this site is prefixed by `/`, so Home would come out current on every page
