@@ -64,12 +64,12 @@ this repo.**
 | `/about` | origin arc landing in the present |
 | Résumé tile | links straight to the PDF, no intermediate page |
 
-> **AMENDED 8 Aug 2026.** Three rows of this table describe surfaces that no longer
-> exist. `/play` went on 4 Aug 2026 (§18's own amendment has the history). The case
-> studies went at Ted's instruction on 8 Aug 2026, taking `/work/[slug]` with them,
-> the featured strip off `/`, and the index off `/work`. Contact left `/` on 4 Aug
-> 2026 for the footer, which puts it under every page. What ships is `/`, `/work`,
-> `/builds` and `/about`. See §9's amendment.
+> **AMENDED 8 Aug 2026.** Four rows of this table no longer describe what ships, and two of them name routes that do not exist.
+> `/play` went on 4 Aug 2026 (§18's own amendment has the history).
+> The case studies went at Ted's instruction on 8 Aug 2026, taking `/work/[slug]` with them, the featured strip off `/`, and the index off `/work`.
+> Contact left `/` on 4 Aug 2026 for the footer, which puts it under every page.
+> What ships is `/`, `/work`, `/builds` and `/about`.
+> See §9's amendment.
 
 ## 8. Positioning — the one thing to be remembered
 
