@@ -440,26 +440,6 @@ export default function StyleGuide() {
           ))}
         </div>
 
-        <div className="mt-12 rounded-lg border border-rule p-6">
-          <p className="font-mono text-label text-ink-faint">
-            long-form — .prose
-          </p>
-          <div className="prose mt-4 max-w-2xl">
-            <h3>The After Effects render crisis</h3>
-            <p>
-              The render error rate sat at roughly four percent. That sounds
-              small until you multiply it by every export a studio runs in a
-              week, and every one of those failures arrived as a support ticket
-              with no diagnosis attached.
-            </p>
-            <p>
-              The design rule is simple:{' '}
-              <strong>if it can be a rule, it&rsquo;s a rule</strong> — AI only
-              judges what rules can&rsquo;t.
-            </p>
-          </div>
-        </div>
-
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
           <p className="text-ink">
             Exports rose{' '}
