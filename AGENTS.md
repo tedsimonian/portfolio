@@ -27,11 +27,11 @@ Six LinkedIn bullets cannot literally supply a page of prose, so the working rul
 No new number, system, date, count, version, ticket, tool or person.
 Method, reasoning and cost carry no independent check, which is what makes them safe to write and also means only Ted can confirm they are true, so list them for him rather than settling them yourself.
 
-A figure spelled out in words ("four percent") is still a figure and evades a metric reference entirely.
-Reference the table instead, so a change to §10 cannot leave a sentence behind.
-That rule was written here first, the case-study prose broke it anyway, and `check-content.mjs` part 7 was written to enforce it.
-Ted removed the studies on 8 Aug 2026 and that check went with its subject, so the rule is unenforced again.
-Nothing on the site currently writes long-form prose; the day something does, bring part 7 and its `SPELLED_FIGURES` table back from history rather than trusting the rule to hold on its own.
+A figure spelled out in words ("four percent") is still a figure and evades a metric reference entirely, and so does one typed into a component instead of the content layer.
+Reference the table instead, so a change to §10 cannot leave a figure behind.
+`check-content.mjs` part 7 enforces both halves over all of `src/` outside `src/content/`: no approved figure spelled as a word, and no approved figure written as digits unless `PINNED_FIGURES` there pins it.
+`/styleguide` is the only pin, because a `.marked` and a `.tnum` specimen need real figures to demonstrate anything; Ted supplied those from analytics and ruled on 9 Aug 2026 that the values stay exactly as written.
+Read that part's header before adding a figure anywhere outside `src/content/`: the answer is almost always `<MetricProse />`, and a second pin is a decision rather than a new row.
 
 ## The hexagon
 
@@ -71,7 +71,9 @@ The comparison itself is never loosened, and editing either half of a pinned pai
 ## The case studies are gone
 
 Ted removed all four on 8 Aug 2026, on the grounds that the writing was not good enough to publish and wants revisiting rather than patching.
-Out with them went the MDX bodies, `src/content/case-studies.ts`, the `/work/[slug]` route and its template, `mdx-components.tsx`, the four sharing-card PNGs, every link that reached a study, the whole MDX toolchain (`@next/mdx`, `@mdx-js/*`, `remark-gfm`, `@types/mdx`), `@tailwindcss/typography` with the `.prose` block that configured it, and `check-content.mjs` part 7.
+Out with them went the MDX bodies, `src/content/case-studies.ts`, the `/work/[slug]` route and its template, `mdx-components.tsx`, the four sharing-card PNGs, every link that reached a study, the whole MDX toolchain (`@next/mdx`, `@mdx-js/*`, `remark-gfm`, `@types/mdx`), and `@tailwindcss/typography` with the `.prose` block that configured it.
+`check-content.mjs` part 7 went too and should not have: only its five-part-shape check was about the studies, and the figure rules were the one thing reading a file outside `src/content/`.
+It is back, widened to all of `src/`, and its header records what the removal got wrong.
 `/work` stays and is the career record; only the per-study pages under it were removed.
 Nothing is commented out or feature-flagged - `git show 3484827` is where the old copy lives, and bringing a study back means bringing all of the above back with it.
 

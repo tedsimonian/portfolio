@@ -440,6 +440,18 @@ export default function StyleGuide() {
           ))}
         </div>
 
+        {/* The two type styles that only a real figure demonstrates: .marked
+            has to be seen wrapping a number, and .tnum proves nothing except on
+            digits that would misalign without it.
+
+            These are the only figures about Ted written by hand anywhere
+            outside src/content, and they are checked from outside this file.
+            check-content.mjs part 7 pins all three strings character for
+            character against §10's approved metric table — read PINNED_FIGURES
+            there before editing a digit, and note that the values themselves
+            are settled: Ted supplied them from analytics and ruled on
+            2026-08-09 that they stay exactly as written. Anywhere else, a
+            figure goes through the content layer and <MetricProse />. */}
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
           <p className="text-ink">
             Exports rose{' '}
