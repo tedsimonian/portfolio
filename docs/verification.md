@@ -5,13 +5,14 @@ The record for [Verify the whole site](https://github.com/tedsimonian/portfolio/
 First run on 2026-08-04 against `6d8af72` and against the live site at <https://tedsimonian.dev>, which was byte-for-byte the same build.
 Re-run on 2026-08-08 against the case-study removal, locally only.
 Re-run again on 2026-08-09 against the second copy round, locally only.
+Re-run once more on 2026-08-09 against the restored part 7, locally only.
 Local checks ran on the production build served by `next start`, not the dev server, so what was inspected is what deploys.
 
 Re-run this file's checks after any change that touches copy, routing, dependencies or the motion tokens.
 
 ## Gates
 
-Re-run repo-wide on 2026-08-09, after the second copy round.
+Re-run repo-wide on 2026-08-09, after restoring part 7.
 
 | Gate                | Result                                  |
 | ------------------- | --------------------------------------- |
@@ -23,15 +24,18 @@ Re-run repo-wide on 2026-08-09, after the second copy round.
 | `fallow audit`      | no introduced findings                  |
 | `pnpm audit`        | **0 vulnerabilities**, as of 2026-08-04 |
 
+`fallow audit` reports one advisory styling finding on `/styleguide` that reads as introduced and is not: an arbitrary Tailwind translate on the animation demo, unchanged since before this branch, whose line number moved when a comment was added above it.
+
 `pnpm check:content` caught the copy round's one generated artefact on the first run: part 11 failed on a stale `about` sharing card and named the fix.
 `pnpm og` was re-run and all four cards recaptured; only `about.png` changed, which is the freshness check and the capture agreeing about what moved.
-The 2026-08-09 change touched copy only, so `pnpm audit` was not re-run for the same reason as the run before it.
+Neither 2026-08-09 change added a dependency - the first touched copy only, the second only the checker and a comment - so `pnpm audit` was not re-run for either.
 
 The rebuild opened at 22 vulnerabilities, one critical and ten high, and ended at zero on the first run.
 `puppeteer-core@25.5.0`, added hours earlier for the sharing-card capture, introduced none.
 The 2026-08-08 change only removed dependencies, so the vulnerability count cannot have risen and `pnpm audit` was not re-run.
 
-`pnpm test` reports fewer subjects than the first run because it has fewer to check: the four MDX bodies are gone with the studies, and so is the part that read them.
+`pnpm test` reports fewer subjects than the first run because it has fewer to check: the four MDX bodies are gone with the studies.
+The part that read them is back and reads all of `src/` outside the content layer instead; see "The styleguide figures, and part 7 restored" below.
 
 **No Pixi anywhere.**
 No game engine appears in `package.json`, in `pnpm-lock.yaml`, in `node_modules` or as a script tag on any live route.
@@ -205,6 +209,7 @@ The MDX toolchain, since the four bodies were the only `.mdx` in the repository:
 `@tailwindcss/typography` and the `.prose` block that configured it, since the four bodies were the only long-form surface it dressed.
 The `/styleguide` specimen panel that demonstrated `.prose` went with it, which is what leaves no `prose` class anywhere in the tree.
 And `check-content.mjs` part 7 with its `SPELLED_FIGURES` table, which held the bodies to the five-part shape, to §10 and to never spelling an approved figure as a word.
+That last one was a mistake, corrected on 9 Aug 2026; see the section below.
 Part 11's assertion that the card list derives the studies went for the same reason.
 No check was loosened to let the deletion through; each was removed together with the thing it was checking, and the header doc block records the numbering gap rather than closing it.
 
@@ -213,10 +218,53 @@ No check was loosened to let the deletion through; each was removed together wit
 
 `pnpm og` was re-run, so `public/og/` and `public/og/cards.json` hold four cards rather than eight and the freshness digest matches the design in the tree.
 
-**The spelled-out plugin count is gone**, and so is the check that closed the hole it came through.
+**The spelled-out plugin count is gone**, and so was the check that closed the hole it came through, until 9 Aug 2026.
 `owning-the-plugin-ecosystem.mdx` had written "ten" in five sentences where §10 approves `10+`, which is a floor rather than a count.
-That was fixed, then part 7 was written so prose could not do it again, and both the prose and the check are now deleted with the studies.
-The rule itself still stands and is restated in `AGENTS.md`: a figure spelled as a word is still a figure, and the next long-form surface on this site brings part 7 back with it.
+That was fixed, then part 7 was written so prose could not do it again, and the prose was deleted with the studies.
+Deleting the check alongside it was wrong, for the reason the next section gives.
+
+## The styleguide figures, and part 7 restored
+
+Checked on 2026-08-09, against Ted's ruling the same day that the figures on `/styleguide` are real analytics numbers and do not change.
+
+`/styleguide` demonstrates two typography styles with figures about Ted: `.marked` wraps `+20%` and `2.07 → 3.08`, and `.tnum` sets `1,000,000 · 200 · 0.3%`.
+Both specimens need a real figure to demonstrate anything, so the values were never the problem.
+The problem was that nothing checked them.
+They are written into `src/app/styleguide/page.tsx` by hand, and parts 4 and 5 only ever read `src/content/`.
+
+Removing part 7 with the case studies is what left that unwatched, and the removal reasoned from the wrong premise.
+Only its five-part-shape check was about the studies.
+Its other three were about figures, and it was the one part willing to read a file outside the content layer.
+Prose was never the only place a figure can be typed by hand; `/styleguide` had been doing it the whole time.
+
+**Part 7 is back, with its subject widened from one MDX directory to all of `src/` outside `src/content/`.**
+It restores the out-of-ceiling term search, the spelled-figure search and the coverage check that holds `SPELLED_FIGURES` to §10's table, and adds a numeral search built the same way, from `APPROVED_METRICS` rather than from a list somebody maintains.
+The three styleguide strings are pinned verbatim in `PINNED_FIGURES`, on the shape part 3 and part 12 already use for a shipped string that departs from its source.
+
+Widening the directory rather than naming files is what stops the same removal twice: a directory of one feature empties when the feature goes, and `src/` does not.
+A component added tomorrow arrives inside the check rather than beside it.
+
+Two guards decide where a written figure begins and ends, and the pin and the numeral search share them so the two cannot come to disagree about it.
+A figure is not found when a digit runs into it from the left, which is what keeps `1,000,000` from being read inside `11,000,000`.
+It is not found when a digit runs into it from the right either, but a period or a comma with nothing but prose after it ends a sentence rather than the number, so those no longer hide a figure from the search.
+The pin is matched under the same two guards rather than as a bare substring, and that is what makes "character for character" true of it.
+Without them, a digit added at either end of a pinned line left the pinned string still present and still there exactly once, and the search then skipped the longer number for the same reason it skips the tail of any other.
+
+The content layer is excluded from this part by the list of files parts 4 and 5 actually read, not by its directory name.
+Those two read the top level of `src/content/` and only its `.ts` files, so excluding the directory recursively would have left a module in a subdirectory read by neither part.
+`src/content/case-studies/` is the shape AGENTS.md contemplates coming back, which would have landed a returning study in exactly the gap this part exists to close.
+
+Verified by breaking it seven ways, each of which failed loudly and named the file and line:
+editing a digit inside a pin, deleting a pinned line, editing only the `200` that no search looks for, typing an approved figure into `Footer.tsx`, spelling one out there, emptying a spelling row, and adding a rendering row for a figure §10 does not approve.
+
+Five more cases were added after a review found the two boundary holes, and all five now fail as they should.
+`11,000,000 · 200 · 0.3%` and `2.07 → 3.085` fail the pin's exactly-once check instead of passing it, and `Render errors fell to 0.3%.`, `Exports rose 20%,` and `shipped in 48 hours.` typed into `Footer.tsx` are found instead of being read as punctuation and let through.
+The two false positives the guards exist to prevent were checked in the same round and stay silent: `2.078` is not the approved `2.07`, and `1,000,0000` is not `1,000,000`.
+A `.ts` module dropped into `src/content/case-studies/` is now read by this part and its figure caught, where before the narrower exclusion left it read by nobody.
+
+**The rendered page is unchanged.**
+`/styleguide` was built before and after; the prerendered HTML is identical once the per-build id and the content-hashed asset URLs are normalized, RSC payload included.
+The only edit to the page is a source comment pointing at the pin.
 
 **The Classed Up blurb now describes the product the link actually reaches, and the claims system grew a fourth source to say so honestly.**
 `www.classedup.com` was opened in a browser on 4 Aug 2026 and reads as a music theory practice and ear training app for iPad and Mac, with quizzes, note and chord trainers, a metronome, a tuner, and packages mapped to the RCM and Faber piano syllabus.

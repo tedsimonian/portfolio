@@ -17,6 +17,13 @@
  *    Adding a ninth metric means editing this file, directly under
  *    `EXCLUDED_CLAIMS`, which is §10's do-not-use list sitting there to be read
  *    and which `pnpm check:content` holds this module to.
+ *    Exactly one place outside this table writes a figure by hand, and it is
+ *    enforced rather than tolerated: `check-content.mjs` part 7 pins
+ *    `/styleguide`'s type specimens verbatim in `PINNED_FIGURES`, because a
+ *    specimen of the highlight rule and of tabular numerals needs real figures
+ *    to demonstrate anything. That pin is the whole of the exception, and part 7
+ *    fails on an approved figure typed anywhere else under `src/`, so the
+ *    sentence above is the rule everywhere the pin does not reach.
  *
  * 2. **Prose has to name its source.** Every assertion about Ted's record is a
  *    `Claim`, not a `string`, and the only way to make one is to call the
@@ -255,7 +262,8 @@ export type ApprovedMetric = {
 
 /**
  * §10's approved metric table, and the only place a figure about Ted's record
- * may be written down.
+ * may be written down. The single enforced exception, and the check that pins
+ * it, are under mechanism 1 at the top of this file.
  *
  * The last two rows are the conversion metrics Ted supplied directly in the
  * grilling session; they are not in the retrospective and not on LinkedIn, and

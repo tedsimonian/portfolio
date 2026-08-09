@@ -4,7 +4,7 @@
  * The content layer's whole value is that it is a faithful decode of
  * `.wayfinder/assets/linkedin-experience.md` and stays inside
  * `design-decisions.md` §10's claim ceiling. Types enforce as much of that as
- * types can — see the doc block in `src/content/claims.ts` — but eleven things
+ * types can — see the doc block in `src/content/claims.ts` — but twelve things
  * are beyond them, and this is where those are checked:
  *
  * 1. that every `fromLinkedIn()` string really is verbatim in the source file,
@@ -21,6 +21,10 @@
  * 6. that the two numbers `src/lib/hex.ts` reads off `styles/tailwind.css` §5
  *    still say what §5 says, since a value restated in a second language is
  *    free to drift the moment the first one moves;
+ * 7. that no figure about Ted's record is written by hand anywhere in `src/`
+ *    outside the content layer, as a word or as digits, unless it is pinned
+ *    here — because parts 4 and 5 read the content layer and nothing at all read
+ *    the components, which is where `/styleguide` types five of them;
  * 8. that the hero eyebrow and the site title still join with the same
  *    character, since the lookalikes for U+00B7 are invisible in a diff and
  *    some of them are missing from fonts that have the real one;
@@ -36,33 +40,45 @@
  *    says, since that source has no vault behind it and a pin is the strongest
  *    honest substitute.
  *
- * Two further parts have gone, and the numbering above still counts around both
- * of them rather than closing up. Renumbering would rewrite every
- * cross-reference in this file to relocate code that is no longer here, and the
- * gap is the more honest record: it says a check was removed with its subject.
+ * One part has gone, and the numbering above still counts around it rather than
+ * closing up. Renumbering would rewrite every cross-reference in this file to
+ * relocate code that is no longer here, and the gap is the more honest record:
+ * it says a check was removed with its subject.
  *
- * One held the Wildermarch board capture to the shape of the game's own
- * spectator redaction. It went with `/play` on 2026-08-04, along with the
- * artifact it guarded: no board is committed here any more, so there is nothing
- * left for it to be right about. It sat between the eighth and the ninth, which
- * is why the motion check is numbered one lower than it was written as. Anything
- * that puts a game board back on this site brings that check back with it — the
- * recipe is in the history of `src/content/wildermarch-board.ts`.
+ * It held the Wildermarch board capture to the shape of the game's own spectator
+ * redaction. It went with `/play` on 2026-08-04, along with the artifact it
+ * guarded: no board is committed here any more, so there is nothing left for it
+ * to be right about. It sat between the eighth and the ninth, which is why the
+ * motion check is numbered one lower than it was written as. Anything that puts
+ * a game board back on this site brings that check back with it — the recipe is
+ * in the history of `src/content/wildermarch-board.ts`.
  *
- * The seventh held every case-study body under `src/content/case-studies/` to
- * the five-part shape, to §10, and to never spelling an approved figure as a
- * word. MDX was the one surface TypeScript never checked and it was where the
- * writing went, so it needed watching from out here. Ted removed the studies on
- * 8 Aug 2026 and the bodies, the module and the route went with them, which
- * leaves no MDX in the repository and nothing for that part to read. It took
- * `SPELLED_FIGURES` with it: that table existed because `<Metric />` closed the
- * numerals and nothing closed the words, and `<Metric />` had exactly one
- * surface. Writing long-form prose here again brings all of it back.
+ * The seventh was removed the same way and has come back, which is worth the
+ * paragraph because of what the removal got wrong. It held every case-study body
+ * under `src/content/case-studies/` to the five-part shape, to §10, and to never
+ * spelling an approved figure as a word; MDX was the one surface TypeScript
+ * never checked, so it needed watching from out here. Ted removed the studies on
+ * 8 Aug 2026, the bodies went with them, and the part was deleted for having
+ * nothing left to read.
+ *
+ * That was true of the five-part shape, which is why nothing here checks it any
+ * more. It was not true of the rest. Prose was never the only place a figure can
+ * be written by hand — `/styleguide` had been typing five of them into JSX the
+ * whole time — so what actually died was the only part willing to read a file
+ * outside `src/content/`. It is back with its subject widened to all of `src/`,
+ * a numeral search beside the spelling one, and the figures `/styleguide` ships
+ * pinned rather than moved: Ted ruled on 2026-08-09 that those values stay
+ * exactly as written. `PINNED_FIGURES` carries that ruling and
+ * `RENDERED_SOURCE_ROOT` carries why a directory rather than a file list is what
+ * stops the same removal happening twice.
  *
  * The sixth, the ninth, the tenth and the eleventh are not the content layer.
  * They sit here because they are the same kind of claim — a fact split across two
  * files no compiler reads both of — and a second script carrying them would be
- * the worse answer.
+ * the worse answer. The seventh is not the content layer either, and it belongs
+ * here for a nearer reason still: its subject is defined as whatever parts 4 and
+ * 5 do not read, so the two boundaries are one decision and a second script
+ * would let them drift apart.
  *
  * The twelfth *is* the content layer and belongs beside the first five by
  * subject, but it is written last. Slotting it in after the fifth would push six
@@ -141,6 +157,190 @@ const EXCLUDED_TERMS = {
   moduleAndLineCounts: ['89 modules', '23,655'],
   insertDirection: ['insert direction'],
 }
+
+/**
+ * What an approved figure carries when no English word spells it.
+ *
+ * The counterpart to `NOT_SEARCHABLE` above, and named for the same reason: a
+ * figure nobody could write out in words is a decision, and it must not look
+ * like a row somebody forgot to fill in. `1M+` and `~0.3%` are here honestly —
+ * "one million" and "nought point three percent" are not sentences anyone
+ * writes — and part 7 rejects an empty string in their place.
+ */
+const NOT_SPELLABLE = Symbol('no word spells this figure')
+
+/**
+ * How each approved figure would read if a sentence spelled it out, keyed by the
+ * exact string `claims.ts` approves.
+ *
+ * `<MetricProse />` closes the numerals and nothing closes the words. Five
+ * sentences of the removed plugin-ecosystem study said "ten" where the table
+ * approves `10+`, which is not a maintenance smell: `10+` is a floor and "ten"
+ * is an exact count, so the word was a narrower claim about Ted's record than
+ * LinkedIn supports. The rule was already written down in `AGENTS.md` and the
+ * prose broke it anyway, which is the argument for checking it rather than
+ * restating it.
+ *
+ * Two things about the shape. The unit travels with the number, because a bare
+ * "four" is a plurality and "four percent" is a claim. And the whole table is
+ * keyed by value rather than by metric id, so two metrics quoting one figure
+ * share a row and part 7's coverage check can hold every quoted value to having
+ * one.
+ */
+const SPELLED_FIGURES = {
+  '10+': 'ten',
+  '200+': 'two hundred',
+  '1M+': NOT_SPELLABLE,
+  '~4%': 'four percent',
+  '~0.3%': NOT_SPELLABLE,
+  2.07: NOT_SPELLABLE,
+  '~3.08': NOT_SPELLABLE,
+  '+48%': 'forty-eight percent',
+  '+20%': 'twenty percent',
+  '48 hours': 'forty-eight hours',
+  'self-diagnosing guidance': NOT_SPELLABLE,
+}
+
+/**
+ * The words that turn a number word into a different number.
+ *
+ * "Ten thousand" spells 10,000, so it is not the approved `10+` written out and
+ * part 7 has no business failing it. This is a fact about English rather than an
+ * exemption carved for one sentence.
+ */
+const MULTIPLIER_WORDS = ['hundred', 'thousand', 'million', 'billion']
+
+/**
+ * What an approved figure carries when it is not a number at all.
+ *
+ * The third of these symbols, and the same argument each time: a row that cannot
+ * be filled in says so out loud rather than sitting empty.
+ * `self-diagnosing guidance` is the only outcome §10 approves that carries no
+ * numeral, so there is nothing for `NUMERAL_RENDERINGS` to search for.
+ */
+const NOT_NUMERIC = Symbol('this approved figure is not a number')
+
+/**
+ * Every way an approved figure can be written as digits, keyed by the exact
+ * string `claims.ts` approves.
+ *
+ * `SPELLED_FIGURES` above is the same idea one surface over, and the pair is the
+ * whole of part 7: a figure reaches a reader either as a word or as digits, and
+ * both roads have to be watched. The words needed watching because
+ * `<MetricProse />` resolves references and cannot see prose that spells the
+ * answer out. The digits need watching for the opposite reason — outside
+ * `src/content/` nothing *makes* anyone go through `<MetricProse />` at all, so a
+ * component can type a figure straight into JSX, which is exactly what
+ * `/styleguide` does.
+ *
+ * A rendering is listed when it asserts the same quantity as the approved
+ * figure, decoration and all: `~3.08` and `3.08` are the same measurement, and
+ * `3.08` is the more confident claim, which is precisely why it is the one worth
+ * finding. The approved form is always its own first rendering, because a figure
+ * typed by hand is unchecked even when it happens to be right.
+ *
+ * What is deliberately *not* listed is the bare integer under `10+` and `200+`.
+ * `SPELLED_FIGURES` already draws that line — the unit travels with the number, a
+ * bare "four" is a plurality and "four percent" is a claim — and it holds
+ * identically in digits: `10` and `200` are Tailwind spacing steps and colour
+ * ramp stops all over this repository, so searching for them would find the
+ * design system rather than a claim. That is a fact about small integers, not an
+ * exemption carved for one file. The styleguide's own `200` is covered anyway,
+ * because `PINNED_FIGURES` below pins the whole line it sits in character for
+ * character.
+ */
+const NUMERAL_RENDERINGS = {
+  '10+': ['10+'],
+  '200+': ['200+'],
+  '1M+': ['1M+', '1M', '1,000,000', '1000000'],
+  '~4%': ['~4%', '4%'],
+  '~0.3%': ['~0.3%', '0.3%'],
+  2.07: ['2.07'],
+  '~3.08': ['~3.08', '3.08'],
+  '+48%': ['+48%', '48%'],
+  '+20%': ['+20%', '20%'],
+  '48 hours': ['48 hours'],
+  'self-diagnosing guidance': NOT_NUMERIC,
+}
+
+/**
+ * The source part 7 reads: everything shipped that parts 4 and 5 do not already
+ * cover.
+ *
+ * The content layer is excluded because it is the subject of parts 4 and 5. What
+ * is left is the components, the routes, `src/lib/` and `src/styles/fonts.ts` —
+ * the surface the claim rules have never read.
+ *
+ * The exclusion is the file list those two parts actually read, `contentFiles`,
+ * rather than the `src/content/` directory, because the two are not the same
+ * set. Parts 4 and 5 read the top level of the content layer and only its `.ts`
+ * files, so excluding the directory recursively would leave a module in a
+ * subdirectory read by neither part - `src/content/case-studies/` is the shape
+ * AGENTS.md contemplates coming back, and it is exactly the gap this part exists
+ * to close. Deriving one side from the other means the boundary cannot drift:
+ * whatever parts 4 and 5 stop reading falls to this part instead of to nobody.
+ *
+ * A whole directory rather than a named list of files, and this is the part that
+ * decides whether the check survives. The seventh part died the first time
+ * because its subject was `src/content/case-studies/*.mdx`: one directory, built
+ * for one feature, so when the feature went the check had nothing left to read
+ * and went with it. `src/` outside `src/content/` cannot empty out while this
+ * site exists, and a component added tomorrow arrives inside the check rather
+ * than beside it.
+ */
+const RENDERED_SOURCE_ROOT = 'src'
+
+/**
+ * Where a figure is written into a component by hand, and what it says there.
+ *
+ * `NORMALIZED_DECODES` in part 3 is the shape and the precedent: a shipped
+ * string that departs from its source is pinned on both sides, so editing either
+ * half fails and the departure stays a decision somebody made rather than a
+ * difference nobody noticed. Part 12 pins the live-site claims the same way, for
+ * the same reason.
+ *
+ * There is exactly one such place, and it is not a page of the site.
+ * `/styleguide` demonstrates two typography styles — `.marked`, the highlight
+ * rule, and `.tnum`, tabular numerals — and a type specimen needs real figures to
+ * be worth looking at: `.marked` has to be seen wrapping a number, and `.tnum`
+ * only proves anything on digits that would misalign without it. Ted supplied
+ * these from analytics and ruled on 2026-08-09 that they stay exactly as
+ * written, correcting an earlier answer the same day that placeholders would do.
+ * So the values were never the problem; the problem was that nothing was
+ * watching them.
+ *
+ * `text` is matched verbatim and must appear exactly once in `file`. That is what
+ * makes the pin bite in both directions: retyping a digit fails, and so does
+ * deleting the line, because a pin that finds nothing is a pin nobody reviewed.
+ *
+ * Verbatim, and bounded at both ends by `FIGURE_STARTS` and `FIGURE_ENDS`. A
+ * plain substring match would read `11,000,000 · 200 · 0.3%` as still containing
+ * the pin, once, unchanged - the added digit sits outside the span the pin
+ * covers, and the numeral search below then skips the number for the same reason
+ * it skips the tail of any longer one. Two of the three pins carry a figure at an
+ * edge, so an unbounded match would leave the first and last digit of the line
+ * the only characters on the page nothing watched.
+ */
+const PINNED_FIGURES = [
+  {
+    file: 'src/app/styleguide/page.tsx',
+    text: '+20%',
+    metrics: ['figmaExports'],
+  },
+  {
+    file: 'src/app/styleguide/page.tsx',
+    text: '2.07 → 3.08',
+    metrics: ['savesPerUser'],
+  },
+  {
+    // `200` is the one figure here that no search looks for, for the reason
+    // `NUMERAL_RENDERINGS` gives. This pin covers it instead: the line is matched
+    // character for character, so `200` cannot move without failing.
+    file: 'src/app/styleguide/page.tsx',
+    text: '1,000,000 · 200 · 0.3%',
+    metrics: ['figmaInstalls', 'productionReleases', 'renderErrorRate'],
+  },
+]
 
 /**
  * A dated range as the vault writes one — `Nov 2024 – Present`, en dash.
@@ -455,6 +655,39 @@ function dataOnly(source) {
     .replace(/export const EXCLUDED_CLAIMS = \[[\s\S]*?\n\] as const/, '')
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/^\s*\/\/.*$/gm, '')
+}
+
+/**
+ * The same removal as `dataOnly`'s two comment passes, with every offset left
+ * where it was.
+ *
+ * Part 7 reports a line number and asks whether one match sits inside another,
+ * so it cannot read a stripped copy: deleting a doc block moves everything below
+ * it. Blanking to spaces of equal length keeps every index and every newline.
+ * The argument for removing comments at all is sharper here than in the content
+ * layer — the doc blocks in this repository quote the approved figures
+ * constantly, this file included, and a check that flagged its own explanation
+ * would be useless.
+ */
+function blankComments(source) {
+  const blank = (match) => match.replace(/[^\n]/g, ' ')
+  return source
+    .replace(/\/\*[\s\S]*?\*\//g, blank)
+    .replace(/^\s*\/\/.*$/gm, blank)
+}
+
+/** Which line an offset falls on, one-based, the way an editor counts. */
+function lineOf(source, index) {
+  return source.slice(0, index).split('\n').length
+}
+
+/** Every `.ts` and `.tsx` file under `dir`, depth first. */
+function sourceFilesUnder(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name)
+    if (entry.isDirectory()) return sourceFilesUnder(path)
+    return /\.tsx?$/.test(entry.name) ? [path] : []
+  })
 }
 
 /** A value as a failure message should show it, absence included. */
@@ -888,6 +1121,277 @@ for (const { token, css, constant, ts } of MIRRORED_HEX_VALUES) {
     stylesheetValue === moduleValue,
     `${token} is ${stylesheetValue}rem in ${STYLESHEET}, ${constant} is ${moduleValue} in ${HEX_MODULE}`,
   )
+}
+
+/* -- 7. the figures outside the content layer ----------------------------- */
+
+// Parts 4 and 5 read `src/content/`, because that is where copy lives. It is not
+// where every *figure* lives. `claims.ts` says the approved table is the only
+// place a figure about Ted's record may be written down, and `MetricProse.tsx`
+// says resolving a reference into that table is the only way one reaches the
+// page — but neither sentence is enforced anywhere outside the content layer,
+// and `/styleguide` types five of them straight into JSX. TypeScript sees a
+// string. Parts 4 and 5 never open the file. So the rules that govern every
+// other figure on this site had never once looked at those.
+//
+// Four things are held from out here, and the first three are the removed
+// seventh part restored with its subject widened. That part read the case-study
+// bodies, since MDX was the one surface TypeScript never checked; the surface
+// that actually needed watching turned out not to be MDX but everything that is
+// not `src/content/`, which is why the same checks now read `src/` instead of
+// one directory of one feature. `RENDERED_SOURCE_ROOT` carries why that matters.
+//
+//   1. §10's exclusions, the same tokens part 4 searches the content layer for.
+//      An excluded subject is excluded wherever it is written.
+//   2. Approved figures spelled out as words. `<MetricProse />` closes the
+//      numerals and nothing closes the words, and `10+` written as "ten" is a
+//      narrower claim than LinkedIn supports.
+//   3. That the two figure tables still describe §10's — no approved figure
+//      without a row, no row for a figure that is gone, no row emptied to quiet
+//      a false positive.
+//   4. That every approved figure written as digits is pinned. This is the new
+//      half, and it exists because the old part 7 could lean on `<Metric />`:
+//      inside MDX a numeral was impossible to type by hand, so only the words
+//      needed watching. JSX imposes no such thing, so the numerals need the
+//      treatment the words already had — the search is derived from
+//      `APPROVED_METRICS` exactly as the spellings are, and `PINNED_FIGURES` is
+//      the record of where a hand-typed one is allowed to stand.
+//
+// All four read the approved table rather than restating it, so a ninth metric
+// arrives in this check without anyone remembering to add it.
+
+// The exclusion is what parts 4 and 5 read, not where they read it from, for the
+// reason `RENDERED_SOURCE_ROOT` gives.
+const readByContentChecks = new Set(contentFiles)
+
+const renderedSourceFiles = sourceFilesUnder(RENDERED_SOURCE_ROOT).filter(
+  (path) => !readByContentChecks.has(path),
+)
+
+check(
+  renderedSourceFiles.length > 0,
+  `${renderedSourceFiles.length} source files parts 4 and 5 do not read are read for figures`,
+)
+
+// Blanked rather than stripped, so an offset here is an offset in the real file.
+const renderedSource = new Map(
+  renderedSourceFiles.map((path) => [path, blankComments(read(path))]),
+)
+
+/**
+ * Every file whose source matches, so one search reports as one line.
+ *
+ * Part 4 gets away with a single `check()` per term because the content layer is
+ * read as one joined string. Here the files stay separate, because the last
+ * search below has to know *where* in *which* file a match sat. Thirty-odd files
+ * times a dozen terms is four hundred lines of `ok` for a reader to scroll past,
+ * so the fan-out is folded back up here rather than printed.
+ */
+function filesMatching(pattern) {
+  return [...renderedSource]
+    .filter(([, source]) => pattern.test(source))
+    .map(([path]) => path)
+}
+
+for (const [, terms] of searched) {
+  for (const term of terms) {
+    const pattern = new RegExp(
+      `(?<![A-Za-z0-9])${escapeRegExp(term)}(?![A-Za-z0-9])`,
+      'i',
+    )
+    const offenders = filesMatching(pattern)
+    check(
+      offenders.length === 0,
+      `no out-of-ceiling term "${term}" in ${RENDERED_SOURCE_ROOT}`,
+    )
+    for (const path of offenders) console.log(`      written in: ${path}`)
+  }
+}
+
+const quotedFigures = [
+  ...new Set(
+    Object.values(APPROVED_METRICS).flatMap((metric) =>
+      Object.values(metric.quote),
+    ),
+  ),
+]
+
+/**
+ * Hold one figure table to §10's, and report the three ways it can drift.
+ *
+ * The same three part 4 reports for the exclusions: an approved figure with no
+ * row, a row left behind by a figure that was reworded or dropped, and a row
+ * emptied to shut up a false positive. `NOT_SPELLABLE` and `NOT_NUMERIC` are the
+ * ways out, and each one has to be said rather than left blank.
+ *
+ * The spellings and the renderings are the same table twice over — keyed by
+ * approved figure, one escape symbol, empty meaning a hole rather than a
+ * decision — so they are checked by one function rather than by two copies of it
+ * that could come to disagree about what a hole is.
+ */
+/**
+ * What one row of a figure table is: filled in, excused, or a hole.
+ *
+ * The distinction the two escape symbols exist to draw, in one place, so
+ * "excused" cannot come to mean one thing for the spellings and another for the
+ * renderings.
+ */
+function figureRowState(value, absent, isEmpty) {
+  if (value === absent) return 'excused'
+  if (isEmpty(value)) return 'emptied'
+  return 'filled'
+}
+
+function checkFigureTable(name, table, absent, isEmpty) {
+  const rows = Object.entries(table)
+  const inState = (wanted) =>
+    rows.filter(
+      ([, value]) => figureRowState(value, absent, isEmpty) === wanted,
+    )
+
+  // Reported together because they are one question — does this table still
+  // describe §10's? — and a reader wants all three answers before deciding what
+  // to do about any of them.
+  const drift = [
+    [
+      `no ${name} here`,
+      quotedFigures.filter((figure) => !Object.hasOwn(table, figure)),
+    ],
+    [
+      'no such approved figure',
+      rows
+        .filter(([figure]) => !quotedFigures.includes(figure))
+        .map(([figure]) => figure),
+    ],
+    [`${name} emptied`, inState('emptied').map(([figure]) => figure)],
+  ]
+
+  const filled = inState('filled')
+
+  check(
+    drift.every(([, figures]) => figures.length === 0),
+    `${filled.length} of §10's ${quotedFigures.length} approved figures have a ${name}, ${inState('excused').length} cannot have one`,
+  )
+  for (const [why, figures] of drift) {
+    for (const figure of figures) console.log(`      ${why}: ${figure}`)
+  }
+
+  return filled
+}
+
+const spelled = checkFigureTable(
+  'spelling',
+  SPELLED_FIGURES,
+  NOT_SPELLABLE,
+  (word) => word.trim().length === 0,
+)
+const rendered = checkFigureTable(
+  'numeral rendering',
+  NUMERAL_RENDERINGS,
+  NOT_NUMERIC,
+  (renderings) => renderings.length === 0,
+)
+
+// A number word followed by a multiplier is a different number, so the lookahead
+// is part of what the word *is* rather than an exemption bolted onto the search.
+const MULTIPLIED = `(?!\\s+(?:${MULTIPLIER_WORDS.join('|')}))`
+
+for (const [figure, word] of spelled) {
+  const pattern = new RegExp(
+    `(?<![A-Za-z0-9])${escapeRegExp(word)}(?![A-Za-z0-9])${MULTIPLIED}`,
+    'i',
+  )
+  const offenders = filesMatching(pattern)
+  check(
+    offenders.length === 0,
+    `nothing in ${RENDERED_SOURCE_ROOT} spells out the approved ${figure} as "${word}"`,
+  )
+  for (const path of offenders) console.log(`      written in: ${path}`)
+}
+
+/**
+ * Where a written figure begins and ends, shared by the pin and the search below
+ * so the two cannot come to disagree about it.
+ *
+ * `FIGURE_STARTS` refuses a match glued to the tail of a longer number, which is
+ * what keeps `1,000,000` from being found inside `11,000,000`. `FIGURE_ENDS`
+ * refuses one glued to a longer number's head, and this is the half worth
+ * spelling out: excluding `.` and `,` outright would also exclude the end of a
+ * sentence, so `Render errors fell to 0.3%.` would go unnoticed while
+ * `Render errors fell to 0.3%` failed. They are excluded only in front of a
+ * digit, which is the only position where they extend the number rather than
+ * punctuate the line. `%` stays excluded unconditionally, because `2.07%` asserts
+ * something `2.07` does not.
+ */
+const FIGURE_STARTS = '(?<![A-Za-z0-9.,])'
+const FIGURE_ENDS = '(?![A-Za-z0-9%]|[.,][0-9])'
+
+// Each pin resolved to the span it covers, so the search below can ask whether a
+// match falls inside one. Exactly once: twice is two occurrences of which only
+// one was reviewed, and never is a pin guarding a line somebody deleted.
+const pinnedSpans = new Map(renderedSourceFiles.map((path) => [path, []]))
+
+for (const pin of PINNED_FIGURES) {
+  const source = renderedSource.get(pin.file)
+  check(
+    source !== undefined,
+    `${show(pin.text)} is pinned to ${pin.file}, which part 7 reads`,
+  )
+  if (source === undefined) continue
+
+  const pattern = new RegExp(
+    `${FIGURE_STARTS}${escapeRegExp(pin.text)}${FIGURE_ENDS}`,
+    'g',
+  )
+  const occurrences = [...source.matchAll(pattern)]
+  check(
+    occurrences.length === 1,
+    `${pin.file} writes the pinned ${show(pin.text)} exactly once`,
+  )
+  if (occurrences.length !== 1) {
+    console.log(`      found ${occurrences.length}`)
+    continue
+  }
+
+  const unknown = pin.metrics.filter(
+    (metric) => !Object.hasOwn(APPROVED_METRICS, metric),
+  )
+  check(
+    unknown.length === 0,
+    `${show(pin.text)} is pinned against ${pin.metrics.length} metric(s) §10 approves`,
+  )
+  for (const metric of unknown) console.log(`      no such metric: ${metric}`)
+
+  const [{ index }] = occurrences
+  pinnedSpans.get(pin.file).push([index, index + pin.text.length])
+}
+
+// The search itself. A rendering found outside every pinned span is a figure
+// about Ted's record that nothing reviewed, which is the whole point of the
+// part: the fix is to route it through the content layer and `<MetricProse />`,
+// and pinning it here instead is the exception somebody has to argue for.
+for (const [figure, renderings] of rendered) {
+  for (const rendering of renderings) {
+    const pattern = new RegExp(
+      `${FIGURE_STARTS}${escapeRegExp(rendering)}${FIGURE_ENDS}`,
+      'g',
+    )
+    const loose = [...renderedSource].flatMap(([path, source]) => {
+      const spans = pinnedSpans.get(path)
+      return [...source.matchAll(pattern)]
+        .filter(
+          ({ index }) =>
+            !spans.some(([from, to]) => index >= from && index < to),
+        )
+        .map(({ index }) => `${path}:${lineOf(source, index)}`)
+    })
+
+    check(
+      loose.length === 0,
+      `no unpinned "${rendering}" in ${RENDERED_SOURCE_ROOT}, which would render §10's ${figure}`,
+    )
+    for (const site of loose) console.log(`      written at: ${site}`)
+  }
 }
 
 /* -- 8. the two separators are the same character ------------------------- */

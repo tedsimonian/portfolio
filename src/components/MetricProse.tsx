@@ -46,6 +46,12 @@ function MetricValue({ reference }: { reference: MetricQuote }) {
  * table, never a sentence with a number typed into it. Resolving those
  * references is the only way a figure reaches the page, so this component is
  * where the landing page's impact strip gets its numbers.
+ *
+ * One surface types its figures by hand instead, and it is pinned rather than
+ * exempt: `check-content.mjs` part 7 holds `/styleguide`'s type specimens to
+ * `PINNED_FIGURES` character for character, and fails on an approved figure
+ * written into any other file under `src/`. That is the only exception, so
+ * everywhere the pin does not reach, the sentence above holds.
  */
 export function MetricProse({
   paragraph,
