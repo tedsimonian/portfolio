@@ -95,8 +95,34 @@ export const siteTitle: SiteTitle = {
  * It is a sentence about Ted rendered on a public surface, which makes it copy,
  * and the rule in `index.ts` is that no page writes one of those. Living beside
  * the title also means the two most-seen strings on the site are read together.
+ *
+ * ## What Ted settled here on 9 Aug 2026
+ *
+ * **The role is in the past tense and stays there.** The present tense asserted
+ * a role `roles.ts` ends in Aug 2026, on the sentence that travels furthest from
+ * the site; the past tense reads the way the hero, the About page and `roles.ts`
+ * already read.
+ *
+ * **The clause order is settled too.** `working remotely` is the one thing this
+ * sentence says in the present, so it leads rather than trailing the past clause
+ * it would then be read as part of. Do not "fix" the relative clause sitting
+ * further from `engineer` than it otherwise would — that cost was put to Ted and
+ * accepted, which makes it a settled shape rather than an awkwardness to smooth
+ * out.
+ *
+ * The versions he was shown and the argument behind each call are recorded once,
+ * in `docs/verification.md`.
+ *
+ * ## Why it is a `Claim` now and was not before
+ *
+ * A plain string is what let the wider version sit here for as long as it did.
+ * It is a `Claim<'ted'>` now, like `siteTitle.default` beside it, so restoring
+ * that wider trade costs an explicit provenance call rather than an edit nobody
+ * notices. Do not demote it back to a bare template literal.
  */
-export const siteDescription = `${profile.name} is a full-stack engineer and technical lead, working remotely.`
+export const siteDescription: Claim<'ted'> = fromTed(
+  `${profile.name} is a full-stack engineer working remotely, who acted as technical lead for a plugins team.`,
+)
 
 /**
  * One description per route, for the routes that have their own.
@@ -129,7 +155,11 @@ export const siteDescription = `${profile.name} is a full-stack engineer and tec
  * describe the same thing. `/styleguide` has none either, being internal.
  */
 export const routeDescriptions = {
-  about: `Where ${profile.name} started, what he builds now, and the taste that connects the two.`,
+  // "the taste that connects the two" was the page's real argument and told a
+  // stranger in a search result nothing. The three clauses are still the page's
+  // own three, in the page's order: the Lego it opens on, the agents it spends
+  // its middle on, and the game it closes on.
+  about: `How ${profile.name} went from taking Lego apart as a kid to building software agents and a board game.`,
   // Promised "Four case studies, and the career timeline they came out of."
   // until the studies were removed on 8 Aug 2026. The timeline is the page now.
   work: 'The career record: recent roles in full, and everything before them.',

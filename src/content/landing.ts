@@ -10,9 +10,17 @@ import { CAREER_ANCHOR } from '@/content/work'
  *
  * Every string below was settled with Ted in the grilling session recorded on
  * **issue #8**, whose resolution says each one is final and quotable character
- * for character — with one exception, the section headings in
- * `landingSections`, which that session did not reach and which account for
- * themselves where they are declared. That ticket resolved copy only and
+ * for character — with two exceptions, both of which account for themselves
+ * where they are declared. The section headings in `landingSections` are the
+ * first: that session did not reach them. The second strip paragraph is the
+ * second, and it is a different kind of exception: #8 settled it, and Ted
+ * unsettled it again on 9 Aug 2026 by ruling that the terms of art in it have to
+ * be explained as well as named. A later decision of his beats an earlier one,
+ * so the wording there is written to his ruling rather than quoted from #8. What
+ * he was shown, what he picked and what each version cost the page are recorded
+ * once, in `docs/verification.md`; what binds an edit is beside the paragraph.
+ * The hero, the tiles and the other two strip paragraphs are untouched by that
+ * ruling and are still #8's to the character. That ticket resolved copy only and
  * changed no code, so this module is where its output lands — and it has to
  * land somewhere, because #7's own done-condition is that every page can be
  * built from here with no hardcoded copy, and the headline is the most-read
@@ -115,9 +123,29 @@ export const impactStrip: ImpactStrip = {
       { metric: 'figmaInstalls', quote: 'count' },
       fromTed(' during my tenure.'),
     ],
+    // The one string on this page that is not #8's, and the doc block above
+    // says why it is allowed not to be. Ted settled its shape on 9 Aug 2026
+    // against two other versions of it; the sequence, the measurements and the
+    // argument are in `docs/verification.md`. What that ruling binds here:
+    //
+    // **All five terms of art stay on the page, and three of them are explained
+    // inline.** Instruction architecture, the autonomous loops and the render
+    // verification each carry a clause saying what they are. The custom skills
+    // library and the definition of done are deliberately left unglossed, and
+    // that is the accepted price of the shorter form rather than an oversight.
+    //
+    // **Do not restore the colon-definition form**, which gave every term its
+    // own definition after a colon — he was shown it and turned it down. Do not
+    // re-compress this back into a bare list of names either.
+    //
+    // Nothing here introduces a specific: every gloss describes a method, which
+    // is what the ceiling permits prose to develop. `MCP integration` is the one
+    // item in LinkedIn's own list that this paragraph has never carried, and it
+    // stays out. A sixth term would be a sixth thing to gloss and a longer strip
+    // again.
     [
       fromTed(
-        'I built the agent infrastructure the team worked inside: instruction architecture, a custom skills library, autonomous issue-driven development loops, and AI-in-the-loop render verification wired into the definition of done. Designers adopted it too, not just engineers.',
+        'I built the agent infrastructure the team worked inside: instruction architecture, which is the project written down so an agent can read it, a custom skills library, autonomous issue-driven development loops that take a ticket and work it alone, and AI-in-the-loop render verification wired into the definition of done, so nothing ships until something has checked what it draws. Designers adopted it too, not just engineers.',
       ),
     ],
     [

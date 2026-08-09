@@ -18,7 +18,9 @@
  *   `linkedin-experience.md`, plus education and the patent.
  * - `projects.ts` — §13's two project tiers.
  * - `landing.ts` — the hero, impact strip and board tiles settled on issue #8,
- *   plus the section heading written when the page was built.
+ *   with the two exceptions that module accounts for where they are declared:
+ *   the section headings, and the strip's second paragraph, which Ted
+ *   re-settled on 9 Aug 2026.
  * - `footer.ts` — the sign-off that sits under every page: the lead-in above
  *   the contact block, and the legal line.
  * - `work.ts` / `builds.ts` — the titles and section headings for the two long
