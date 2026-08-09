@@ -44,7 +44,7 @@ No route overflows horizontally at any width: `documentElement.scrollWidth` equa
 
 | Route     | Light | Dark | 320px | Page height, 1440x900 / 320px |
 | --------- | ----- | ---- | ----- | ----------------------------- |
-| `/`       | ok    | ok   | ok    | 2348 / 3431                   |
+| `/`       | ok    | ok   | ok    | 2317 / 3368                   |
 | `/work`   | ok    | ok   | ok    | 3185 / 5043                   |
 | `/builds` | ok    | ok   | ok    | 3027 / 4578                   |
 | `/about`  | ok    | ok   | ok    | 1764 / 3494                   |
@@ -60,7 +60,7 @@ Both carry `noindex, nofollow` and neither is in the sitemap.
 `/builds` and `/about` were unchanged in height by that removal; `/builds` lost one link on each of two cards.
 
 The 2026-08-09 copy round moved two of these heights back up, and both are the second strip paragraph and the two Builds cards getting longer rather than anything moving.
-`/` gained 94px at 1440x900 and 220px at 320px, all of it in the strip.
+`/` gained 63px at 1440x900 and 157px at 320px, all of it in the strip's second paragraph.
 `/builds` gained 29px at 320px and nothing at desktop width, where the longer card prose still fits the column it had.
 No route overflows at any width after the change, and no console error appeared on any of the four.
 
@@ -238,11 +238,20 @@ Seven passages were put to him and he answered each one: five were taken as draf
 The five are Equity Agent's first paragraph, all three of Wildermarch's strings on `/builds`, and the About page's search-result description.
 The two he kept are the About page's agent-infrastructure paragraph and, as a passage, the landing page's second strip paragraph.
 
-The strip paragraph is the one thing here that was written rather than chosen.
+The strip paragraph is the one thing here that was written rather than chosen, and it took two rounds and a measurement to settle.
 Ted kept the passage but answered the question behind it with "do both": name each term of art and then explain it.
-Neither the shipped sentence nor the drafted replacement does that, so the paragraph is a third version written to his ruling.
-**It costs the page length and that is the trade he took**, stated here in the numbers rather than left to be noticed: the paragraph is roughly twice the one it replaces, it renders as seven lines against its neighbours' three, and it is the whole of the 94px the landing page grew at desktop width.
-What it buys is that a reader meets all five terms and is told what each one is, and a recruiter searching any of the five still finds it on the page.
+Neither the shipped sentence nor the drafted replacement does that, so a third version was written to his ruling.
+That first attempt gave every term its own colon and its own definition, and it was measured before it was offered rather than after: 82 words against the shipped 36, seven rendered lines against the shipped four, and 94px added to the landing page at 1440x900.
+On the page it read as a glossary rather than as prose, so it went back to him with those numbers instead of being shipped on the strength of satisfying the ruling.
+
+**He chose the shorter one on 9 Aug 2026, with all three in front of him**, and it is what ships.
+It keeps all five terms on the page and searchable and glosses three of them inline, leaving the skills library and the definition of done to the sentence around them.
+Measured the same way as the version it beat: 66 words, six rendered lines against the first paragraph's four and the third's three, and 63px added at 1440x900 and 157px at 320px.
+The `10+` in the paragraph above is untouched at 1000px and 1245px, so the growth is all below the first figure a reader reaches.
+
+Two things are worth saying plainly about that sequence.
+The seven-line version was never shipped and never seen by anyone but him, which is what raising the trade before resolving it bought.
+And the cost of doing both at all is real and is now on the page: the strip's middle paragraph is its longest, by two lines.
 
 Two things were deliberately not changed and are worth recording as decisions rather than omissions.
 The About page's agent paragraph keeps its unexplained terms, because the question was scoped to the landing page and that page has a reader who already chose to be there.

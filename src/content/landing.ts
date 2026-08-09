@@ -16,7 +16,10 @@ import { CAREER_ANCHOR } from '@/content/work'
  * second, and it is a different kind of exception: #8 settled it, and Ted
  * unsettled it again on 9 Aug 2026 by ruling that the terms of art in it have to
  * be explained as well as named. A later decision of his beats an earlier one,
- * so the wording there is written to his ruling rather than quoted from #8.
+ * so the wording there is written to his ruling rather than quoted from #8: it
+ * still names all five terms, and three of them now carry an inline clause
+ * saying what they are. He picked that shape himself against a longer one that
+ * defined each term after a colon, which is recorded where the paragraph is.
  * The hero, the tiles and the other two strip paragraphs are untouched by that
  * ruling and are still #8's to the character. That ticket resolved copy only and
  * changed no code, so this module is where its output lands — and it has to
@@ -124,28 +127,33 @@ export const impactStrip: ImpactStrip = {
     // The one string on this page that is not #8's, and the doc block above
     // says why it is allowed not to be.
     //
-    // It names the five terms and then says what each one is. Naming alone was
-    // what shipped, and it put five terms of art in one sentence on the page a
-    // stranger gives a minute; explaining alone was the drafted alternative, and
-    // it costs the page every word a recruiter would search for. Ted was asked
-    // to choose and answered "do both", knowing that doing both is longer than
-    // either: this paragraph is roughly twice the sentence it replaces, and that
-    // cost was put to him in those terms rather than discovered here.
+    // **All five terms of art stay on the page, and three of them are explained
+    // inline.** Instruction architecture, the autonomous loops and the render
+    // verification each carry a clause saying what they are; the skills library
+    // and the definition of done are left to the sentence around them, which is
+    // as much as the strip can afford. Naming alone was what shipped, and it put
+    // five terms of art in one sentence on the page a stranger gives a minute;
+    // explaining alone was the drafted alternative, and it costs the page every
+    // word a recruiter would search for. Ted was asked to choose and answered
+    // "do both".
     //
-    // So the shape is deliberate and is the cheapest one that satisfies both
-    // halves: the term, a colon, and the plainest sentence that says what it is.
-    // Anything looser spends words on connective tissue that the strip does not
-    // have to give. **Do not re-compress this back into a list of names**, and
-    // do not drop a term's gloss on length grounds — the length is the decision,
-    // not an oversight in it.
+    // Doing both is longer than either, and how much longer was the decision
+    // rather than a side effect. A version giving every term its own colon and
+    // its own definition was written, measured and put to him at roughly twice
+    // the shipped length: it read as a glossary and ran to seven rendered lines
+    // against its neighbours' three. **He chose this one over it on 9 Aug 2026**,
+    // with both in front of him. So inline glossing is the shape, and the two
+    // unglossed terms are the price of it — do not restore the colon-definition
+    // form, and do not re-compress this back into a bare list of names either.
     //
     // Nothing here introduces a specific: every gloss describes a method, which
     // is what the ceiling permits prose to develop. `MCP integration` is the one
     // item in LinkedIn's own list that this paragraph has never carried, and it
-    // stays out. A sixth term would be a sixth gloss and a longer strip again.
+    // stays out. A sixth term would be a sixth thing to gloss and a longer strip
+    // again.
     [
       fromTed(
-        "I built the agent infrastructure the team worked inside. Instruction architecture: the project written down so an agent can read it. A custom skills library: the workflows we repeat, packaged so an agent can run them. Autonomous issue-driven development loops: an agent takes a ticket and works it on its own. AI-in-the-loop render verification: a check on what a change draws, wired into the definition of done, which is the team's own bar for finished. Designers adopted it too, not just engineers.",
+        'I built the agent infrastructure the team worked inside: instruction architecture, which is the project written down so an agent can read it, a custom skills library, autonomous issue-driven development loops that take a ticket and work it alone, and AI-in-the-loop render verification wired into the definition of done, so nothing ships until something has checked what it draws. Designers adopted it too, not just engineers.',
       ),
     ],
     [
