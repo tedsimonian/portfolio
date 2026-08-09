@@ -75,6 +75,9 @@ Out with them went the MDX bodies, `src/content/case-studies.ts`, the `/work/[sl
 `/work` stays and is the career record; only the per-study pages under it were removed.
 Nothing is commented out or feature-flagged - `git show 3484827` is where the old copy lives, and bringing a study back means bringing all of the above back with it.
 
+The four URLs they had (`/work/owning-the-plugin-ecosystem`, `/work/agentic-development-infrastructure`, `/work/after-effects-render-crisis` and `/work/wildermarch`) answer 404 on purpose, and are out of the sitemap on purpose too, for the reason `src/app/sitemap.ts` gives.
+Ted decided on 9 Aug 2026 that they stay dead and are never redirected, to `/work` or anywhere else: a redirect promises the reader the page they clicked and hands them a career timeline instead, and it keeps a dead URL alive in search results long after the page is gone.
+
 `claims.ts` has a fourth source, `fromLiveSite()`, for a claim read off a third party's live website rather than a vaulted file.
 It exists because `classedup.com` repositioned after `original-site-copy.md` was captured and Ted chose on 2026-08-04 to rewrite the blurb and keep the link; the constructor requires the URL, the date it was read and the page's own title.
 It cannot promise what the other three promise, since the artifact behind it moves without anybody editing this repository, so `check-content.mjs` part 12 pins the four values instead of comparing them to a source, on `NORMALIZED_DECODES`' shape.
