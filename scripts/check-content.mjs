@@ -75,7 +75,10 @@
  * The sixth, the ninth, the tenth and the eleventh are not the content layer.
  * They sit here because they are the same kind of claim — a fact split across two
  * files no compiler reads both of — and a second script carrying them would be
- * the worse answer.
+ * the worse answer. The seventh is not the content layer either, and it belongs
+ * here for a nearer reason still: its subject is defined as whatever parts 4 and
+ * 5 do not read, so the two boundaries are one decision and a second script
+ * would let them drift apart.
  *
  * The twelfth *is* the content layer and belongs beside the first five by
  * subject, but it is written last. Slotting it in after the fifth would push six

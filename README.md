@@ -53,19 +53,19 @@ The hook is a convenience, not the bar this repo is held to: the audit, the type
 
 ## Scripts
 
-| Script               | What it does                                                                        |
-| -------------------- | ----------------------------------------------------------------------------------- |
-| `pnpm dev`           | Dev server                                                                          |
-| `pnpm build`         | Production build                                                                    |
-| `pnpm start`         | Serve the production build                                                          |
-| `pnpm lint`          | ESLint 9 flat config (`eslint .`)                                                   |
-| `pnpm format`        | Rewrite the repo with Prettier                                                      |
-| `pnpm format:check`  | Fail if anything is unformatted                                                     |
-| `pnpm typecheck`     | `tsc --noEmit`                                                                      |
-| `pnpm check:content` | Checks the decode in `src/content/`, and the hex numbers shared with the stylesheet |
-| `pnpm check:icons`   | Fails if the generated icons drift from the stylesheet and `src/lib/hex.ts`         |
-| `pnpm og`            | Rebuilds the sharing cards under `public/og/` by screenshotting `/og/[card]`        |
-| `pnpm test`          | `check:content` then `check:icons`, in that order                                   |
+| Script               | What it does                                                                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`           | Dev server                                                                                                          |
+| `pnpm build`         | Production build                                                                                                    |
+| `pnpm start`         | Serve the production build                                                                                          |
+| `pnpm lint`          | ESLint 9 flat config (`eslint .`)                                                                                   |
+| `pnpm format`        | Rewrite the repo with Prettier                                                                                      |
+| `pnpm format:check`  | Fail if anything is unformatted                                                                                     |
+| `pnpm typecheck`     | `tsc --noEmit`                                                                                                      |
+| `pnpm check:content` | Checks the decode in `src/content/`, the figures written outside it, and the hex numbers shared with the stylesheet |
+| `pnpm check:icons`   | Fails if the generated icons drift from the stylesheet and `src/lib/hex.ts`                                         |
+| `pnpm og`            | Rebuilds the sharing cards under `public/og/` by screenshotting `/og/[card]`                                        |
+| `pnpm test`          | `check:content` then `check:icons`, in that order                                                                   |
 
 Prettier is not wired into the commit hook or CI, so `pnpm format:check` is the check to run yourself.
 What it skips, and why, is listed in `.prettierignore`.
@@ -73,6 +73,7 @@ What it skips, and why, is listed in `.prettierignore`.
 There is no test runner in this repo.
 The site's copy lives in `src/content/`, decoded from the source assets in `.wayfinder/assets/`, and `pnpm check:content` is what proves that decode is still faithful.
 It also holds `src/lib/hex.ts` to the two hex measurements it copies out of the stylesheet, and `src/lib/motion.ts` to the motion tokens it mirrors, since nothing else in the toolchain reads both files of either pair.
+It reads the rest of `src/` as well, so a figure about Ted's record cannot be typed into a component instead of going through the content layer; the rule and its one pinned exception are in `AGENTS.md` under "Claim ceiling".
 `pnpm check:icons` does the same job for the generated icons.
 Both are plain Node with no dependencies, which is why `pnpm test` is just the two of them in sequence.
 
