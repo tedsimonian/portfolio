@@ -264,8 +264,9 @@ It belongs in this record because it is a published claim that is narrower than 
 
 **The site description is in the past tense now**, which is a claim change rather than a copy one.
 It read "a full-stack engineer and technical lead" from issue #17 until now, while the hero, the About page and `roles.ts` were all careful to say he acted as one.
-It reads "Ted Simonian is a full-stack engineer who acted as technical lead for a plugins team, working remotely."
+It reads "Ted Simonian is a full-stack engineer working remotely, who acted as technical lead for a plugins team."
 Ted narrowed it himself on the grounds that the description travels furthest, so it is the worst surface to be loose on, and settled the tense the same way on 9 Aug 2026: the present tense here asserted a role `roles.ts` ends in Aug 2026, on the one sentence a stranger meets before any page.
+He settled the clause order on the same day, with three candidate sentences in front of him: "working remotely" is the only present-tense fact the snippet carries, so it leads rather than trailing the past clause, at the named and accepted cost of putting the relative clause further from the noun it modifies.
 It is also a `Claim` now rather than a bare template literal, which is what the site's own machinery uses to make a widening cost an explicit provenance call; being a plain string is how the loose version survived this long.
 
 `pnpm og` was re-run, and `about.png` is the only card that changed: it is the only one whose standfirst is a route description, and the new sentence still sets to two lines inside the card.

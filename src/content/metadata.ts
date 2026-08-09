@@ -111,6 +111,13 @@ export const siteTitle: SiteTitle = {
  * hero and the About page read. The change makes the claim smaller, which is
  * the only direction a ceiling correction ever goes.
  *
+ * **The clause order is Ted's own call on 2026-08-09 too**, once the tense was
+ * settled: `working remotely` is the one thing this sentence says in the
+ * present, so it sits beside the noun it describes rather than trailing a past
+ * clause it would then read as part of. The relative clause is further from
+ * `engineer` than it would otherwise be, and that cost was put to him and
+ * accepted. It is a settled shape, not an awkwardness to smooth out.
+ *
  * ## Why it is a `Claim` now and was not before
  *
  * A plain string is what let the loose version sit here for as long as it did.
@@ -122,7 +129,7 @@ export const siteTitle: SiteTitle = {
  * call rather than an edit nobody notices.
  */
 export const siteDescription: Claim<'ted'> = fromTed(
-  `${profile.name} is a full-stack engineer who acted as technical lead for a plugins team, working remotely.`,
+  `${profile.name} is a full-stack engineer working remotely, who acted as technical lead for a plugins team.`,
 )
 
 /**
