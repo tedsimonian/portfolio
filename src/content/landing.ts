@@ -16,10 +16,9 @@ import { CAREER_ANCHOR } from '@/content/work'
  * second, and it is a different kind of exception: #8 settled it, and Ted
  * unsettled it again on 9 Aug 2026 by ruling that the terms of art in it have to
  * be explained as well as named. A later decision of his beats an earlier one,
- * so the wording there is written to his ruling rather than quoted from #8: it
- * still names all five terms, and three of them now carry an inline clause
- * saying what they are. He picked that shape himself against a longer one that
- * defined each term after a colon, which is recorded where the paragraph is.
+ * so the wording there is written to his ruling rather than quoted from #8. What
+ * he was shown, what he picked and what each version cost the page are recorded
+ * once, in `docs/verification.md`; what binds an edit is beside the paragraph.
  * The hero, the tiles and the other two strip paragraphs are untouched by that
  * ruling and are still #8's to the character. That ticket resolved copy only and
  * changed no code, so this module is where its output lands — and it has to
@@ -125,26 +124,19 @@ export const impactStrip: ImpactStrip = {
       fromTed(' during my tenure.'),
     ],
     // The one string on this page that is not #8's, and the doc block above
-    // says why it is allowed not to be.
+    // says why it is allowed not to be. Ted settled its shape on 9 Aug 2026
+    // against two other versions of it; the sequence, the measurements and the
+    // argument are in `docs/verification.md`. What that ruling binds here:
     //
     // **All five terms of art stay on the page, and three of them are explained
     // inline.** Instruction architecture, the autonomous loops and the render
-    // verification each carry a clause saying what they are; the skills library
-    // and the definition of done are left to the sentence around them, which is
-    // as much as the strip can afford. Naming alone was what shipped, and it put
-    // five terms of art in one sentence on the page a stranger gives a minute;
-    // explaining alone was the drafted alternative, and it costs the page every
-    // word a recruiter would search for. Ted was asked to choose and answered
-    // "do both".
+    // verification each carry a clause saying what they are. The custom skills
+    // library and the definition of done are deliberately left unglossed, and
+    // that is the accepted price of the shorter form rather than an oversight.
     //
-    // Doing both is longer than either, and how much longer was the decision
-    // rather than a side effect. A version giving every term its own colon and
-    // its own definition was written, measured and put to him at roughly twice
-    // the shipped length: it read as a glossary and ran to seven rendered lines
-    // against its neighbours' three. **He chose this one over it on 9 Aug 2026**,
-    // with both in front of him. So inline glossing is the shape, and the two
-    // unglossed terms are the price of it — do not restore the colon-definition
-    // form, and do not re-compress this back into a bare list of names either.
+    // **Do not restore the colon-definition form**, which gave every term its
+    // own definition after a colon — he was shown it and turned it down. Do not
+    // re-compress this back into a bare list of names either.
     //
     // Nothing here introduces a specific: every gloss describes a method, which
     // is what the ceiling permits prose to develop. `MCP integration` is the one

@@ -96,37 +96,29 @@ export const siteTitle: SiteTitle = {
  * and the rule in `index.ts` is that no page writes one of those. Living beside
  * the title also means the two most-seen strings on the site are read together.
  *
- * ## Why the role is in the past tense
+ * ## What Ted settled here on 9 Aug 2026
  *
- * It read `a full-stack engineer and technical lead` from #17 until 9 Aug 2026,
- * in the present tense. Everywhere else on the site is careful about both the
- * word and the tense — the hero says "For two years I acted as technical lead",
- * the About page says "Most recently I spent two years acting technical lead",
- * and `roles.ts` carries LinkedIn's own "Acted as the technical lead" verbatim
- * — so this sentence was the one surface claiming a title Ted never held, and
- * claiming he holds it still. **Ted narrowed it himself on 9 Aug 2026**, on the
- * grounds that the description is the sentence that travels furthest and is
- * therefore the worst place for the loose version. The past tense is what stops
- * it asserting a role `roles.ts` ends in Aug 2026, and it now reads the way the
- * hero and the About page read. The change makes the claim smaller, which is
- * the only direction a ceiling correction ever goes.
+ * **The role is in the past tense and stays there.** The present tense asserted
+ * a role `roles.ts` ends in Aug 2026, on the sentence that travels furthest from
+ * the site; the past tense reads the way the hero, the About page and `roles.ts`
+ * already read.
  *
- * **The clause order is Ted's own call on 2026-08-09 too**, once the tense was
- * settled: `working remotely` is the one thing this sentence says in the
- * present, so it sits beside the noun it describes rather than trailing a past
- * clause it would then read as part of. The relative clause is further from
- * `engineer` than it would otherwise be, and that cost was put to him and
- * accepted. It is a settled shape, not an awkwardness to smooth out.
+ * **The clause order is settled too.** `working remotely` is the one thing this
+ * sentence says in the present, so it leads rather than trailing the past clause
+ * it would then be read as part of. Do not "fix" the relative clause sitting
+ * further from `engineer` than it otherwise would — that cost was put to Ted and
+ * accepted, which makes it a settled shape rather than an awkwardness to smooth
+ * out.
+ *
+ * The versions he was shown and the argument behind each call are recorded once,
+ * in `docs/verification.md`.
  *
  * ## Why it is a `Claim` now and was not before
  *
- * A plain string is what let the loose version sit here for as long as it did.
- * This sentence asserts what Ted *is*, on the surface a stranger meets first,
- * which is exactly the test `siteTitle.default` is a `Claim` for; it was
- * declared as a bare template literal only because it arrived by a move rather
- * than by an edit. `fromTed`, because Ted settled this wording himself on the
- * date above. Restoring the wider trade here now costs an explicit provenance
- * call rather than an edit nobody notices.
+ * A plain string is what let the wider version sit here for as long as it did.
+ * It is a `Claim<'ted'>` now, like `siteTitle.default` beside it, so restoring
+ * that wider trade costs an explicit provenance call rather than an edit nobody
+ * notices. Do not demote it back to a bare template literal.
  */
 export const siteDescription: Claim<'ted'> = fromTed(
   `${profile.name} is a full-stack engineer working remotely, who acted as technical lead for a plugins team.`,
