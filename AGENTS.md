@@ -29,7 +29,7 @@ Method, reasoning and cost carry no independent check, which is what makes them 
 
 A figure spelled out in words ("four percent") is still a figure and evades a metric reference entirely, and so does one typed into a component instead of the content layer.
 Reference the table instead, so a change to §10 cannot leave a figure behind.
-`check-content.mjs` part 7 enforces both halves over all of `src/` outside `src/content/`: no approved figure spelled as a word, and no approved figure written as digits unless `PINNED_FIGURES` there pins it.
+`check-content.mjs` part 7 enforces both halves over every source file parts 4 and 5 do not already read, which is all of `src/` bar the content layer's own modules: no approved figure spelled as a word, and no approved figure written as digits unless `PINNED_FIGURES` there pins it.
 `/styleguide` is the only pin, because a `.marked` and a `.tnum` specimen need real figures to demonstrate anything; Ted supplied those from analytics and ruled on 9 Aug 2026 that the values stay exactly as written.
 Read that part's header before adding a figure anywhere outside `src/content/`: the answer is almost always `<MetricProse />`, and a second pin is a decision rather than a new row.
 

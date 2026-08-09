@@ -264,9 +264,18 @@ const NUMERAL_RENDERINGS = {
  * The source part 7 reads: everything shipped that parts 4 and 5 do not already
  * cover.
  *
- * `src/content/` is excluded because it is the subject of parts 4 and 5. What is
- * left is the components, the routes, `src/lib/` and `src/styles/fonts.ts` —
+ * The content layer is excluded because it is the subject of parts 4 and 5. What
+ * is left is the components, the routes, `src/lib/` and `src/styles/fonts.ts` —
  * the surface the claim rules have never read.
+ *
+ * The exclusion is the file list those two parts actually read, `contentFiles`,
+ * rather than the `src/content/` directory, because the two are not the same
+ * set. Parts 4 and 5 read the top level of the content layer and only its `.ts`
+ * files, so excluding the directory recursively would leave a module in a
+ * subdirectory read by neither part - `src/content/case-studies/` is the shape
+ * AGENTS.md contemplates coming back, and it is exactly the gap this part exists
+ * to close. Deriving one side from the other means the boundary cannot drift:
+ * whatever parts 4 and 5 stop reading falls to this part instead of to nobody.
  *
  * A whole directory rather than a named list of files, and this is the part that
  * decides whether the check survives. The seventh part died the first time
@@ -277,7 +286,6 @@ const NUMERAL_RENDERINGS = {
  * than beside it.
  */
 const RENDERED_SOURCE_ROOT = 'src'
-const RENDERED_SOURCE_EXCLUDED = [CONTENT_DIR]
 
 /**
  * Where a figure is written into a component by hand, and what it says there.
@@ -301,6 +309,14 @@ const RENDERED_SOURCE_EXCLUDED = [CONTENT_DIR]
  * `text` is matched verbatim and must appear exactly once in `file`. That is what
  * makes the pin bite in both directions: retyping a digit fails, and so does
  * deleting the line, because a pin that finds nothing is a pin nobody reviewed.
+ *
+ * Verbatim, and bounded at both ends by `FIGURE_STARTS` and `FIGURE_ENDS`. A
+ * plain substring match would read `11,000,000 · 200 · 0.3%` as still containing
+ * the pin, once, unchanged - the added digit sits outside the span the pin
+ * covers, and the numeral search below then skips the number for the same reason
+ * it skips the tail of any longer one. Two of the three pins carry a figure at an
+ * edge, so an unbounded match would leave the first and last digit of the line
+ * the only characters on the page nothing watched.
  */
 const PINNED_FIGURES = [
   {
@@ -1141,16 +1157,17 @@ for (const { token, css, constant, ts } of MIRRORED_HEX_VALUES) {
 // All four read the approved table rather than restating it, so a ninth metric
 // arrives in this check without anyone remembering to add it.
 
+// The exclusion is what parts 4 and 5 read, not where they read it from, for the
+// reason `RENDERED_SOURCE_ROOT` gives.
+const readByContentChecks = new Set(contentFiles)
+
 const renderedSourceFiles = sourceFilesUnder(RENDERED_SOURCE_ROOT).filter(
-  (path) =>
-    !RENDERED_SOURCE_EXCLUDED.some((excluded) =>
-      path.startsWith(`${excluded}/`),
-    ),
+  (path) => !readByContentChecks.has(path),
 )
 
 check(
   renderedSourceFiles.length > 0,
-  `${renderedSourceFiles.length} source files outside ${CONTENT_DIR} are read for figures`,
+  `${renderedSourceFiles.length} source files parts 4 and 5 do not read are read for figures`,
 )
 
 // Blanked rather than stripped, so an offset here is an offset in the real file.
@@ -1289,6 +1306,23 @@ for (const [figure, word] of spelled) {
   for (const path of offenders) console.log(`      written in: ${path}`)
 }
 
+/**
+ * Where a written figure begins and ends, shared by the pin and the search below
+ * so the two cannot come to disagree about it.
+ *
+ * `FIGURE_STARTS` refuses a match glued to the tail of a longer number, which is
+ * what keeps `1,000,000` from being found inside `11,000,000`. `FIGURE_ENDS`
+ * refuses one glued to a longer number's head, and this is the half worth
+ * spelling out: excluding `.` and `,` outright would also exclude the end of a
+ * sentence, so `Render errors fell to 0.3%.` would go unnoticed while
+ * `Render errors fell to 0.3%` failed. They are excluded only in front of a
+ * digit, which is the only position where they extend the number rather than
+ * punctuate the line. `%` stays excluded unconditionally, because `2.07%` asserts
+ * something `2.07` does not.
+ */
+const FIGURE_STARTS = '(?<![A-Za-z0-9.,])'
+const FIGURE_ENDS = '(?![A-Za-z0-9%]|[.,][0-9])'
+
 // Each pin resolved to the span it covers, so the search below can ask whether a
 // match falls inside one. Exactly once: twice is two occurrences of which only
 // one was reviewed, and never is a pin guarding a line somebody deleted.
@@ -1302,9 +1336,11 @@ for (const pin of PINNED_FIGURES) {
   )
   if (source === undefined) continue
 
-  const occurrences = [
-    ...source.matchAll(new RegExp(escapeRegExp(pin.text), 'g')),
-  ]
+  const pattern = new RegExp(
+    `${FIGURE_STARTS}${escapeRegExp(pin.text)}${FIGURE_ENDS}`,
+    'g',
+  )
+  const occurrences = [...source.matchAll(pattern)]
   check(
     occurrences.length === 1,
     `${pin.file} writes the pinned ${show(pin.text)} exactly once`,
@@ -1334,7 +1370,7 @@ for (const pin of PINNED_FIGURES) {
 for (const [figure, renderings] of rendered) {
   for (const rendering of renderings) {
     const pattern = new RegExp(
-      `(?<![A-Za-z0-9.,])${escapeRegExp(rendering)}(?![A-Za-z0-9.,%])`,
+      `${FIGURE_STARTS}${escapeRegExp(rendering)}${FIGURE_ENDS}`,
       'g',
     )
     const loose = [...renderedSource].flatMap(([path, source]) => {

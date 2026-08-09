@@ -244,8 +244,23 @@ The three styleguide strings are pinned verbatim in `PINNED_FIGURES`, on the sha
 Widening the directory rather than naming files is what stops the same removal twice: a directory of one feature empties when the feature goes, and `src/` does not.
 A component added tomorrow arrives inside the check rather than beside it.
 
+Two guards decide where a written figure begins and ends, and the pin and the numeral search share them so the two cannot come to disagree about it.
+A figure is not found when a digit runs into it from the left, which is what keeps `1,000,000` from being read inside `11,000,000`.
+It is not found when a digit runs into it from the right either, but a period or a comma with nothing but prose after it ends a sentence rather than the number, so those no longer hide a figure from the search.
+The pin is matched under the same two guards rather than as a bare substring, and that is what makes "character for character" true of it.
+Without them, a digit added at either end of a pinned line left the pinned string still present and still there exactly once, and the search then skipped the longer number for the same reason it skips the tail of any other.
+
+The content layer is excluded from this part by the list of files parts 4 and 5 actually read, not by its directory name.
+Those two read the top level of `src/content/` and only its `.ts` files, so excluding the directory recursively would have left a module in a subdirectory read by neither part.
+`src/content/case-studies/` is the shape AGENTS.md contemplates coming back, which would have landed a returning study in exactly the gap this part exists to close.
+
 Verified by breaking it seven ways, each of which failed loudly and named the file and line:
 editing a digit inside a pin, deleting a pinned line, editing only the `200` that no search looks for, typing an approved figure into `Footer.tsx`, spelling one out there, emptying a spelling row, and adding a rendering row for a figure §10 does not approve.
+
+Five more cases were added after a review found the two boundary holes, and all five now fail as they should.
+`11,000,000 · 200 · 0.3%` and `2.07 → 3.085` fail the pin's exactly-once check instead of passing it, and `Render errors fell to 0.3%.`, `Exports rose 20%,` and `shipped in 48 hours.` typed into `Footer.tsx` are found instead of being read as punctuation and let through.
+The two false positives the guards exist to prevent were checked in the same round and stay silent: `2.078` is not the approved `2.07`, and `1,000,0000` is not `1,000,000`.
+A `.ts` module dropped into `src/content/case-studies/` is now read by this part and its figure caught, where before the narrower exclusion left it read by nobody.
 
 **The rendered page is unchanged.**
 `/styleguide` was built before and after; the prerendered HTML is identical once the per-build id and the content-hashed asset URLs are normalized, RSC payload included.
