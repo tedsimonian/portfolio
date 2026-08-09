@@ -186,7 +186,8 @@ Nothing is commented out or held behind a flag.
 
 Three things went with them that only existed to serve them.
 The MDX toolchain, since the four bodies were the only `.mdx` in the repository: `@next/mdx`, `@mdx-js/loader`, `@mdx-js/react`, `remark-gfm` and `@types/mdx` are removed and `next.config.mjs` is now empty of configuration.
-`@tailwindcss/typography` and the `.prose` block that configured it, since nothing else on the site used a `prose` class.
+`@tailwindcss/typography` and the `.prose` block that configured it, since the four bodies were the only long-form surface it dressed.
+The `/styleguide` specimen panel that demonstrated `.prose` went with it, which is what leaves no `prose` class anywhere in the tree.
 And `check-content.mjs` part 7 with its `SPELLED_FIGURES` table, which held the bodies to the five-part shape, to §10 and to never spelling an approved figure as a word.
 Part 11's assertion that the card list derives the studies went for the same reason.
 No check was loosened to let the deletion through; each was removed together with the thing it was checking, and the header doc block records the numbering gap rather than closing it.

@@ -222,6 +222,11 @@ alongside and the résumé download in the same block. No form, no scheduling li
 Next **16.2** · React **19.2** · Tailwind **4.3** (CSS-first `@theme`) · motion **12**
 · next-themes **0.4** · MDX 3 for case studies.
 
+> **AMENDED 8 Aug 2026.** MDX is no longer part of this stack.
+> The four case-study bodies were the only `.mdx` files in the repository, so when Ted removed the studies the whole toolchain went with them: `@next/mdx` and its wrapper in `next.config.mjs`, `@mdx-js/loader`, `@mdx-js/react`, `remark-gfm` and `@types/mdx`.
+> Everything else on this line still ships.
+> See §9's amendment, and `next.config.mjs`'s own doc block for what putting a `.mdx` file back would cost.
+
 **Deliberately held back:** TypeScript **5.9** and ESLint **9** — the plugin ecosystem
 around TS 7 (native compiler rewrite) and ESLint 10 is not settled, and this site
 gains nothing from being on the frontier there.
