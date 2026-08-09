@@ -4,7 +4,7 @@
  * The content layer's whole value is that it is a faithful decode of
  * `.wayfinder/assets/linkedin-experience.md` and stays inside
  * `design-decisions.md` §10's claim ceiling. Types enforce as much of that as
- * types can — see the doc block in `src/content/claims.ts` — but twelve things
+ * types can — see the doc block in `src/content/claims.ts` — but eleven things
  * are beyond them, and this is where those are checked:
  *
  * 1. that every `fromLinkedIn()` string really is verbatim in the source file,
@@ -21,10 +21,6 @@
  * 6. that the two numbers `src/lib/hex.ts` reads off `styles/tailwind.css` §5
  *    still say what §5 says, since a value restated in a second language is
  *    free to drift the moment the first one moves;
- * 7. that every case-study body under `src/content/case-studies/` runs the
- *    five-part shape in order, stays inside §10, and never spells an approved
- *    figure as a word — MDX is the one surface TypeScript never checks, it is
- *    where the writing goes, and `<Metric />` guards the numerals only;
  * 8. that the hero eyebrow and the site title still join with the same
  *    character, since the lookalikes for U+00B7 are invisible in a diff and
  *    some of them are missing from fonts that have the real one;
@@ -40,13 +36,28 @@
  *    says, since that source has no vault behind it and a pin is the strongest
  *    honest substitute.
  *
- * A further part held the Wildermarch board capture to the shape of the game's
- * own spectator redaction. It went with `/play` on 2026-08-04, along with the
+ * Two further parts have gone, and the numbering above still counts around both
+ * of them rather than closing up. Renumbering would rewrite every
+ * cross-reference in this file to relocate code that is no longer here, and the
+ * gap is the more honest record: it says a check was removed with its subject.
+ *
+ * One held the Wildermarch board capture to the shape of the game's own
+ * spectator redaction. It went with `/play` on 2026-08-04, along with the
  * artifact it guarded: no board is committed here any more, so there is nothing
  * left for it to be right about. It sat between the eighth and the ninth, which
  * is why the motion check is numbered one lower than it was written as. Anything
  * that puts a game board back on this site brings that check back with it — the
  * recipe is in the history of `src/content/wildermarch-board.ts`.
+ *
+ * The seventh held every case-study body under `src/content/case-studies/` to
+ * the five-part shape, to §10, and to never spelling an approved figure as a
+ * word. MDX was the one surface TypeScript never checked and it was where the
+ * writing went, so it needed watching from out here. Ted removed the studies on
+ * 8 Aug 2026 and the bodies, the module and the route went with them, which
+ * leaves no MDX in the repository and nothing for that part to read. It took
+ * `SPELLED_FIGURES` with it: that table existed because `<Metric />` closed the
+ * numerals and nothing closed the words, and `<Metric />` had exactly one
+ * surface. Writing long-form prose here again brings all of it back.
  *
  * The sixth, the ninth, the tenth and the eleventh are not the content layer.
  * They sit here because they are the same kind of claim — a fact split across two
@@ -130,61 +141,6 @@ const EXCLUDED_TERMS = {
   moduleAndLineCounts: ['89 modules', '23,655'],
   insertDirection: ['insert direction'],
 }
-
-/**
- * What an approved figure carries when no English word spells it.
- *
- * The counterpart to `NOT_SEARCHABLE` above, and named for the same reason: a
- * figure nobody could write out in words is a decision, and it must not look
- * like a row somebody forgot to fill in. `1M+` and `~0.3%` are here honestly —
- * "one million" and "nought point three percent" are not sentences anyone
- * writes — and part 7 rejects an empty string in their place.
- */
-const NOT_SPELLABLE = Symbol('no word spells this figure')
-
-/**
- * How each approved figure would read if a sentence spelled it out, keyed by the
- * exact string `claims.ts` approves.
- *
- * `<Metric />` closes the numerals and nothing closed the words. Five sentences
- * of the plugin-ecosystem study said "ten" where the table approves `10+`, which
- * is not a maintenance smell: `10+` is a floor and "ten" is an exact count, so
- * the word was a narrower claim about Ted's record than LinkedIn supports. The
- * rule was already written down in `AGENTS.md` and the prose broke it anyway,
- * which is the argument for checking it rather than restating it.
- *
- * Two things about the shape. The unit travels with the number, because a bare
- * "four" is a plurality and "four percent" is a claim. The study says "four
- * different ways" in the same paragraph as the sentence this part was written
- * for, and that one is not about the render error rate. The whole table is keyed
- * by value rather than by metric id, so two metrics quoting one figure share a
- * row and the coverage check below can hold every quoted value to having one.
- */
-const SPELLED_FIGURES = {
-  '10+': 'ten',
-  '200+': 'two hundred',
-  '1M+': NOT_SPELLABLE,
-  '~4%': 'four percent',
-  '~0.3%': NOT_SPELLABLE,
-  2.07: NOT_SPELLABLE,
-  '~3.08': NOT_SPELLABLE,
-  '+48%': 'forty-eight percent',
-  '+20%': 'twenty percent',
-  '48 hours': 'forty-eight hours',
-  'self-diagnosing guidance': NOT_SPELLABLE,
-}
-
-/**
- * The words that turn a number word into a different number.
- *
- * "Ten thousand" spells 10,000, so it is not the approved `10+` written out and
- * part 7 has no business failing it. This is a fact about English rather than an
- * exemption carved for one sentence, which matters: the Wildermarch study's
- * "Ten thousand bot games" is the line that would otherwise trip, Ted was asked
- * about it directly on 2026-08-04 and kept it, and a rule contorted around a
- * single sentence would have been the wrong answer to that.
- */
-const MULTIPLIER_WORDS = ['hundred', 'thousand', 'million', 'billion']
 
 /**
  * A dated range as the vault writes one — `Nov 2024 – Present`, en dash.
@@ -294,7 +250,7 @@ const LIVE_SITE_CLAIMS = [
  */
 const ROLE_FIELDS = {
   kind: 'the union tag, not text',
-  id: 'a closed union, and cross-referenced from case-studies.ts',
+  id: 'a closed union, not text',
   title: { vault: 'title' },
   organization: { vault: 'subject' },
   employmentType: { vault: 'employmentType' },
@@ -862,9 +818,15 @@ for (const [, terms] of searched) {
   }
 }
 
-const metricCount = (
-  read(join(CONTENT_DIR, 'claims.ts')).match(/^ {2}\w+: \{$/gm) ?? []
-).length
+// Counted off the imported table rather than by matching two-space-indented
+// keys in the source, which is what this did until 8 Aug 2026: that pattern
+// counted the keys of *any* top-level object in `claims.ts` and got the right
+// answer only because `APPROVED_METRICS` happened to be the only one shaped like
+// that. The count is not the reason a figure stays inside §10 — the closed table
+// and its `Claim` types are — so what this asserts is narrow and worth stating
+// plainly: §10 approves eight metrics, and an eighth going away is as much a
+// decision as a ninth arriving.
+const metricCount = Object.keys(APPROVED_METRICS).length
 check(
   metricCount === APPROVED_METRIC_COUNT,
   `${metricCount} metrics encoded, §10 approves ${APPROVED_METRIC_COUNT}`,
@@ -926,164 +888,6 @@ for (const { token, css, constant, ts } of MIRRORED_HEX_VALUES) {
     stylesheetValue === moduleValue,
     `${token} is ${stylesheetValue}rem in ${STYLESHEET}, ${constant} is ${moduleValue} in ${HEX_MODULE}`,
   )
-}
-
-/* -- 7. the case-study bodies --------------------------------------------- */
-
-// MDX is the one surface in the repository TypeScript never checks, and it is
-// where the writing goes. Three things are worth holding it to from out here.
-//
-// The five-part shape first. `reference-notes.md` gives a case study an order —
-// context, the constraint, what was decided, what it cost, what it returned —
-// and that order is the argument the study makes, so a body that skips a
-// movement or reorders two of them is not a formatting slip. The template
-// prints the headings, so it cannot be wrong about their wording; what it
-// cannot see is whether a body used all five, once each, in order.
-//
-// Then the ceiling. §10 governs prose wherever prose lives, and part 4 above
-// only ever looked at `src/content/*.ts` because that is where prose lived when
-// it was written. A 1,500-word body is a far easier place to lose track of what
-// is quotable than a one-line dek.
-//
-// Then the figures, which is the ceiling again from the other side. `<Metric />`
-// makes a numeral impossible to write by hand and does nothing at all about the
-// same quantity written as a word, so a body can assert a figure the table never
-// approved without touching the component that exists to stop exactly that.
-// `SPELLED_FIGURES` above carries how each approved figure would read spelled
-// out, and the argument for the shape of that table.
-//
-// All three are read out of the sources rather than restated here: the slugs and
-// the movement ids come from `case-studies.ts` and the figures from `claims.ts`,
-// so a fifth study, a sixth movement or a ninth metric arrives in this check
-// without anyone remembering to add it.
-
-const BODY_DIR = join(CONTENT_DIR, 'case-studies')
-const caseStudySource = read(join(CONTENT_DIR, 'case-studies.ts'))
-
-function idsIn(declaration, source) {
-  const block = source.match(
-    new RegExp(`const ${declaration} = \\[([\\s\\S]*?)\\n\\] as const`),
-  )
-  return block
-    ? [...block[1].matchAll(/id: '([a-z-]+)'/g)].map(([, id]) => id)
-    : []
-}
-
-const movementIds = idsIn('caseStudyMovements', caseStudySource)
-const slugs = [...caseStudySource.matchAll(/^ {4}slug: '([a-z-]+)',$/gm)].map(
-  ([, slug]) => slug,
-)
-
-check(
-  movementIds.length > 0,
-  `${movementIds.length} movements read from the shape`,
-)
-check(slugs.length > 0, `${slugs.length} case-study slugs read from the index`)
-
-const bodyFiles = readdirSync(BODY_DIR).filter((name) => name.endsWith('.mdx'))
-
-check(
-  bodyFiles.length === slugs.length &&
-    slugs.every((slug) => bodyFiles.includes(`${slug}.mdx`)),
-  `every slug has a body in ${BODY_DIR}`,
-)
-for (const slug of slugs.filter((slug) => !bodyFiles.includes(`${slug}.mdx`))) {
-  console.log(`      no body for: ${slug}`)
-}
-for (const name of bodyFiles.filter(
-  (name) => !slugs.includes(name.replace(/\.mdx$/, '')),
-)) {
-  console.log(`      body for no such study: ${name}`)
-}
-
-const expectedShape = movementIds.join(' → ')
-
-// The same three ways part 4's two lists drift, on the two lists here: a ninth
-// metric approved with no spelling written down for it, a spelling left behind
-// by a figure that was reworded or dropped, and a spelling emptied to shut up a
-// false positive. `NOT_SPELLABLE` is the one way out and it has to be said.
-const quotedFigures = [
-  ...new Set(
-    Object.values(APPROVED_METRICS).flatMap((metric) =>
-      Object.values(metric.quote),
-    ),
-  ),
-]
-const spellings = Object.entries(SPELLED_FIGURES)
-
-const unspelled = quotedFigures.filter(
-  (figure) => !Object.hasOwn(SPELLED_FIGURES, figure),
-)
-const orphanedSpellings = spellings
-  .filter(([figure]) => !quotedFigures.includes(figure))
-  .map(([figure]) => figure)
-const emptiedSpellings = spellings
-  .filter(([, word]) => word !== NOT_SPELLABLE && word.trim().length === 0)
-  .map(([figure]) => figure)
-
-const spelled = spellings.filter(
-  ([, word]) => word !== NOT_SPELLABLE && word.trim().length > 0,
-)
-const unspellable = spellings.filter(([, word]) => word === NOT_SPELLABLE)
-
-check(
-  unspelled.length === 0 &&
-    orphanedSpellings.length === 0 &&
-    emptiedSpellings.length === 0,
-  `${spelled.length} of §10's ${quotedFigures.length} approved figures have a spelling the bodies are held to, ${unspellable.length} have no word that spells them`,
-)
-for (const figure of unspelled) {
-  console.log(`      no spelling written down here: ${figure}`)
-}
-for (const figure of orphanedSpellings) {
-  console.log(`      no such approved figure: ${figure}`)
-}
-for (const figure of emptiedSpellings) {
-  console.log(`      spelling emptied: ${figure}`)
-}
-
-// A number word followed by a multiplier is a different number, so the lookahead
-// is part of what the word *is* rather than an exemption bolted onto the search.
-const MULTIPLIED = `(?!\\s+(?:${MULTIPLIER_WORDS.join('|')}))`
-
-for (const name of bodyFiles) {
-  const body = read(join(BODY_DIR, name))
-  const declared = [...body.matchAll(/<Movement of="([a-z]+)"/g)].map(
-    ([, id]) => id,
-  )
-  check(declared.join(' → ') === expectedShape, `${name} runs ${expectedShape}`)
-  if (declared.join(' → ') !== expectedShape) {
-    console.log(`      it runs: ${declared.join(' → ') || '(no movements)'}`)
-  }
-
-  for (const [, terms] of searched) {
-    for (const term of terms) {
-      const pattern = new RegExp(
-        `(?<![A-Za-z0-9])${escapeRegExp(term)}(?![A-Za-z0-9])`,
-        'i',
-      )
-      check(!pattern.test(body), `${name} has no out-of-ceiling term "${term}"`)
-    }
-  }
-
-  // Outside a `<Metric />`, which is the whole point: inside one the figure is a
-  // reference the table resolves, and the tags come out first so the search can
-  // say plainly that what is left is prose nobody is holding to anything.
-  const prose = body.replace(/<Metric\b[^>]*\/>/g, '')
-
-  for (const [figure, word] of spelled) {
-    const pattern = new RegExp(
-      `(?<![A-Za-z0-9])${escapeRegExp(word)}(?![A-Za-z0-9])${MULTIPLIED}`,
-      'i',
-    )
-    const spelling = prose.match(pattern)
-    check(!spelling, `${name} does not spell out the approved ${figure}`)
-    if (spelling) {
-      console.log(
-        `      "${spelling[0]}" is written where ${figure} is what §10 approves`,
-      )
-    }
-  }
 }
 
 /* -- 8. the two separators are the same character ------------------------- */
@@ -1305,13 +1109,16 @@ for (const token of unmirrored) {
 // held together.
 //
 // Both directions are checked. A route on disk must be in the sitemap or in the
-// exclusion list below, and every static path the sitemap lists must be a route
-// that exists, since a URL offered to a crawler that answers 404 is worse than
-// no URL at all.
+// exclusion list below, and every path the sitemap lists must be a route that
+// exists, since a URL offered to a crawler that answers 404 is worse than no URL
+// at all.
 //
-// The case studies are not listed on either side. `sitemap.ts` maps them off
-// `caseStudies`, which is the point, so what is checked there is that it still
-// does rather than which four came out.
+// This was a three-way comparison until 8 Aug 2026: `/work/[slug]` was a
+// dynamic route, `sitemap.ts` derived its four URLs off `caseStudies` rather
+// than listing them, and this part expanded the one against the other. Ted
+// removed the studies, so `/og/[card]` is the only dynamic route left and it is
+// excluded below, which makes every path in the sitemap a literal that either
+// matches a directory or does not.
 
 const APP_DIR = 'src/app'
 const SITEMAP_MODULE = join(APP_DIR, 'sitemap.ts')
@@ -1329,9 +1136,6 @@ const SITEMAP_EXCLUSIONS = {
   '/og/[card]': 'the sharing cards are captured from it, noindex',
 }
 
-/** The one dynamic route, and what it expands to. A second one is a decision. */
-const DYNAMIC_ROUTE = '/work/[slug]'
-
 /** Every route with a page, as the URL a reader would type. */
 function routesOnDisk() {
   return readdirSync(APP_DIR, { recursive: true, withFileTypes: true })
@@ -1346,49 +1150,22 @@ function routesOnDisk() {
     })
 }
 
-const caseStudySlugs = [
-  ...read(join(CONTENT_DIR, 'case-studies.ts')).matchAll(
-    /^\s*slug: '(.+)',$/gm,
-  ),
-].map(([, slug]) => slug)
+const pathsBlock =
+  read(SITEMAP_MODULE).match(/const PATHS = \[([\s\S]*?)\] as const/)?.[1] ?? ''
 
-check(
-  caseStudySlugs.length > 0,
-  `${caseStudySlugs.length} case-study slugs read off the content layer`,
-)
-
-const sitemapModule = read(SITEMAP_MODULE)
-
-const staticPathsBlock =
-  sitemapModule.match(/const STATIC_PATHS = \[([\s\S]*?)\] as const/)?.[1] ?? ''
-
-const sitemapPaths = [...staticPathsBlock.matchAll(/'(.+?)'/g)].map(
+const sitemapPaths = [...pathsBlock.matchAll(/'(.+?)'/g)].map(
   ([, path]) => path,
 )
 
 check(
   sitemapPaths.length > 0,
-  `${sitemapPaths.length} static paths read out of ${SITEMAP_MODULE}`,
+  `${sitemapPaths.length} paths read out of ${SITEMAP_MODULE}`,
 )
 
-check(
-  /caseStudies\.map\(\(study\) => caseStudyHref\(study\.slug\)\)/.test(
-    sitemapModule,
-  ),
-  'the sitemap derives the case studies rather than listing them',
-)
-
-const expected = routesOnDisk().flatMap((route) =>
-  route === DYNAMIC_ROUTE
-    ? caseStudySlugs.map((slug) => `/work/${slug}`)
-    : [route],
-)
+const expected = routesOnDisk()
 
 const unlistedRoutes = expected.filter(
-  (route) =>
-    !sitemapPaths.includes(route) &&
-    !(route in SITEMAP_EXCLUSIONS) &&
-    !caseStudySlugs.some((slug) => route === `/work/${slug}`),
+  (route) => !sitemapPaths.includes(route) && !(route in SITEMAP_EXCLUSIONS),
 )
 check(
   unlistedRoutes.length === 0,
@@ -1399,7 +1176,7 @@ for (const route of unlistedRoutes) console.log(`      unlisted: ${route}`)
 const unreachable = sitemapPaths.filter((path) => !expected.includes(path))
 check(
   unreachable.length === 0,
-  'every static path in the sitemap is a route that exists',
+  'every path in the sitemap is a route that exists',
 )
 for (const path of unreachable) console.log(`      no such route: ${path}`)
 
@@ -1444,7 +1221,6 @@ for (const path of staleExclusions) console.log(`      gone: ${path}`)
 
 const OG_DIR = 'public/og'
 const OG_MANIFEST = join(OG_DIR, 'cards.json')
-const CARD_MODULE = 'src/lib/og-cards.ts'
 
 /**
  * The same four files `scripts/capture-og.mjs` digests. Restated here rather
@@ -1501,12 +1277,14 @@ for (const file of orphans) console.log(`      orphan: ${file}`)
 
 // The haystack a card's words have to still be found in.
 //
-// Two sources, because a card draws on both. The content layer is where the
-// copy lives; the vault is where the one derived string on a card comes from,
-// since a case study's eyebrow carries `Nov 2024 – Aug 2026` and the vault
-// records exactly that as what the site renders for the entry. Neither is this
-// codebase asserting something about itself: both are the files a reviewer
-// reads.
+// The content layer, which is where every word on a card lives. It was the
+// content layer and the vault together until 8 Aug 2026: a case study's eyebrow
+// carried `Nov 2024 – Aug 2026`, which is a derived string the vault records and
+// `src/content` does not spell out. The studies are gone and so is the only card
+// field that came from anywhere but the copy modules, so the vault half went
+// with it rather than sitting there widening the haystack for nothing. Neither
+// half was ever this codebase asserting something about itself: both are files a
+// reviewer reads.
 //
 // `${profile.name}` is resolved first, from `profile.ts` rather than typed out
 // here, because several descriptions interpolate it and the shipped string is
@@ -1517,7 +1295,7 @@ const profileName = read(join(CONTENT_DIR, 'profile.ts')).match(
   /name: '(.+?)'/,
 )?.[1]
 
-const cardHaystack = `${contentData}\n${vaultSource}`.replaceAll(
+const cardHaystack = contentData.replaceAll(
   NAME_INTERPOLATION,
   profileName ?? NAME_INTERPOLATION,
 )
@@ -1561,11 +1339,6 @@ check(
 check(
   DESIGN_INPUTS.every((file) => read('scripts/capture-og.mjs').includes(file)),
   `the capture script digests the same ${DESIGN_INPUTS.length} design inputs`,
-)
-
-check(
-  read(CARD_MODULE).includes('caseStudies.map'),
-  'the card list derives the case studies rather than listing them',
 )
 
 /* -- 12. the live-site claims are still what they were pinned as ---------- */
@@ -1670,6 +1443,4 @@ if (failures.length > 0) {
   console.error(`${failures.length} check(s) failed.`)
   process.exit(1)
 }
-console.log(
-  `${contentFiles.length} modules and ${bodyFiles.length} bodies checked, all clear.`,
-)
+console.log(`${contentFiles.length} modules checked, all clear.`)

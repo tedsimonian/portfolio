@@ -2,48 +2,57 @@
 
 The record for [Verify the whole site](https://github.com/tedsimonian/portfolio/issues/18), the last ticket on the rebuild map.
 
-Run on 2026-08-04 against `6d8af72` and against the live site at <https://tedsimonian.dev>, which was byte-for-byte the same build.
+First run on 2026-08-04 against `6d8af72` and against the live site at <https://tedsimonian.dev>, which was byte-for-byte the same build.
+Re-run on 2026-08-08 against the case-study removal, locally only.
 Local checks ran on the production build served by `next start`, not the dev server, so what was inspected is what deploys.
 
 Re-run this file's checks after any change that touches copy, routing, dependencies or the motion tokens.
 
 ## Gates
 
-| Gate                | Result                                           |
-| ------------------- | ------------------------------------------------ |
-| `pnpm audit`        | **0 vulnerabilities** across 595 dependencies    |
-| `pnpm build`        | clean, 25 static pages                           |
-| `pnpm typecheck`    | clean                                            |
-| `pnpm lint`         | clean                                            |
-| `pnpm format:check` | clean                                            |
-| `pnpm test`         | 13 modules and 4 bodies checked, 3 icons matched |
-| `fallow audit`      | no issues                                        |
+Re-run repo-wide on 2026-08-08, after the case studies were removed.
 
-The rebuild opened at 22 vulnerabilities, one critical and ten high, and ends at zero.
+| Gate                | Result                                  |
+| ------------------- | --------------------------------------- |
+| `pnpm build`        | clean, 17 static pages                  |
+| `pnpm typecheck`    | clean                                   |
+| `pnpm lint`         | clean                                   |
+| `pnpm format:check` | clean                                   |
+| `pnpm test`         | 12 modules checked, 3 icons matched     |
+| `fallow audit`      | no introduced findings                  |
+| `pnpm audit`        | **0 vulnerabilities**, as of 2026-08-04 |
+
+The rebuild opened at 22 vulnerabilities, one critical and ten high, and ended at zero on the first run.
 `puppeteer-core@25.5.0`, added hours earlier for the sharing-card capture, introduced none.
+The 2026-08-08 change only removed dependencies, so the vulnerability count cannot have risen and `pnpm audit` was not re-run.
+
+`pnpm test` reports fewer subjects than the first run because it has fewer to check: the four MDX bodies are gone with the studies, and so is the part that read them.
 
 **No Pixi anywhere.**
 No game engine appears in `package.json`, in `pnpm-lock.yaml`, in `node_modules` or as a script tag on any live route.
-The string `PixiJS` survives only as prose, in Wildermarch's stack list and one sentence of its case study.
+The string `PixiJS` survives only as prose, in Wildermarch's stack list on `/builds`.
 
 ## Every route, three ways
 
-Eight routes, each in light parchment, dark ink, and at 320px.
-No route overflows horizontally at any width: `documentElement.scrollWidth` equals the viewport on all 24 combinations.
+Four routes, each in light parchment, dark ink, and at 320px.
+No route overflows horizontally at any width: `documentElement.scrollWidth` equals the viewport on all 12 combinations, in both themes.
 
-| Route                                      | Light | Dark | 320px | Page height, desktop / 320px |
-| ------------------------------------------ | ----- | ---- | ----- | ---------------------------- |
-| `/`                                        | ok    | ok   | ok    | 2767 / 4402                  |
-| `/work`                                    | ok    | ok   | ok    | 3885 / 6117                  |
-| `/builds`                                  | ok    | ok   | ok    | 3097 / 4619                  |
-| `/about`                                   | ok    | ok   | ok    | 1764 / 3494                  |
-| `/work/owning-the-plugin-ecosystem`        | ok    | ok   | ok    | 5114 / 9063                  |
-| `/work/after-effects-render-crisis`        | ok    | ok   | ok    | 4046 / 6665                  |
-| `/work/agentic-development-infrastructure` | ok    | ok   | ok    | 4398 / 7403                  |
-| `/work/wildermarch`                        | ok    | ok   | ok    | 4071 / 6779                  |
+| Route     | Light | Dark | 320px | Page height, 1440x900 / 320px |
+| --------- | ----- | ---- | ----- | ----------------------------- |
+| `/`       | ok    | ok   | ok    | 2254 / 3211                   |
+| `/work`   | ok    | ok   | ok    | 3185 / 5043                   |
+| `/builds` | ok    | ok   | ok    | 3027 / 4549                   |
+| `/about`  | ok    | ok   | ok    | 1764 / 3494                   |
 
-`/styleguide` and `/og/[card]` are internal and out of the eight on purpose.
-Both carry `noindex, nofollow` and neither is in the sitemap, which the live site confirms.
+The four `/work/[slug]` rows are gone with the route.
+`/work/wildermarch` and its three siblings answer 404 through the site's own not-found page, which carries the header, the footer and a link home.
+Nothing on the site links to them, and the sitemap no longer offers them: it is four URLs, and the four are the rows above.
+
+`/styleguide` and `/og/[card]` are internal and out of the four on purpose.
+Both carry `noindex, nofollow` and neither is in the sitemap.
+
+`/` and `/work` are shorter than they were, which is the whole visible effect of the change: `/` lost the featured strip under the timeline, and `/work` lost the study index above the career section.
+`/builds` and `/about` are unchanged in height; `/builds` lost one link on each of two cards.
 
 No console errors on any route.
 No broken images, no image without an `alt`, no link without an accessible name, one `h1` per page, `lang="en"` throughout.
@@ -51,7 +60,8 @@ No broken images, no image without an `alt`, no link without an accessible name,
 ### Long-form legibility
 
 The light parchment mode is the tighter of the two, and it clears WCAG AA everywhere.
-Measured on the longest page, `/work/owning-the-plugin-ecosystem`, across every distinct colour, size and weight combination on it:
+Measured on the longest page, across every distinct colour, size and weight combination on it.
+That page was `/work/owning-the-plugin-ecosystem` on the first run and is `/work` now; the numbers are identical because they are the same tokens at the same sizes, and no colour token was touched.
 
 |                                               | Light   | Dark    |
 | --------------------------------------------- | ------- | ------- |
@@ -64,9 +74,10 @@ Nothing on the page is below it.
 
 ## The 60-second test
 
-The landing page paints in about a quarter of a second: TTFB 138ms, DOMContentLoaded 192ms, first contentful paint 264ms.
+The landing page paints in about a quarter of a second: TTFB 138ms, DOMContentLoaded 192ms, first contentful paint 264ms, measured 2026-08-04.
 
 The first concrete figure a reader reaches is `10+`, in the impact strip.
+Re-measured on 2026-08-08 and unchanged to the pixel at all four viewports: everything the case studies took out of this page was below the strip, so nothing above it moved.
 
 | Viewport | First figure at | Screens down | Where the board sits   |
 | -------- | --------------- | ------------ | ---------------------- |
@@ -91,22 +102,28 @@ It degrades to something designed rather than to nothing.
 All 15 animated elements settle at opacity 1 with no residual displacement, so nothing is left invisible or half-moved.
 The board renders complete: six tiles, all labels legible, the portrait glow frozen at the 0.55 midpoint the registered property was given for exactly this reason.
 
+**Not re-run on 2026-08-08**, and here is the argument for why that is safe rather than skipped.
+The removal touched no motion token, `pnpm check:content` part 9 still holds the stylesheet and `src/lib/motion.ts` equal in both directions including the degrade, and the animated elements were counted again: still exactly 15, all on `/`, running the same four keyframes.
+The other three routes animate nothing and never did.
+
 ## Keyboard
 
-All eight routes traversed with real Tab presses.
-**Every stop on every route shows a 2px focus outline.** Nothing is skipped and nothing unreachable is reachable.
+All four routes traversed with real Tab presses, on 2026-08-04 and again on 2026-08-08.
+**Every stop on every route shows a focus outline.** Nothing is skipped and nothing unreachable is reachable.
 
-The landing page is 21 stops: header, then the board, then the two section links, the four featured cards, and the footer.
+The landing page is 16 stops: header, then the board, then the one section link, then the footer.
 The board is traversed clockwise from the top, matching how it is drawn: Work, Builds, GitHub, About, Resume, Contact.
 A focused tile carries four redundant indicators: the outline, a 2px offset, a 6px lift, and the hexagon stroke turning brand magenta.
 
-| Route           | Stops |
-| --------------- | ----- |
-| `/`             | 21    |
-| `/work`         | 13    |
-| `/builds`       | 17    |
-| `/about`        | 14    |
-| each case study | 10    |
+| Route     | Stops | Was | What changed                                            |
+| --------- | ----- | --- | ------------------------------------------------------- |
+| `/`       | 16    | 21  | four featured cards, and the strip's "see all" link     |
+| `/work`   | 9     | 13  | the four case-study rows                                |
+| `/builds` | 15    | 17  | the case-study link on the Wildermarch and plugin cards |
+| `/about`  | 14    | 14  | nothing                                                 |
+
+Every removed stop is a link to a page that no longer exists, and no stop was added anywhere.
+The `each case study | 10` row is gone with the route it counted.
 
 On `/about` the tab order reaches the inline Wildermarch link before the Elsewhere rail, because the prose column precedes the sidebar in the DOM.
 That is the correct reading order for the page and is left alone.
@@ -163,11 +180,27 @@ The README's script table had drifted from `package.json` and is corrected.
 
 ### Since this run
 
-**The spelled-out plugin count is gone, and the hole it came through is closed.**
-`owning-the-plugin-ecosystem.mdx` wrote "ten" in five sentences where §10 approves `10+`, which is a floor rather than a count, so each one asserted something narrower than the record supports.
-Four now carry the quantity without a figure and the fifth references the metric table, and `check-content.mjs` part 7 fails any case-study body that spells an approved figure as a word outside a `<Metric />`.
-The assertion was watched to fail on a reintroduced "ten" and to pass once it was reverted.
-Every gate above was re-run repo-wide and the route was read back in a browser at reading width.
+**The case studies are gone, on Ted's instruction of 8 Aug 2026.**
+All four bodies, `src/content/case-studies.ts`, the `/work/[slug]` route and its template, `mdx-components.tsx` and the four sharing-card PNGs were deleted, along with every link that reached a study: the landing page's featured strip, the index above `/work`'s timeline, and the second destination on the Wildermarch and plugin-ecosystem cards on `/builds`.
+Nothing is commented out or held behind a flag.
+
+Three things went with them that only existed to serve them.
+The MDX toolchain, since the four bodies were the only `.mdx` in the repository: `@next/mdx`, `@mdx-js/loader`, `@mdx-js/react`, `remark-gfm` and `@types/mdx` are removed and `next.config.mjs` is now empty of configuration.
+`@tailwindcss/typography` and the `.prose` block that configured it, since the four bodies were the only long-form surface it dressed.
+The `/styleguide` specimen panel that demonstrated `.prose` went with it, which is what leaves no `prose` class anywhere in the tree.
+And `check-content.mjs` part 7 with its `SPELLED_FIGURES` table, which held the bodies to the five-part shape, to §10 and to never spelling an approved figure as a word.
+Part 11's assertion that the card list derives the studies went for the same reason.
+No check was loosened to let the deletion through; each was removed together with the thing it was checking, and the header doc block records the numbering gap rather than closing it.
+
+`/work` stays and is the career section Ted asked to keep.
+`APPROVED_METRICS` keeps all eight rows although four are now unrendered, because that table is §10's approved list rather than an inventory of what the site draws.
+
+`pnpm og` was re-run, so `public/og/` and `public/og/cards.json` hold four cards rather than eight and the freshness digest matches the design in the tree.
+
+**The spelled-out plugin count is gone**, and so is the check that closed the hole it came through.
+`owning-the-plugin-ecosystem.mdx` had written "ten" in five sentences where §10 approves `10+`, which is a floor rather than a count.
+That was fixed, then part 7 was written so prose could not do it again, and both the prose and the check are now deleted with the studies.
+The rule itself still stands and is restated in `AGENTS.md`: a figure spelled as a word is still a figure, and the next long-form surface on this site brings part 7 back with it.
 
 **The Classed Up blurb now describes the product the link actually reaches, and the claims system grew a fourth source to say so honestly.**
 `www.classedup.com` was opened in a browser on 4 Aug 2026 and reads as a music theory practice and ear training app for iPad and Mac, with quizzes, note and chord trainers, a metronome, a tuner, and packages mapped to the RCM and Faber piano syllabus.
@@ -188,18 +221,15 @@ The strip's geometry is unchanged: the blurb wraps to the same two lines as Raci
 
 Nothing here is a defect, and none of it was changed unilaterally.
 
-**Twenty-one exports are exported but never imported**, in `roles.ts`, `projects.ts`, `claims.ts`, `period.ts`, `fonts.ts`, `Container.tsx` and `motion.ts`.
+**A number of exports are exported but never imported**, in `roles.ts`, `projects.ts`, `claims.ts`, `fonts.ts` and elsewhere.
 Each was traced and the finding holds, but several look like deliberate API surface rather than accidents: `src/content/index.ts` describes itself as the barrel a page imports from, so `timeline` and `projects` being exported and not yet consumed may be the design.
 Narrowing that surface is a decision about the content layer's interface, not a cleanup.
+The removal on 8 Aug 2026 introduced none of these; `fallow audit` reports no introduced findings.
 
 **The `motion` package is a production dependency that nothing imports.**
 `src/lib/motion.ts` exists to feed it and `motionFor` is never called, so the library and the seconds-and-beziers mirror are both currently unused.
-Removing the dependency would remove that module's reason to exist, which the CLAUDE.md motion contract treats as deliberate, so it is a design call.
-`remark-gfm`, `@mdx-js/loader` and `@mdx-js/react` are flagged alongside it and are false positives: the first is named as a string in `next.config.mjs` because Turbopack serialises that config, and the other two are peers of `@next/mdx`.
-
-**"Ten thousand bot games" in `wildermarch.mdx`** is a checkable specific about Ted's own project that only he can confirm.
-Ted was asked on 2026-08-04 and kept the line, on the grounds that it reads as rhetoric rather than as a measurement.
-It is settled, and part 7's spelled-figure check leaves it alone: ten thousand is not the number `10+` spells.
+Removing the dependency would remove that module's reason to exist, which the AGENTS.md motion contract treats as deliberate, so it is a design call.
+`remark-gfm`, `@mdx-js/loader` and `@mdx-js/react` were flagged alongside it as false positives and are no longer flagged at all: they were removed on 8 Aug 2026 with the MDX bodies they served.
 
 **The résumé states a current location** that the site deliberately does not: "Goyang, Gyeonggi, South Korea" and "I am based in Seoul".
 The résumé is settled and out of scope, but the linked PDF says what the pages are careful not to.

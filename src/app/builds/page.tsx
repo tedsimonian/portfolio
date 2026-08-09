@@ -39,10 +39,12 @@ import { pageMetadata } from '@/lib/site'
  * of the three into the busiest. Two fifths is the width at which all three
  * heads set on one line.
  *
- * Equity Agent is why it had to be solved rather than deferred again. It is the
- * only tier-1 project with no case study, so its two paragraphs and its pull
- * quote have no second home: a card-only page would leave the strongest writing
- * about Ted's most current public project unrendered in `projects.ts`. The pull
+ * Equity Agent is why it had to be solved rather than deferred again. It was
+ * then the only tier-1 project with no case study, so its two paragraphs and its
+ * pull quote had no second home: a card-only page would have left the strongest
+ * writing about Ted's most current public project unrendered in `projects.ts`.
+ * Every tier-1 project is in that position now, since the studies were removed
+ * on 8 Aug 2026 and this page is the only place their prose is read. The pull
  * quote leads that row because §13 and issue #12 both say the design philosophy
  * is what to lead with, and it is Ted's own wording.
  *
@@ -96,10 +98,11 @@ function FeaturedProject({ project }: { project: Project }) {
 
       <div className="lg:col-span-3">
         {project.pullQuote ? (
-          // The same left rule the case-study bodies give a blockquote, in the
-          // same `brand` — tailwind.css sets `--tw-prose-quote-borders` to it,
-          // and a second quote treatment on a site with one long-form template
-          // is a second answer to a settled question.
+          // A left rule in `brand`, which is the site's one quote treatment.
+          // It matched the case-study bodies' blockquote by construction, since
+          // the typography plugin read `brand` out of the same token; the
+          // studies went on 8 Aug 2026 and this is now the only pull quote on
+          // the site, so the rule is declared here rather than inherited.
           <blockquote className="border-l-2 border-brand pl-5 text-lead text-ink italic">
             {project.pullQuote}
           </blockquote>

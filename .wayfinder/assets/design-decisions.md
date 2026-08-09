@@ -64,6 +64,13 @@ this repo.**
 | `/about` | origin arc landing in the present |
 | Résumé tile | links straight to the PDF, no intermediate page |
 
+> **AMENDED 8 Aug 2026.** Four rows of this table no longer describe what ships, and two of them name routes that do not exist.
+> `/play` went on 4 Aug 2026 (§18's own amendment has the history).
+> The case studies went at Ted's instruction on 8 Aug 2026, taking `/work/[slug]` with them, the featured strip off `/`, and the index off `/work`.
+> Contact left `/` on 4 Aug 2026 for the footer, which puts it under every page.
+> What ships is `/`, `/work`, `/builds` and `/about`.
+> See §9's amendment.
+
 ## 8. Positioning — the one thing to be remembered
 
 **"I own whole ecosystems end to end."**
@@ -90,6 +97,13 @@ individual contributor.
 4. **Wildermarch** — solo ownership, domain model through to deploy.
 
 Equity Agent is **not** a case study; it is a tier-1 project card.
+
+> **AMENDED 8 Aug 2026.** All four were written, shipped, and then removed at Ted's
+> instruction: the writing was not good enough to publish and wants revisiting rather
+> than patching. The site has no case studies and no `/work/[slug]` route. `/work` is
+> the career record. Nothing here is retracted as a *decision* - four studies on these
+> four subjects is still what §7 asks for - but no page of this site delivers it today,
+> and the copy that did is in git history rather than in the tree.
 
 ## 10. Claim ceiling — IMPORTANT
 
@@ -207,6 +221,11 @@ alongside and the résumé download in the same block. No form, no scheduling li
 
 Next **16.2** · React **19.2** · Tailwind **4.3** (CSS-first `@theme`) · motion **12**
 · next-themes **0.4** · MDX 3 for case studies.
+
+> **AMENDED 8 Aug 2026.** MDX is no longer part of this stack.
+> The four case-study bodies were the only `.mdx` files in the repository, so when Ted removed the studies the whole toolchain went with them: `@next/mdx` and its wrapper in `next.config.mjs`, `@mdx-js/loader`, `@mdx-js/react`, `remark-gfm` and `@types/mdx`.
+> Everything else on this line still ships.
+> See §9's amendment, and `next.config.mjs`'s own doc block for what putting a `.mdx` file back would cost.
 
 **Deliberately held back:** TypeScript **5.9** and ESLint **9** — the plugin ecosystem
 around TS 7 (native compiler rewrite) and ESLint 10 is not settled, and this site

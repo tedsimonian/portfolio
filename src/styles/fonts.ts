@@ -21,7 +21,7 @@ export const fraunces = Fraunces({
 
 // Reading: Inter. Deliberately the plain one. The primary reader is a hiring
 // manager skimming for a minute, and scannability beats personality in body
-// copy — the case studies are long.
+// copy.
 export const inter = Inter({
   subsets: ['latin'],
   display: 'swap',

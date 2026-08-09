@@ -44,8 +44,8 @@ export default function RootLayout({
       className={`h-full antialiased ${fontVariables}`}
       // tailwind.css §7 sets `scroll-behavior: smooth`, which Next otherwise
       // suppresses for route transitions and warns about. The attribute is how
-      // you say the smoothness was meant: `#career` and the case-study anchors
-      // want it, and a page change is not a scroll.
+      // you say the smoothness was meant: `#career` wants it, and a page change
+      // is not a scroll.
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

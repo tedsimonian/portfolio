@@ -4,7 +4,6 @@ import {
   fromLiveSite,
   fromPublicArtifact,
 } from '@/content/claims'
-import { type CaseStudySlug } from '@/content/case-studies'
 
 /**
  * The things Ted has built — `design-decisions.md` §13, two tiers.
@@ -58,8 +57,15 @@ import { type CaseStudySlug } from '@/content/case-studies'
  * `description` and `pullQuote` land on `/builds`, beside the card rather than
  * inside it — issue #6 chose a card with no room for them at a third of the
  * container, and left where they go to issue #12. Equity Agent is why they had
- * to go somewhere: it is the one tier-1 project with no case study, so this
- * module is the only home its two paragraphs and its pull quote have.
+ * to go somewhere, and now every tier-1 project is in Equity Agent's position:
+ * this module is the only home a project's prose has.
+ *
+ * **A project no longer points at a case study.** Two of the three tier-1
+ * entries carried a `caseStudy` slug, which `destinationsOf` turned into a
+ * second link on the card. Ted removed the studies on 8 Aug 2026, so the field,
+ * the slug import and both values went with them. Every remaining destination on
+ * a card is an outbound link from `links`, which is why `destinationsOf` no
+ * longer has a branch in it.
  */
 
 export type ProjectTier =
@@ -92,7 +98,6 @@ export type Project = {
    * destination, and Wildermarch's repo is private.
    */
   readonly links: readonly ProjectLink[]
-  readonly caseStudy?: CaseStudySlug
 }
 
 export const WILDERMARCH_DEMO = 'https://wildermarch.vercel.app'
@@ -167,7 +172,6 @@ export const projects: readonly Project[] = [
     stack: ['TypeScript', 'SpacetimeDB', 'React 19', 'PixiJS', 'Vercel'],
     // §21: link the live demo only. The repo is private.
     links: [{ kind: 'live', label: 'Play the demo', href: WILDERMARCH_DEMO }],
-    caseStudy: 'wildermarch',
   },
   {
     id: 'lottiefiles-plugins',
@@ -199,7 +203,6 @@ export const projects: readonly Project[] = [
         href: LOTTIEFILES_ADOBE_LISTINGS,
       },
     ],
-    caseStudy: 'owning-the-plugin-ecosystem',
   },
   {
     id: 'cargosprout',

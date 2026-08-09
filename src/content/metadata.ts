@@ -106,10 +106,10 @@ export const siteDescription = `${profile.name} is a full-stack engineer and tec
  * A page description is a signpost to a page, not an assertion beyond it. Each
  * one below restates what the page it describes already says at length, in the
  * words that page already uses, and introduces no specific a reader could check
- * that is not already on the site: `/work`'s four is the four `case-studies.ts`
- * fixes, `/builds`'s two halves are §13's two tiers under their own headings,
- * and `/about`'s three clauses are the three the page runs in that order. The
- * oracle is the page underneath, not a source to cite.
+ * that is not already on the site: `/work`'s two halves are the two sections
+ * `work.ts` names, `/builds`'s two halves are §13's two tiers under their own
+ * headings, and `/about`'s three clauses are the three the page runs in that
+ * order. The oracle is the page underneath, not a source to cite.
  *
  * The consequence is that a description **may not go first**. If a sentence here
  * says something no page says, the fix is on the page, not here.
@@ -130,6 +130,8 @@ export const siteDescription = `${profile.name} is a full-stack engineer and tec
  */
 export const routeDescriptions = {
   about: `Where ${profile.name} started, what he builds now, and the taste that connects the two.`,
-  work: 'Four case studies, and the career timeline they came out of.',
+  // Promised "Four case studies, and the career timeline they came out of."
+  // until the studies were removed on 8 Aug 2026. The timeline is the page now.
+  work: 'The career record: recent roles in full, and everything before them.',
   builds: `The projects ${profile.name} owns, and the products he has shipped for other people.`,
 } as const satisfies Record<string, string>

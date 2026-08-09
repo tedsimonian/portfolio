@@ -16,15 +16,13 @@
  *   field for one.
  * - `roles.ts` — the career timeline, decoded verbatim from
  *   `linkedin-experience.md`, plus education and the patent.
- * - `projects.ts` / `case-studies.ts` — §13's two project tiers, and §9's four
- *   case studies with their slugs.
+ * - `projects.ts` — §13's two project tiers.
  * - `landing.ts` — the hero, impact strip and board tiles settled on issue #8,
- *   plus the section headings written when the page was built.
+ *   plus the section heading written when the page was built.
  * - `footer.ts` — the sign-off that sits under every page: the lead-in above
  *   the contact block, and the legal line.
  * - `work.ts` / `builds.ts` — the titles and section headings for the two long
- *   index pages. The four case-study *bodies* are MDX and live in
- *   `case-studies/`, which is the one place in this directory that renders.
+ *   index pages.
  * - `metadata.ts` — the tab, bookmark and search-result title, settled with Ted
  *   on issue #17 against what a ten-tab window can actually show.
  * - `about.ts` — the origin arc, rewritten on issue #15 from the copy vaulted
@@ -33,17 +31,13 @@
  *
  * Nothing this barrel exports renders. No file re-exported below contains JSX
  * or imports React, so the whole module stays usable from `generateMetadata`,
- * from a route handler, and from a server component alike.
- *
- * The one exception is `case-studies/`, whose MDX bodies compile to components.
- * They are deliberately **not** exported from here: the case-study template
- * imports them by path, so a page that only wants a slug or a dek never pulls a
- * 1,500-word body — or React — in behind it.
+ * from a route handler, and from a server component alike. There is no longer
+ * an exception to that: the four MDX case-study bodies were the only files in
+ * this directory that compiled to components, and they went with the studies.
  */
 
 export * from '@/content/about'
 export * from '@/content/builds'
-export * from '@/content/case-studies'
 export * from '@/content/claims'
 export * from '@/content/footer'
 export * from '@/content/landing'

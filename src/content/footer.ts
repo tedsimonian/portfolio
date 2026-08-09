@@ -5,10 +5,10 @@ import { profile } from '@/content/profile'
  *
  * The footer became a content consumer when it stopped being a nav link: it
  * carries `design-decisions.md` §19's contact block on **every** page, which is
- * the point of the change. A reader who lands on a case study from a search
- * result had no way to reach Ted without navigating back to `/`, and the
- * landing page's contact section went when this arrived, so this is now the
- * only lead-in to that address on the site.
+ * the point of the change. A reader who lands on any page but `/` from a search
+ * result had no way to reach Ted without navigating back to it, and the landing
+ * page's contact section went when this arrived, so this is now the only lead-in
+ * to that address on the site.
  *
  * Everything reachable — the address, the two profiles, the résumé — comes from
  * `profile.links`, not from here. What is here is the framing the footer needs

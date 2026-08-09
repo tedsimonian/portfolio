@@ -127,9 +127,19 @@ export type PageMetadataInput = {
    */
   readonly title?: string
   readonly description: string
-  /** A case study is an `article`; every other page is the site itself. */
-  readonly type?: 'website' | 'article'
 }
+
+/**
+ * Every page of this site is the site itself, so `og:type` is a constant rather
+ * than an input.
+ *
+ * It was an optional `'website' | 'article'` field until Ted removed the case
+ * studies on 8 Aug 2026: a study was the one `article`, and the four studies
+ * were the only callers that ever passed it. An optional parameter no caller
+ * passes is a claim that some page might be something else, which is not true
+ * of the four routes that remain.
+ */
+const OPEN_GRAPH_TYPE = 'website'
 
 /**
  * One route's whole `metadata` export.
@@ -159,7 +169,6 @@ export function pageMetadata({
   path,
   title,
   description,
-  type = 'website',
 }: PageMetadataInput): Metadata {
   // One string for both cards, and for the same reason they carry the same
   // description: a preview that said two different things about one page would
@@ -186,7 +195,7 @@ export function pageMetadata({
     description,
     alternates: { canonical: path },
     openGraph: {
-      type,
+      type: OPEN_GRAPH_TYPE,
       title: heading,
       description,
       url: path,

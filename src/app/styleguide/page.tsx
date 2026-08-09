@@ -122,7 +122,12 @@ const TYPE = [
   ['text-heading', 'clamp(1.625rem → 2.125rem)', 'section h2', 'font-display'],
   ['text-subheading', '1.375rem', 'h3, card titles', 'font-display'],
   ['text-lead', '1.1875rem', 'standfirst', 'font-sans'],
-  ['text-body', '1.0625rem / 1.7', 'long-form — the case studies', 'font-sans'],
+  [
+    'text-body',
+    '1.0625rem / 1.7',
+    'long-form — role and project prose',
+    'font-sans',
+  ],
   ['text-small', '0.9375rem', 'UI, captions', 'font-sans'],
   ['text-label', '0.8125rem / +0.08em', 'tile labels, eyebrows', 'font-mono'],
   ['text-micro', '0.75rem', 'fine print', 'font-mono'],
@@ -433,26 +438,6 @@ export default function StyleGuide() {
               </p>
             </div>
           ))}
-        </div>
-
-        <div className="mt-12 rounded-lg border border-rule p-6">
-          <p className="font-mono text-label text-ink-faint">
-            long-form — .prose
-          </p>
-          <div className="prose mt-4 max-w-2xl">
-            <h3>The After Effects render crisis</h3>
-            <p>
-              The render error rate sat at roughly four percent. That sounds
-              small until you multiply it by every export a studio runs in a
-              week, and every one of those failures arrived as a support ticket
-              with no diagnosis attached.
-            </p>
-            <p>
-              The design rule is simple:{' '}
-              <strong>if it can be a rule, it&rsquo;s a rule</strong> — AI only
-              judges what rules can&rsquo;t.
-            </p>
-          </div>
         </div>
 
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">

@@ -13,7 +13,7 @@
  *    codebase where a figure about Ted's record may be written down. Prose does
  *    not contain numbers — it contains references into that table, resolved at
  *    render. So a metric cannot be invented in passing, mistyped in one place
- *    and not another, or drift between the landing page and a case study.
+ *    and not another, or drift between two pages that quote it.
  *    Adding a ninth metric means editing this file, directly under
  *    `EXCLUDED_CLAIMS`, which is §10's do-not-use list sitting there to be read
  *    and which `pnpm check:content` holds this module to.
@@ -259,8 +259,16 @@ export type ApprovedMetric = {
  *
  * The last two rows are the conversion metrics Ted supplied directly in the
  * grilling session; they are not in the retrospective and not on LinkedIn, and
- * §10 approves them explicitly. Issue #8 confines them to the plugin-ecosystem
- * case study, which `case-studies.ts` encodes.
+ * §10 approves them explicitly. Issue #8 confined them to the plugin-ecosystem
+ * case study, which `case-studies.ts` encoded.
+ *
+ * **Four of these eight are approved and currently unrendered**, those two
+ * included: the case studies were where they were quoted, and Ted removed the
+ * studies on 8 Aug 2026. The rows stay. This table is §10's approved list rather
+ * than an inventory of what the site draws, so pruning it would put the code at
+ * odds with the decision document and would silently narrow what a future page
+ * is allowed to say. `pnpm check:content` part 4 holds the count at eight for
+ * the same reason: a ninth is a decision, and so is an eighth going away.
  */
 export const APPROVED_METRICS = {
   // Both figures come from one LinkedIn bullet, so both carry it whole. Cutting

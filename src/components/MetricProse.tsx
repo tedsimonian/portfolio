@@ -20,15 +20,17 @@ import {
  * which is what the element means, and it is what a screen reader announcing
  * emphasis should land on.
  *
- * This is the treatment, and it is one component on purpose. Two surfaces want
- * it now — the landing page's impact strip through `MetricProse` below, and the
- * case-study bodies, which are MDX and cannot hand a `Paragraph` array to
- * anything — and a second inline-figure component built for the second surface
- * is how the two drift into different weights of the same idea. The reference
- * is taken whole rather than as two props so that `MetricQuote`'s correlation
- * between metric and quote key survives the call.
+ * This is the treatment, and it is one component on purpose. It is separate from
+ * `MetricProse` below rather than inlined into it because a surface that cannot
+ * hand a `Paragraph` array to anything still needs to render one figure — the
+ * case-study bodies were that surface, being MDX, until Ted removed them on 8
+ * Aug 2026 — and a second inline-figure component built for the next such
+ * surface is how the two drift into different weights of the same idea. It is
+ * unexported until there is a second caller, so nothing claims a consumer that
+ * does not exist. The reference is taken whole rather than as two props so that
+ * `MetricQuote`'s correlation between metric and quote key survives the call.
  */
-export function MetricValue({ reference }: { reference: MetricQuote }) {
+function MetricValue({ reference }: { reference: MetricQuote }) {
   return (
     <strong className="tnum font-semibold text-accent">
       {quoteOf(reference)}

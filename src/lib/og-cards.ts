@@ -1,9 +1,6 @@
 import {
   about,
   buildsPage,
-  caseStudies,
-  caseStudyAttribution,
-  caseStudyHref,
   hero,
   profile,
   routeDescriptions,
@@ -30,15 +27,18 @@ import {
  * four studies the ticket asked for is that under this treatment **the page
  * title is the design**. A per-route card costs one entry below and nothing
  * else, and a route falling back to the home card would tell a reader the wrong
- * thing about the page they are about to open.
+ * thing about the page they are about to open. Four of those cards were the case
+ * studies, derived from their slugs; Ted removed the studies on 8 Aug 2026 and
+ * the cards and their PNGs went with them, which leaves the four routes that
+ * remain.
  *
  * ## Where the words come from
  *
  * All of it is copy that already exists. Nothing here is written: the eyebrow is
- * either the hero's own or the study's employer and dates, the headline is the
- * page's title, and the sentence under it is the same description the page
- * already gives a search engine. That is what keeps a picture of a sentence
- * inside the claim ceiling without the ceiling having to reach into an image.
+ * the hero's own, the headline is the page's title, and the sentence under it is
+ * the same description the page already gives a search engine. That is what
+ * keeps a picture of a sentence inside the claim ceiling without the ceiling
+ * having to reach into an image.
  *
  * ## What is deliberately absent
  *
@@ -111,27 +111,7 @@ const sectionCards: readonly OgCard[] = [
   },
 ]
 
-/**
- * A study's card is the study: its employer and dates as the eyebrow, its title
- * as the headline, its dek as the sentence. Derived rather than listed, so a
- * fifth study has a card the moment it has a slug.
- *
- * The slug is the id, which is what keeps `/work/wildermarch` and
- * `public/og/wildermarch.png` from ever drifting apart.
- */
-const caseStudyCards: readonly OgCard[] = caseStudies.map((study) => ({
-  id: study.slug,
-  path: caseStudyHref(study.slug),
-  eyebrow: caseStudyAttribution(study) ?? hero.eyebrow,
-  headline: study.title,
-  standfirst: study.dek,
-}))
-
-export const ogCards: readonly OgCard[] = [
-  homeCard,
-  ...sectionCards,
-  ...caseStudyCards,
-]
+export const ogCards: readonly OgCard[] = [homeCard, ...sectionCards]
 
 /**
  * The card for a route, or `undefined` where a route deliberately has none.

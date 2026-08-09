@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import clsx from 'clsx'
 
-import { caseStudyBySlug, caseStudyHref } from '@/content/case-studies'
 import { type Project } from '@/content/projects'
 
 /**
@@ -9,12 +8,18 @@ import { type Project } from '@/content/projects'
  * them.
  *
  * Content logic, not layout, so the three card treatments share it and differ
- * only in how they draw the result. It writes no words of its own: an outbound
- * link carries the label `projects.ts` gave it, and a case study is labelled
- * with its own title from `case-studies.ts`.
+ * only in how they draw the result. It writes no words of its own: every
+ * destination carries the label `projects.ts` gave it.
  *
  * Empty is a real answer. CargoSprout and Agreement Express have no working
  * destination of their own, so a card has to look right with nothing here.
+ *
+ * **Every destination is now off-site.** Two cards used to offer a case study as
+ * well, which was the one internal destination and the reason `external` is a
+ * field rather than a constant. Ted removed the studies on 8 Aug 2026. The field
+ * stays, and so does `ProjectLink`'s internal branch below: a project pointing
+ * at a page of this site is a normal thing for `/builds` to want back, and
+ * collapsing both to an anchor tag now would be a rewrite to undo later.
  */
 
 export type ProjectDestination = {
@@ -27,22 +32,11 @@ export type ProjectDestination = {
 export function destinationsOf(
   project: Project,
 ): readonly ProjectDestination[] {
-  const outbound = project.links.map((link) => ({
+  return project.links.map((link) => ({
     label: link.label,
     href: link.href,
     external: true,
   }))
-
-  if (!project.caseStudy) return outbound
-
-  return [
-    ...outbound,
-    {
-      label: caseStudyBySlug(project.caseStudy).title,
-      href: caseStudyHref(project.caseStudy),
-      external: false,
-    },
-  ]
 }
 
 /**
@@ -58,9 +52,9 @@ export function ProjectLink({
   className?: string
 }) {
   // Inline rather than inline-flex, and the arrow tied on with a non-breaking
-  // space. A case-study title is long enough to wrap inside a narrow card, and
-  // as a flex item the arrow would drop to a line of its own and stretch away
-  // from the label it belongs to.
+  // space. A label is long enough to wrap inside a narrow card, and as a flex
+  // item the arrow would drop to a line of its own and stretch away from the
+  // label it belongs to.
   const classes = clsx(
     'ease-quest inline transition-colors duration-(--duration-quick)',
     className,
