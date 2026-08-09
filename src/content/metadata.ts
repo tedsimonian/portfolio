@@ -96,17 +96,20 @@ export const siteTitle: SiteTitle = {
  * and the rule in `index.ts` is that no page writes one of those. Living beside
  * the title also means the two most-seen strings on the site are read together.
  *
- * ## Why it says *acting*
+ * ## Why the role is in the past tense
  *
- * It read `a full-stack engineer and technical lead` from #17 until 9 Aug 2026.
- * Everywhere else on the site is careful about that word — the hero says "I
- * acted as technical lead", the About page says "acting technical lead", and
- * `roles.ts` carries LinkedIn's own "Acted as the technical lead" verbatim —
- * so this sentence was the one surface claiming a title Ted never held. **Ted
- * narrowed it himself on 9 Aug 2026**, on the grounds that the description is
- * the sentence that travels furthest and is therefore the worst place for the
- * loose version. The change makes the claim smaller, which is the only
- * direction a ceiling correction ever goes.
+ * It read `a full-stack engineer and technical lead` from #17 until 9 Aug 2026,
+ * in the present tense. Everywhere else on the site is careful about both the
+ * word and the tense — the hero says "For two years I acted as technical lead",
+ * the About page says "Most recently I spent two years acting technical lead",
+ * and `roles.ts` carries LinkedIn's own "Acted as the technical lead" verbatim
+ * — so this sentence was the one surface claiming a title Ted never held, and
+ * claiming he holds it still. **Ted narrowed it himself on 9 Aug 2026**, on the
+ * grounds that the description is the sentence that travels furthest and is
+ * therefore the worst place for the loose version. The past tense is what stops
+ * it asserting a role `roles.ts` ends in Aug 2026, and it now reads the way the
+ * hero and the About page read. The change makes the claim smaller, which is
+ * the only direction a ceiling correction ever goes.
  *
  * ## Why it is a `Claim` now and was not before
  *
@@ -119,7 +122,7 @@ export const siteTitle: SiteTitle = {
  * call rather than an edit nobody notices.
  */
 export const siteDescription: Claim<'ted'> = fromTed(
-  `${profile.name} is a full-stack engineer and acting technical lead, working remotely.`,
+  `${profile.name} is a full-stack engineer who acted as technical lead for a plugins team, working remotely.`,
 )
 
 /**

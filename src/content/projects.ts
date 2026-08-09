@@ -41,13 +41,24 @@ import {
  * **The tier-1 prose is no longer word for word what the README says.** Equity
  * Agent's first paragraph and all three of Wildermarch's strings were rewritten
  * for readability on 9 Aug 2026, on Ted's own verdict that rewriting them is
- * fine. Every specific in them is still the artifact's: no number, name or
- * mechanism moved, and the lists were unpacked into sentences rather than
- * summarized. Two adjectives did come off, `independent` from the web
- * fact-check and `headless` from the balance simulator, and both are worth
- * naming rather than absorbing — they make the sentence claim slightly less
- * than the README does, which is the safe direction and the only one a
- * readability pass may go in.
+ * fine. Every number and every name in them is still the artifact's, and the
+ * lists were unpacked into sentences rather than summarized. Three words did
+ * come off, and each is worth naming rather than absorbing — every one of them
+ * makes the sentence claim slightly less than the README does, which is the
+ * safe direction and the only one a readability pass may go in.
+ *
+ * Two are qualifiers on how well something works: `independent` from Equity
+ * Agent's web fact-check, and `headless` from Wildermarch's balance simulator.
+ *
+ * **The third is a mechanic rather than a qualifier, and is a bigger thing to
+ * drop.** The README says `secret win conditions`; the shipped line says `win
+ * conditions`, so `/builds` no longer tells a reader the objectives are hidden
+ * from the other players. **Ted settled this himself on 2026-08-09**, with
+ * restoring the word in front of him as the alternative, and chose to record
+ * the drop rather than have copy he had already approved quietly amended. So
+ * this is a decision that has already been taken, not an oversight waiting to
+ * be found: putting `secret` back is an edit to an approved string, which goes
+ * through him or does not happen.
  *
  * That is the limit of what `fromPublicArtifact()` allows here. It promises the
  * facts come from a public artifact of Ted's, not that the sentence does, which

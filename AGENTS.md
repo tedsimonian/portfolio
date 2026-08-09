@@ -56,9 +56,11 @@ Nothing in `src/content/` contains JSX or imports React, so the barrel is usable
 Four of the eight approved metrics are currently unrendered, because the case studies were where they were quoted; the table is §10's approved list rather than an inventory of what the site draws, so do not prune it.
 
 Ted answered a per-passage copy review on 9 Aug 2026, and three of its rulings outlive the pass.
-Terms of art on the landing page get named **and** explained, which is why the second impact-strip paragraph is now the only landing string issue #8 did not settle; `src/content/landing.ts` carries that ruling, the length it cost and a do-not-re-compress note beside the paragraph itself.
+Terms of art on the landing page get named **and** explained, which is why the second impact-strip paragraph is now the only landing string whose wording is no longer issue #8's; `src/content/landing.ts` carries that ruling, the length it cost and a do-not-re-compress note beside the paragraph itself.
+What ships names all five terms and glosses three of them inline, leaving the custom skills library and the definition of done unglossed on purpose: Ted rejected the longer version that defined all five after a colon, so glossing the remaining two completes the paragraph into the shape he turned down.
+The strings issue #8 never reached are the section headings in `landingSections`, not this paragraph.
 The ruling is scoped to the landing page, so the About page's agent-infrastructure paragraph keeps its terms unexplained on purpose.
-`siteDescription` says _acting_ technical lead and is a `Claim` rather than a plain string, so widening it back costs a provenance call rather than an edit nobody notices.
+`siteDescription` says Ted _acted_ as technical lead, past tense like every other surface, and is a `Claim` rather than a plain string, so widening it back costs a provenance call rather than an edit nobody notices.
 Rewriting a tier-1 blurb on `/builds` for readability is allowed and changing a specific in one is not, which is the limit `fromPublicArtifact()` sets and `src/content/projects.ts` spells out.
 
 The timeline's plain strings are checked too, not only its `Claim`s: `check-content.mjs` part 3 compares every title, employer, employment type, location and arrangement against the vault entry it was decoded from, per entry.
