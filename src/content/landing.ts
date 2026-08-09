@@ -10,9 +10,15 @@ import { CAREER_ANCHOR } from '@/content/work'
  *
  * Every string below was settled with Ted in the grilling session recorded on
  * **issue #8**, whose resolution says each one is final and quotable character
- * for character — with one exception, the section headings in
- * `landingSections`, which that session did not reach and which account for
- * themselves where they are declared. That ticket resolved copy only and
+ * for character — with two exceptions, both of which account for themselves
+ * where they are declared. The section headings in `landingSections` are the
+ * first: that session did not reach them. The second strip paragraph is the
+ * second, and it is a different kind of exception: #8 settled it, and Ted
+ * unsettled it again on 9 Aug 2026 by ruling that the terms of art in it have to
+ * be explained as well as named. A later decision of his beats an earlier one,
+ * so the wording there is written to his ruling rather than quoted from #8.
+ * The hero, the tiles and the other two strip paragraphs are untouched by that
+ * ruling and are still #8's to the character. That ticket resolved copy only and
  * changed no code, so this module is where its output lands — and it has to
  * land somewhere, because #7's own done-condition is that every page can be
  * built from here with no hardcoded copy, and the headline is the most-read
@@ -115,9 +121,31 @@ export const impactStrip: ImpactStrip = {
       { metric: 'figmaInstalls', quote: 'count' },
       fromTed(' during my tenure.'),
     ],
+    // The one string on this page that is not #8's, and the doc block above
+    // says why it is allowed not to be.
+    //
+    // It names the five terms and then says what each one is. Naming alone was
+    // what shipped, and it put five terms of art in one sentence on the page a
+    // stranger gives a minute; explaining alone was the drafted alternative, and
+    // it costs the page every word a recruiter would search for. Ted was asked
+    // to choose and answered "do both", knowing that doing both is longer than
+    // either: this paragraph is roughly twice the sentence it replaces, and that
+    // cost was put to him in those terms rather than discovered here.
+    //
+    // So the shape is deliberate and is the cheapest one that satisfies both
+    // halves: the term, a colon, and the plainest sentence that says what it is.
+    // Anything looser spends words on connective tissue that the strip does not
+    // have to give. **Do not re-compress this back into a list of names**, and
+    // do not drop a term's gloss on length grounds — the length is the decision,
+    // not an oversight in it.
+    //
+    // Nothing here introduces a specific: every gloss describes a method, which
+    // is what the ceiling permits prose to develop. `MCP integration` is the one
+    // item in LinkedIn's own list that this paragraph has never carried, and it
+    // stays out. A sixth term would be a sixth gloss and a longer strip again.
     [
       fromTed(
-        'I built the agent infrastructure the team worked inside: instruction architecture, a custom skills library, autonomous issue-driven development loops, and AI-in-the-loop render verification wired into the definition of done. Designers adopted it too, not just engineers.',
+        "I built the agent infrastructure the team worked inside. Instruction architecture: the project written down so an agent can read it. A custom skills library: the workflows we repeat, packaged so an agent can run them. Autonomous issue-driven development loops: an agent takes a ticket and works it on its own. AI-in-the-loop render verification: a check on what a change draws, wired into the definition of done, which is the team's own bar for finished. Designers adopted it too, not just engineers.",
       ),
     ],
     [

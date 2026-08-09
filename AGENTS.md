@@ -55,6 +55,12 @@ Nothing in `src/content/` contains JSX or imports React, so the barrel is usable
 `pnpm check:content` verifies all of it against the vault it was decoded from.
 Four of the eight approved metrics are currently unrendered, because the case studies were where they were quoted; the table is §10's approved list rather than an inventory of what the site draws, so do not prune it.
 
+Ted answered a per-passage copy review on 9 Aug 2026, and three of its rulings outlive the pass.
+Terms of art on the landing page get named **and** explained, which is why the second impact-strip paragraph is now the only landing string issue #8 did not settle; `src/content/landing.ts` carries that ruling, the length it cost and a do-not-re-compress note beside the paragraph itself.
+The ruling is scoped to the landing page, so the About page's agent-infrastructure paragraph keeps its terms unexplained on purpose.
+`siteDescription` says _acting_ technical lead and is a `Claim` rather than a plain string, so widening it back costs a provenance call rather than an edit nobody notices.
+Rewriting a tier-1 blurb on `/builds` for readability is allowed and changing a specific in one is not, which is the limit `fromPublicArtifact()` sets and `src/content/projects.ts` spells out.
+
 The timeline's plain strings are checked too, not only its `Claim`s: `check-content.mjs` part 3 compares every title, employer, employment type, location and arrangement against the vault entry it was decoded from, per entry.
 A shipped string that deliberately departs from the vault needs an entry in `NORMALIZED_DECODES` there, which pins both the vault's wording and the site's.
 The comparison itself is never loosened, and editing either half of a pinned pair fails the test.

@@ -38,6 +38,24 @@ import {
  * same problem wearing a different hat: it is unlinked, so nothing it says is
  * contradicted by anywhere a reader can go.
  *
+ * **The tier-1 prose is no longer word for word what the README says.** Equity
+ * Agent's first paragraph and all three of Wildermarch's strings were rewritten
+ * for readability on 9 Aug 2026, on Ted's own verdict that rewriting them is
+ * fine. Every specific in them is still the artifact's: no number, name or
+ * mechanism moved, and the lists were unpacked into sentences rather than
+ * summarized. Two adjectives did come off, `independent` from the web
+ * fact-check and `headless` from the balance simulator, and both are worth
+ * naming rather than absorbing — they make the sentence claim slightly less
+ * than the README does, which is the safe direction and the only one a
+ * readability pass may go in.
+ *
+ * That is the limit of what `fromPublicArtifact()` allows here. It promises the
+ * facts come from a public artifact of Ted's, not that the sentence does, which
+ * is why `fromLinkedIn()` says verbatim and this one does not. A rewrite that
+ * changed a number, a name or a mechanism would be a new claim wearing the
+ * README's authority, and the tier-2 rule above still bars rewriting anybody
+ * else's marketing copy for readability at all.
+ *
  * §18 rules the visuals: designed hex-motif abstractions, no screenshots. So
  * there is no image field here, and there is deliberately nothing to add one
  * from — employer UI is not ours to publish.
@@ -136,7 +154,7 @@ export const projects: readonly Project[] = [
     ),
     description: [
       fromPublicArtifact(
-        'Up to a dozen agents work a single name: fundamentals, catalyst hunting, tax and regulatory review, a two-round bull-versus-bear debate where the bear commits to measurable kill criteria, three independent risk reviewers, a portfolio-manager verdict, and an independent web fact-check of every BUY.',
+        'Up to a dozen agents work a single stock. They cover fundamentals, catalyst hunting, and tax and regulatory review. Then comes a two-round bull-versus-bear debate, where the bear has to commit to measurable kill criteria. Then three independent risk reviewers, a portfolio-manager verdict, and a web fact-check of every BUY.',
       ),
       fromPublicArtifact(
         'It keeps itself honest with a paper portfolio that auto-buys its own calls, a scorecard tracking every verdict against the market, and a backtester that replays the same screen at past dates.',
@@ -159,14 +177,14 @@ export const projects: readonly Project[] = [
     name: 'Wildermarch',
     tier: 'featured',
     tagline: fromPublicArtifact(
-      'A 2 to 4 player fantasy hex-tile strategy game, owned solo from the domain model through to deploy.',
+      'A 2 to 4 player fantasy hex-tile strategy game, owned solo from the rules of the game through to the deploy.',
     ),
     description: [
       fromPublicArtifact(
-        'Face-down tile exploration, an economy of gold, wood, food and ore, dungeon raids, sabotage cards, and secret win conditions: each player is dealt 2 of 8 and can only win through their own.',
+        'Flip tiles to reveal the board. Run an economy of gold, wood, food and ore, raid dungeons, and play sabotage cards. Each player is dealt 2 win conditions out of 8, and can only win through their own.',
       ),
       fromPublicArtifact(
-        'The rules engine is a pure TypeScript package with no dependencies and no I/O: deterministic state, action and seed in, new state and events out. The same code runs the live game, the headless balance simulator and the replays.',
+        'The rules engine is a TypeScript package that stands on its own: no dependencies, and nothing read or written outside it. State, a move and a seed go in; the new state and the events come out, the same way every time. That one piece of code runs the live game, the balance simulator and the replays.',
       ),
     ],
     stack: ['TypeScript', 'SpacetimeDB', 'React 19', 'PixiJS', 'Vercel'],

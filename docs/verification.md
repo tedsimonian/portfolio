@@ -4,13 +4,14 @@ The record for [Verify the whole site](https://github.com/tedsimonian/portfolio/
 
 First run on 2026-08-04 against `6d8af72` and against the live site at <https://tedsimonian.dev>, which was byte-for-byte the same build.
 Re-run on 2026-08-08 against the case-study removal, locally only.
+Re-run again on 2026-08-09 against the second copy round, locally only.
 Local checks ran on the production build served by `next start`, not the dev server, so what was inspected is what deploys.
 
 Re-run this file's checks after any change that touches copy, routing, dependencies or the motion tokens.
 
 ## Gates
 
-Re-run repo-wide on 2026-08-08, after the case studies were removed.
+Re-run repo-wide on 2026-08-09, after the second copy round.
 
 | Gate                | Result                                  |
 | ------------------- | --------------------------------------- |
@@ -21,6 +22,10 @@ Re-run repo-wide on 2026-08-08, after the case studies were removed.
 | `pnpm test`         | 12 modules checked, 3 icons matched     |
 | `fallow audit`      | no introduced findings                  |
 | `pnpm audit`        | **0 vulnerabilities**, as of 2026-08-04 |
+
+`pnpm check:content` caught the copy round's one generated artefact on the first run: part 11 failed on a stale `about` sharing card and named the fix.
+`pnpm og` was re-run and all four cards recaptured; only `about.png` changed, which is the freshness check and the capture agreeing about what moved.
+The 2026-08-09 change touched copy only, so `pnpm audit` was not re-run for the same reason as the run before it.
 
 The rebuild opened at 22 vulnerabilities, one critical and ten high, and ended at zero on the first run.
 `puppeteer-core@25.5.0`, added hours earlier for the sharing-card capture, introduced none.
@@ -39,9 +44,9 @@ No route overflows horizontally at any width: `documentElement.scrollWidth` equa
 
 | Route     | Light | Dark | 320px | Page height, 1440x900 / 320px |
 | --------- | ----- | ---- | ----- | ----------------------------- |
-| `/`       | ok    | ok   | ok    | 2254 / 3211                   |
+| `/`       | ok    | ok   | ok    | 2348 / 3431                   |
 | `/work`   | ok    | ok   | ok    | 3185 / 5043                   |
-| `/builds` | ok    | ok   | ok    | 3027 / 4549                   |
+| `/builds` | ok    | ok   | ok    | 3027 / 4578                   |
 | `/about`  | ok    | ok   | ok    | 1764 / 3494                   |
 
 The four `/work/[slug]` rows are gone with the route.
@@ -51,8 +56,13 @@ Nothing on the site links to them, and the sitemap no longer offers them: it is 
 `/styleguide` and `/og/[card]` are internal and out of the four on purpose.
 Both carry `noindex, nofollow` and neither is in the sitemap.
 
-`/` and `/work` are shorter than they were, which is the whole visible effect of the change: `/` lost the featured strip under the timeline, and `/work` lost the study index above the career section.
-`/builds` and `/about` are unchanged in height; `/builds` lost one link on each of two cards.
+`/` and `/work` are shorter than they were after the case-study removal: `/` lost the featured strip under the timeline, and `/work` lost the study index above the career section.
+`/builds` and `/about` were unchanged in height by that removal; `/builds` lost one link on each of two cards.
+
+The 2026-08-09 copy round moved two of these heights back up, and both are the second strip paragraph and the two Builds cards getting longer rather than anything moving.
+`/` gained 94px at 1440x900 and 220px at 320px, all of it in the strip.
+`/builds` gained 29px at 320px and nothing at desktop width, where the longer card prose still fits the column it had.
+No route overflows at any width after the change, and no console error appeared on any of the four.
 
 No console errors on any route.
 No broken images, no image without an `alt`, no link without an accessible name, one `h1` per page, `lang="en"` throughout.
@@ -78,6 +88,8 @@ The landing page paints in about a quarter of a second: TTFB 138ms, DOMContentLo
 
 The first concrete figure a reader reaches is `10+`, in the impact strip.
 Re-measured on 2026-08-08 and unchanged to the pixel at all four viewports: everything the case studies took out of this page was below the strip, so nothing above it moved.
+Re-measured again on 2026-08-09 and still unchanged, for the same kind of reason: the paragraph that grew is the strip's second, and `10+` is in the first.
+The page below that figure is longer, which is a cost to the scroll rather than to the test this section measures.
 
 | Viewport | First figure at | Screens down | Where the board sits   |
 | -------- | --------------- | ------------ | ---------------------- |
@@ -127,6 +139,10 @@ The `each case study | 10` row is gone with the route it counted.
 
 On `/about` the tab order reaches the inline Wildermarch link before the Elsewhere rail, because the prose column precedes the sidebar in the DOM.
 That is the correct reading order for the page and is left alone.
+
+**Not re-traversed on 2026-08-09.**
+The copy round added and removed no link, button or control anywhere, and the counts above were re-taken from the four rendered pages and still read 16, 9, 15 and 14.
+That is a count rather than a traversal, so it proves the stops are the same stops and not that each one still shows its outline; nothing in a copy change can move an outline, which is why the cheaper check is the right one here.
 
 ## External links
 
@@ -216,6 +232,28 @@ Re-opening the page is a human job, and this file is where the answer goes.
 
 `/builds` was read in a real browser in both themes at 1440px and at 320px.
 The strip's geometry is unchanged: the blurb wraps to the same two lines as Racing Edge at desktop width and clamps to the same two-line height at 320px, with no horizontal overflow.
+
+**The second copy round landed on 2026-08-09**, on Ted's per-passage verdicts.
+Seven passages were put to him and he answered each one: five were taken as drafted, and two he kept.
+The five are Equity Agent's first paragraph, all three of Wildermarch's strings on `/builds`, and the About page's search-result description.
+The two he kept are the About page's agent-infrastructure paragraph and, as a passage, the landing page's second strip paragraph.
+
+The strip paragraph is the one thing here that was written rather than chosen.
+Ted kept the passage but answered the question behind it with "do both": name each term of art and then explain it.
+Neither the shipped sentence nor the drafted replacement does that, so the paragraph is a third version written to his ruling.
+**It costs the page length and that is the trade he took**, stated here in the numbers rather than left to be noticed: the paragraph is roughly twice the one it replaces, it renders as seven lines against its neighbours' three, and it is the whole of the 94px the landing page grew at desktop width.
+What it buys is that a reader meets all five terms and is told what each one is, and a recruiter searching any of the five still finds it on the page.
+
+Two things were deliberately not changed and are worth recording as decisions rather than omissions.
+The About page's agent paragraph keeps its unexplained terms, because the question was scoped to the landing page and that page has a reader who already chose to be there.
+The landing hero, the six tiles and the section headings are untouched.
+
+**The site description says acting technical lead**, which is a claim change rather than a copy one.
+It read "a full-stack engineer and technical lead" from issue #17 until now, while the hero, the About page and `roles.ts` were all careful to say he acted as one.
+Ted narrowed it himself on the grounds that the description travels furthest, so it is the worst surface to be loose on.
+It is also a `Claim` now rather than a bare template literal, which is what the site's own machinery uses to make a widening cost an explicit provenance call; being a plain string is how the loose version survived this long.
+
+`pnpm og` was re-run, and `about.png` is the only card that changed: it is the only one whose standfirst is a route description, and the new sentence still sets to two lines inside the card.
 
 ## Open for Ted
 
