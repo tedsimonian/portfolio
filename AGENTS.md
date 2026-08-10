@@ -49,7 +49,7 @@ Change the stylesheet first and the module second, and never put a literal durat
 
 ## Site content
 
-All site copy lives in `src/content/`, never inside a component.
+All site copy lives in `src/content/`, never inside a component, and the few strings that still do not are recorded in `docs/verification.md` rather than listed again here.
 Start at `src/content/claims.ts`, which encodes the ceiling as types: the approved metric table is closed, and prose references it rather than containing numbers.
 Nothing in `src/content/` contains JSX or imports React, so the barrel is usable from `generateMetadata`, a route handler and a server component alike.
 `pnpm check:content` verifies all of it against the vault it was decoded from.

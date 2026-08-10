@@ -6,13 +6,14 @@ First run on 2026-08-04 against `6d8af72` and against the live site at <https://
 Re-run on 2026-08-08 against the case-study removal, locally only.
 Re-run again on 2026-08-09 against the second copy round, locally only.
 Re-run once more on 2026-08-09 against the restored part 7, locally only.
+Re-run on 2026-08-10 against the 404 page's copy move, locally only.
 Local checks ran on the production build served by `next start`, not the dev server, so what was inspected is what deploys.
 
 Re-run this file's checks after any change that touches copy, routing, dependencies or the motion tokens.
 
 ## Gates
 
-Re-run repo-wide on 2026-08-09, after restoring part 7.
+Re-run repo-wide on 2026-08-10, after the 404 page's copy moved into the content layer.
 
 | Gate                | Result                                  |
 | ------------------- | --------------------------------------- |
@@ -20,15 +21,20 @@ Re-run repo-wide on 2026-08-09, after restoring part 7.
 | `pnpm typecheck`    | clean                                   |
 | `pnpm lint`         | clean                                   |
 | `pnpm format:check` | clean                                   |
-| `pnpm test`         | 12 modules checked, 3 icons matched     |
+| `pnpm test`         | 13 modules checked, 3 icons matched     |
 | `fallow audit`      | no introduced findings                  |
 | `pnpm audit`        | **0 vulnerabilities**, as of 2026-08-04 |
 
-`fallow audit` reports one advisory styling finding on `/styleguide` that reads as introduced and is not: an arbitrary Tailwind translate on the animation demo, unchanged since before this branch, whose line number moved when a comment was added above it.
+`fallow audit` reports no introduced findings against `12b2f50` and excludes three inherited ones: the unused `motion` dependency, and `puppeteer-core` and `tailwindcss` used in production from `devDependencies`.
+The advisory `/styleguide` styling finding the 2026-08-09 run had to explain away does not arise here, because this change leaves that page alone.
+
+`pnpm typecheck` fails in a worktree that has never been built, on two unresolved imports of `@/images/ted-portrait.png`.
+That is `next-env.d.ts` missing rather than a type error: the file declares the image modules, Next generates it, and `.gitignore` keeps it out of the tree.
+`pnpm build` writes it and the gate is clean afterwards, which is worth knowing before the same two errors are diagnosed as real.
 
 `pnpm check:content` caught the copy round's one generated artefact on the first run: part 11 failed on a stale `about` sharing card and named the fix.
 `pnpm og` was re-run and all four cards recaptured; only `about.png` changed, which is the freshness check and the capture agreeing about what moved.
-Neither 2026-08-09 change added a dependency - the first touched copy only, the second only the checker and a comment - so `pnpm audit` was not re-run for either.
+Neither 2026-08-09 change added a dependency - the first touched copy only, the second only the checker and a comment - and neither did the 2026-08-10 copy move, so `pnpm audit` was not re-run for any of the three.
 
 The rebuild opened at 22 vulnerabilities, one critical and ten high, and ended at zero on the first run.
 `puppeteer-core@25.5.0`, added hours earlier for the sharing-card capture, introduced none.
@@ -36,6 +42,7 @@ The 2026-08-08 change only removed dependencies, so the vulnerability count cann
 
 `pnpm test` reports fewer subjects than the first run because it has fewer to check: the four MDX bodies are gone with the studies.
 The part that read them is back and reads all of `src/` outside the content layer instead; see "The styleguide figures, and part 7 restored" below.
+The module count went from 12 to 13 on 2026-08-10, which is `not-found.ts` arriving: parts 4 and 5 read every `.ts` at the top of `src/content/`, so a new module is covered by the parts already there rather than by one written for it.
 
 **No Pixi anywhere.**
 No game engine appears in `package.json`, in `pnpm-lock.yaml`, in `node_modules` or as a script tag on any live route.
@@ -319,6 +326,35 @@ It is also a `Claim` now rather than a bare template literal, which is what the 
 
 `pnpm og` was re-run, and `about.png` is the only card that changed: it is the only one whose standfirst is a route description, and the new sentence still sets to two lines inside the card.
 
+## The 404 page speaks in the first person
+
+Changed on 2026-08-10, on Ted's instruction the same day.
+
+The page read "Sorry, we couldn’t find the page you’re looking for." and now reads "Sorry, I couldn’t find the page you’re looking for."
+Every other sentence on this site is one person talking, and `we` put a company behind a portfolio at the moment a reader is least sure they are in the right place.
+Nothing else on the page changed: the `404` label, the "Page not found" heading and the "Go back home" button are the strings they were, and the markup and the classes are untouched apart from the four literals leaving them.
+
+**The four strings moved into `src/content/not-found.ts` rather than being edited where they sat.**
+AGENTS.md and `src/content/index.ts` both carry the rule that site copy lives in the content layer, and this page was still holding its own copy in JSX, so editing it in place would have shipped the fix and left behind the reason the page could drift in the first place.
+That matters more here than the page's traffic suggests, because this is where the four removed case-study URLs land: an old link or a stale search result reaches this page and no other.
+
+The claim ceiling does not reach these strings.
+None of the four is a metric or an assertion about Ted's record, so none is a `Claim` and no provenance source applies.
+`404` moving into the content layer is safe twice over: part 7's figure rules read `src/` outside the content layer rather than inside it, and `404` is not an approved figure in §10 either way.
+
+Checked rather than assumed.
+Parts 4 and 5 read every `.ts` at the top of `src/content/`, so the new module landed inside the checks already there and needed no new one, and `pnpm test` reads 13 modules where it read 12.
+The old sentence was searched for across the tree before it was changed and appeared only in the component, so no test, snapshot or manifest pinned it.
+Part 11 still passes, which is the sharing cards agreeing they are unaffected: the 404 page has no card.
+The page itself is unchanged in every other respect, and the route note above still holds: it carries the header, the footer and a link home.
+
+**Two components still write strings of their own**, and moving them is a separate call.
+`Header.tsx` types the nav labels "Home", "Work", "Builds" and "About", three of which already exist as `boardTiles` labels, and its theme toggle builds its own `aria-label`, "Switch to light theme" once hydrated and "Toggle theme" before that.
+`HexBoard.tsx` types `alt="Ted Simonian"` where `profile.name` holds it, and labels the tile list `aria-label="Sections"`.
+Only the nav labels are visible; the alt text and the two `aria-label`s surface to a screen reader and nowhere else, which is how they stayed out of a copy pass that read the page.
+`/styleguide` types its panel titles too and is left out of the list on purpose: it is internal, out of the four routes above and `noindex` besides.
+They are recorded here so the move above is not read as the rule now being kept everywhere.
+
 ## Open for Ted
 
 Nothing here is a defect, and none of it was changed unilaterally.
@@ -332,6 +368,9 @@ The removal on 8 Aug 2026 introduced none of these; `fallow audit` reports no in
 `src/lib/motion.ts` exists to feed it and `motionFor` is never called, so the library and the seconds-and-beziers mirror are both currently unused.
 Removing the dependency would remove that module's reason to exist, which the AGENTS.md motion contract treats as deliberate, so it is a design call.
 `remark-gfm`, `@mdx-js/loader` and `@mdx-js/react` were flagged alongside it as false positives and are no longer flagged at all: they were removed on 8 Aug 2026 with the MDX bodies they served.
+
+**`puppeteer-core` and `tailwindcss` are flagged as `devDependencies` used in production**, and both are build-time and script-only: `puppeteer-core` runs the browser in `scripts/capture-og.mjs`, and `tailwindcss` is what `src/styles/tailwind.css` imports for `@tailwindcss/postcss` to compile.
+Neither ships a byte the browser loads at runtime, so neither may move into `dependencies`, whatever the finding's own advice says.
 
 **The résumé states a current location** that the site deliberately does not: "Goyang, Gyeonggi, South Korea" and "I am based in Seoul".
 The résumé is settled and out of scope, but the linked PDF says what the pages are careful not to.
