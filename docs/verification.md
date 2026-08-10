@@ -369,6 +369,9 @@ The removal on 8 Aug 2026 introduced none of these; `fallow audit` reports no in
 Removing the dependency would remove that module's reason to exist, which the AGENTS.md motion contract treats as deliberate, so it is a design call.
 `remark-gfm`, `@mdx-js/loader` and `@mdx-js/react` were flagged alongside it as false positives and are no longer flagged at all: they were removed on 8 Aug 2026 with the MDX bodies they served.
 
+**`puppeteer-core` and `tailwindcss` are flagged as `devDependencies` used in production**, and both are build-time and script-only: `puppeteer-core` runs the browser in `scripts/capture-og.mjs`, and `tailwindcss` is what `src/styles/tailwind.css` imports for `@tailwindcss/postcss` to compile.
+Neither ships a byte the browser loads at runtime, so neither may move into `dependencies`, whatever the finding's own advice says.
+
 **The résumé states a current location** that the site deliberately does not: "Goyang, Gyeonggi, South Korea" and "I am based in Seoul".
 The résumé is settled and out of scope, but the linked PDF says what the pages are careful not to.
 
