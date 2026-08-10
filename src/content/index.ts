@@ -25,6 +25,8 @@
  *   the contact block, and the legal line.
  * - `work.ts` / `builds.ts` — the titles and section headings for the two long
  *   index pages.
+ * - `not-found.ts` — the four strings on the 404 page, which is where the
+ *   removed case-study URLs land.
  * - `metadata.ts` — the tab, bookmark and search-result title, settled with Ted
  *   on issue #17 against what a ten-tab window can actually show.
  * - `about.ts` — the origin arc, rewritten on issue #15 from the copy vaulted
@@ -44,6 +46,7 @@ export * from '@/content/claims'
 export * from '@/content/footer'
 export * from '@/content/landing'
 export * from '@/content/metadata'
+export * from '@/content/not-found'
 export * from '@/content/period'
 export * from '@/content/profile'
 export * from '@/content/projects'
