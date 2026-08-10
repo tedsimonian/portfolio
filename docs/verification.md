@@ -348,8 +348,11 @@ The old sentence was searched for across the tree before it was changed and appe
 Part 11 still passes, which is the sharing cards agreeing they are unaffected: the 404 page has no card.
 The page itself is unchanged in every other respect, and the route note above still holds: it carries the header, the footer and a link home.
 
-**The header's nav labels and the portrait's alt text are still written into their components**, and moving them is a separate call.
-`Header.tsx` types "Home", "Work", "Builds" and "About", three of which already exist as `boardTiles` labels, and `HexBoard.tsx` types `alt="Ted Simonian"` where `profile.name` holds it.
+**Two components still write strings of their own**, and moving them is a separate call.
+`Header.tsx` types the nav labels "Home", "Work", "Builds" and "About", three of which already exist as `boardTiles` labels, and its theme toggle builds its own `aria-label`, "Switch to light theme" once hydrated and "Toggle theme" before that.
+`HexBoard.tsx` types `alt="Ted Simonian"` where `profile.name` holds it, and labels the tile list `aria-label="Sections"`.
+Only the nav labels are visible; the alt text and the two `aria-label`s surface to a screen reader and nowhere else, which is how they stayed out of a copy pass that read the page.
+`/styleguide` types its panel titles too and is left out of the list on purpose: it is internal, out of the four routes above and `noindex` besides.
 They are recorded here so the move above is not read as the rule now being kept everywhere.
 
 ## Open for Ted
