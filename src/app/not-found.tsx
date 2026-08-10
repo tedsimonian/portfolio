@@ -1,6 +1,6 @@
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
-import { notFoundPage } from '@/content/not-found'
+import { notFoundPage } from '@/content'
 
 export default function NotFound() {
   return (

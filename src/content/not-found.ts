@@ -3,8 +3,12 @@
  *
  * The page is not a spare corner of the site. It is where the four removed
  * case-study URLs land, so anyone following an old link or a stale search
- * result reads these four strings, and they were the last copy still typed into
- * a component. They are here now for the reason the whole directory exists.
+ * result reads these four strings, and until now they were typed into the route
+ * rather than kept here. They are here now for the reason the whole directory
+ * exists.
+ *
+ * That is this page and not the whole tree. The header's nav labels and the
+ * portrait's alt text are still written into their components.
  *
  * The apology is first person singular, settled with Ted on 10 Aug 2026. Every
  * other sentence on the site is one person talking, and `we` on this page put a
