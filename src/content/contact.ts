@@ -2,7 +2,8 @@ import { booking } from '@/content/booking'
 import { type ContactLink } from '@/content/profile'
 
 /**
- * `/contact` — the page's own words, and the one line each channel gets.
+ * `/contact` — the page's own words: a title, a lead, the address and its one
+ * line, and after that a list of names.
  *
  * ## Why the page exists
  *
@@ -22,9 +23,9 @@ import { type ContactLink } from '@/content/profile'
  *    whole point of the change. The address is `profile.email`.
  * 2. **LinkedIn**, which is where a recruiter starts.
  * 3. **Book a call**, which opens the same Cal.com booker as the floating button
- *    in the corner of every page. Its label and its line are `booking.action`
- *    and `booking.blurb` rather than strings of this module's own, because the
- *    two controls are the same offer and one offer cannot have two wordings.
+ *    in the corner of every page. Its label is `booking.action` rather than a
+ *    string of this module's own, because the two controls are the same offer
+ *    and one offer cannot have two wordings.
  * 4. **GitHub** and **the resume**, the two entries left in `profile.links`.
  *
  * **Nothing was invented to fill the page out.** No X, no Bluesky, no Mastodon,
@@ -49,12 +50,17 @@ import { type ContactLink } from '@/content/profile'
  * This page needs *something* under the title, since a bare list of four links
  * reads as a directory, so it takes the narrow path those two precedents leave
  * open: **nothing here says anything about Ted.** The lead says what the page is
- * for, and each line says what its channel is. That is why not one string below
- * is a `Claim` — the page is a signpost, exactly as `routeDescriptions` in
- * `metadata.ts` is, and it is inside the ceiling for the same reason: there is
- * no assertion in it to check. A sentence here that described Ted would need his
- * sign-off, and the right fix would be to move it to the About page rather than
- * to find a source for it.
+ * for, and the address's one line says why that channel comes first. That is why
+ * not one string below is a `Claim` — the page is a signpost, exactly as
+ * `routeDescriptions` in `metadata.ts` is, and it is inside the ceiling for the
+ * same reason: there is no assertion in it to check. A sentence here that
+ * described Ted would need his sign-off, and the right fix would be to move it
+ * to the About page rather than to find a source for it.
+ *
+ * Ted cut the per-row descriptions on 14 Aug 2026 and the type they hung off
+ * went with them; `ContactChannel` below carries the argument. What survives of
+ * the paragraph above is the rule rather than the inventory: whatever this page
+ * grows next says what a destination *is*, never what Ted is.
  *
  * There is deliberately no reply time. A turnaround is a commitment about Ted
  * that only he can make, and one written here would be wrong the first week he
@@ -69,18 +75,29 @@ import { type ContactLink } from '@/content/profile'
  * `link` row takes its label from `profile.links`, so the site cannot call
  * LinkedIn one thing in the footer and another here; the `booking` row has no
  * entry there, because it is a control rather than a destination.
+ *
+ * **A row is a name and nothing else**, as of 14 Aug 2026. Both shapes carried a
+ * `blurb` until Ted read the page and cut every one of them - *"lets remove all
+ * descriptions in the contact page, they are useless"* - and he is right about
+ * what they were: "What I push in public, which is where the code is" restates
+ * the word GitHub at four times the length. The field was removed rather than
+ * emptied, so a row cannot ship with a blank line under it and nothing here
+ * needs to know whether an empty string means "no description" or "somebody
+ * forgot". `booking.blurb` went with it at the source, having had no other
+ * reader.
+ *
+ * The email block below keeps its one line, which Ted wrote himself. It is not
+ * one of these rows.
  */
 export type ContactChannel =
   | {
       readonly kind: 'booking'
       readonly label: string
-      readonly blurb: string
     }
   | {
       /** Which `profile.links` entry this row renders. */
       readonly kind: 'link'
       readonly id: ContactLink['id']
-      readonly blurb: string
     }
 
 export type ContactPage = {
@@ -114,28 +131,24 @@ export const contactPage: ContactPage = {
   lead: 'Whichever of these suits you. They all reach me.',
   email: {
     heading: 'Email',
-    blurb: 'The surest one. Copy it and write whenever you like.',
+    // Ted's own wording, 14 Aug 2026, replacing "The surest one. Copy it and
+    // write whenever you like." It is the one description he kept when the rest
+    // of the page lost theirs, and it earns the place the others could not: it
+    // says why this channel is first rather than restating its name.
+    //
+    // No period, because that is how he wrote it. It is also not a reply-time
+    // commitment - "fastest" ranks the channels against each other and promises
+    // no number of hours, which is the line this page has held since it shipped.
+    blurb: 'The fastest way to get a response',
     copyAction: 'Copy address',
     copiedAction: 'Copied',
     copyFailed: 'Could not copy. Select the address above instead.',
   },
   elsewhereHeading: 'Elsewhere',
   channels: [
-    { kind: 'booking', label: booking.action, blurb: booking.blurb },
-    {
-      kind: 'link',
-      id: 'linkedin',
-      blurb: 'The full career record, and where a message finds me fastest.',
-    },
-    {
-      kind: 'link',
-      id: 'github',
-      blurb: 'What I push in public, which is where the code is.',
-    },
-    {
-      kind: 'link',
-      id: 'resume',
-      blurb: 'One page, PDF, and the same record this site keeps.',
-    },
+    { kind: 'booking', label: booking.action },
+    { kind: 'link', id: 'linkedin' },
+    { kind: 'link', id: 'github' },
+    { kind: 'link', id: 'resume' },
   ],
 }

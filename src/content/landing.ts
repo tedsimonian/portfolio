@@ -91,8 +91,20 @@ export const hero: Hero = {
   headline: fromTed(
     'Full-stack engineer, AI agent wrangler, and professional casual gamer.',
   ),
+  // This opened "For two years" until 14 Aug 2026. The résumé Ted supplied that
+  // day closes the LottieFiles role at Nov 2024 to Aug 2026, which `roles.ts`
+  // already carried and which `durationOf` prints as 1 yr 10 mos. So the round
+  // number was never going to become true, and a duration that overstates a
+  // tenure is the wrong direction to be wrong in on a hiring site.
+  //
+  // It was deleted rather than corrected, and #8 is why: the type above cannot
+  // hold a metric reference because #8 ruled that **every number on the landing
+  // page lives in the strip**, and a figure spelled as a word is still a figure.
+  // Replacing "two years" with an exact one would have put a number back in the
+  // one sentence that ruling took it out of. `/work` prints the dates and the
+  // derived duration, which is where a reader who wants the length should land.
   subParagraph: fromTed(
-    "For two years I acted as technical lead for LottieFiles' plugins team. I build board games when nobody's watching.",
+    "I acted as technical lead for LottieFiles' plugins team. I build board games when nobody's watching.",
   ),
   openToWork: profile.openToWork.label,
 }
@@ -274,8 +286,21 @@ export const boardTiles: BoardRing<BoardTile> = [
   },
   { label: 'About', hint: 'how I got here', href: '/about' },
   {
+    // The hint used to say "one page, PDF". The résumé Ted supplied on 14 Aug
+    // 2026 is two pages, which made that false, and his instruction was to drop
+    // the claim rather than to correct it: **the site does not say how long the
+    // résumé is.** A count that is right today is wrong the next time the PDF is
+    // revised, and a tile hint is the last place anybody would think to reread.
+    // Do not write "two pages" here, or a file size, or a reading time.
+    //
+    // The wording is his - "My career record in PDF format" - cut to the shape
+    // this slot takes, which is a lowercase fragment beside "how I got here" and
+    // "what I push in public" rather than a sentence. The full form is on
+    // `/contact`, where a sentence fits. The Work tile's hint changed on the
+    // same grounds when the case studies went, which is the precedent for
+    // editing a string issue #8 settled.
     label: 'Resume',
-    hint: 'one page, PDF',
+    hint: 'my career record, PDF',
     href: contactLink('resume').href,
     external: true,
   },

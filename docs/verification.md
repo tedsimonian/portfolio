@@ -8,23 +8,27 @@ Re-run again on 2026-08-09 against the second copy round, locally only.
 Re-run once more on 2026-08-09 against the restored part 7, locally only.
 Re-run on 2026-08-10 against the 404 page's copy move, locally only.
 Re-run on 2026-08-14 against the contact page, the booking widget, the builds/work split and the LinkedIn address, locally only.
+Re-run again on 2026-08-14 against the new résumé and the copy it settles, locally only.
 Local checks ran on the production build served by `next start`, not the dev server, so what was inspected is what deploys.
 
 Re-run this file's checks after any change that touches copy, routing, dependencies or the motion tokens.
 
 ## Gates
 
-Re-run repo-wide on 2026-08-14, after the contact page, the booking widget and the builds/work split.
+Re-run repo-wide on 2026-08-14, after the contact page, the booking widget and the builds/work split, and again the same day after the new résumé.
 
 | Gate                | Result                                  |
 | ------------------- | --------------------------------------- |
-| `pnpm build`        | clean, 18 static pages                  |
+| `pnpm build`        | clean, 19 static pages                  |
 | `pnpm typecheck`    | clean                                   |
 | `pnpm lint`         | clean                                   |
 | `pnpm format:check` | clean                                   |
 | `pnpm test`         | 15 modules checked, 3 icons matched     |
 | `fallow audit`      | no introduced findings                  |
 | `pnpm audit`        | **0 vulnerabilities**, as of 2026-08-14 |
+
+The résumé run added no dependency and no route, so `pnpm audit` was not re-run for it and the route list is unchanged.
+The static-page count in the table is what `next build` reported on that run.
 
 The module count went from 13 to 15 with `booking.ts` and `contact.ts`, and the page count from 17 to 18 with `/contact`; both are covered by the parts already there rather than by a part written for them.
 `@calcom/embed-react` is the run's one new dependency and `pnpm audit` was re-run because of it.
@@ -233,9 +237,10 @@ Swept across the source, the built output and the live HTML.
 | A current place name            | none; the site never says where Ted is now                                                                      |
 | Ted's phone number              | **nowhere**, including inside the PDF                                                                           |
 
-The résumé check went through the PDF's content stream rather than its metadata: the file is a single ASCII85 and Flate encoded stream, which was decoded and read.
-It carries an email address and a LinkedIn URL and no telephone number of any kind.
-The shipped `public/ted-simonian-resume.pdf`, the vaulted `resume-2026.pdf` and the file the live site serves are all the same bytes, so this holds in production.
+The résumé check went through the PDF's content streams rather than its metadata: the file is ASCII85 and Flate encoded, which was decoded and read.
+Re-done on 2026-08-14 against the replacement PDF, which is two pages and four streams rather than one page and one.
+It carries an email address, a LinkedIn URL and this site's own address, and no telephone number of any kind.
+The shipped `public/ted-simonian-resume.pdf` and the vaulted `resume-2026.pdf` are the same bytes as the file Ted supplied, checked by MD5, so this holds in production.
 
 ## What changed
 
@@ -432,6 +437,59 @@ If he wants it fixed, the cheap answers are extra bottom padding on the footer's
 `ProjectCard.tsx` has described tier 2 as "a list of employers, not a gallery" since it was built, which is a description of the career record.
 A route of its own was the alternative and was rejected: it would be a four-row page absent from every nav, splitting the employment record across two URLs.
 
+## The 2026-08-14 résumé run
+
+Ted supplied a new résumé and asked for the site to be read against it.
+
+**The PDF was replaced under its own filename**, which `profile.ts` requires so links already in the wild keep working.
+`public/ted-simonian-resume.pdf` and `.wayfinder/assets/resume-2026.pdf` are both the file he supplied, by MD5, and `.wayfinder/assets/resume-2026.txt` was re-extracted to match.
+The served file was checked rather than assumed: `next start` answers `/ted-simonian-resume.pdf` with `200`, `application/pdf`, 6976 bytes and an MD5 equal to the source, and the file was opened in Chrome, where it renders as two pages under the title the PDF itself carries.
+
+**The extracted text was not taken on trust.**
+The supplied `.txt` was checked against an independent decode of the PDF's own content streams, done here: ASCII85, then Flate, then the text-showing operators in page order.
+The two agree, so the résumé quoted below is the PDF rather than a convenience file.
+
+**Four things the résumé settles, all fixed.**
+
+The role's dates are confirmed rather than changed: it prints "November 2024 - August 2026 (1 year 10 months)", which is exactly what `roles.ts` already carried and what `durationOf` derives from it.
+`/work` renders `Nov 2024 – Aug 2026` and `1 yr 10 mos`, which was read off the running site.
+
+The LinkedIn address is confirmed too: the contact rail prints `www.linkedin.com/in/ted-simonian`, the vanity form the site shipped earlier the same day, where the previous résumé printed the id form.
+§21's spelling is now superseded on §21's own artifact.
+
+**"One page, PDF" was false and is gone**, on Ted's instruction and in his own words.
+The board tile now reads `my career record, PDF`, cut from his own "My career record in PDF format" to the lowercase-fragment shape that slot takes beside "how I got here" and "what I push in public".
+`/contact`'s resume row briefly carried the full sentence and then lost it with every other row, per the change below.
+Neither surface says how long the résumé is, and neither should: a count that is right today is wrong at the next revision, and nobody rereads a tile hint to check.
+Nothing else in `src/` states the résumé's length, page count or file size; the sweep covered every shipped string.
+
+**"Two years" at LottieFiles is gone as well.**
+The hero sub-paragraph and the About page's career paragraph both said Ted spent two years there.
+The résumé closes the role at 1 yr 10 mos, so the round number was never going to become true, and `period.ts` floors durations for exactly that reason.
+The duration was deleted rather than corrected to an exact one: issue #8 ruled that every number on the landing page lives in the impact strip, and a figure spelled as a word is still a figure, so replacing it would have put a number back in the one sentence that ruling took it out of.
+`/work` prints the dates and the derived duration for any reader who wants the length.
+
+**`/contact` lost its per-row descriptions**, on Ted's instruction while this branch was open: _"lets remove all descriptions in the contact page, they are useless"_.
+The booking, LinkedIn, GitHub and resume rows are now a name apiece.
+The field went with the copy rather than being blanked: `blurb` is off both halves of `ContactChannel`, `ChannelRow` no longer takes it and renders no `<p>`, so a row cannot ship with an empty line under it.
+`booking.blurb` was traced before it was deleted at the source - `contact.ts` was its only reader, and `BookingWidget.tsx` takes `action` and nothing else.
+The lead and the address's line stay, both Ted's: the lead unchanged, and the address's line replaced with his own `The fastest way to get a response`.
+Nothing here is a `Claim` and nothing here ever was, so `claims.ts` is untouched; `contact.ts`'s own doc block has always argued that this page is a signpost rather than an assertion about Ted.
+
+The rhythm of the list was checked rather than assumed, since four rows losing a line each was the risk Ted named.
+At 1440px and at 320px, in both themes, the list reads as a tidy index: `py-6` is padding on the row rather than a height, so it closed up by exactly the line that went and the rules stay evenly spaced.
+No spacing was adjusted, and nothing reads cramped or airy.
+One thing worth Ted's eye rather than a fix: the section is now four bare names, which is closer to the "directory" reading `contact.ts` was written to avoid, and what holds it back is the lead paragraph above it.
+
+**Everything the résumé does not settle was left alone** and is listed under "Open for Ted" below.
+The rule applied throughout: silence is not a correction.
+A two-page résumé drops material for space, and four roles and a career break are missing from this one, so deleting them from the site would have destroyed real history on a guess.
+
+**Read by eye**, on the production build at 1440px and at 320px, in both themes.
+The landing hero, the board's Resume tile, `/contact`'s Elsewhere rows, `/about`'s career paragraph and `/work`'s timeline all render the new strings without wrapping badly or overflowing.
+At 320px the board hides its hints entirely and shows labels only, so the tile hint's length does not bind there.
+The booking widget still follows the theme and still sits bottom-right over the copyright line, unchanged by this branch.
+
 ## Open for Ted
 
 Nothing here is a defect, and none of it was changed unilaterally.
@@ -451,8 +509,34 @@ Removing the dependency would remove that module's reason to exist, which the AG
 **`puppeteer-core` and `tailwindcss` are flagged as `devDependencies` used in production**, and both are build-time and script-only: `puppeteer-core` runs the browser in `scripts/capture-og.mjs`, and `tailwindcss` is what `src/styles/tailwind.css` imports for `@tailwindcss/postcss` to compile.
 Neither ships a byte the browser loads at runtime, so neither may move into `dependencies`, whatever the finding's own advice says.
 
-**The résumé states a current location** that the site deliberately does not: "Goyang, Gyeonggi, South Korea" and "I am based in Seoul".
-The résumé is settled and out of scope, but the linked PDF says what the pages are careful not to.
+**The résumé states a current location** that the site deliberately does not, and states two of them: the header says "Goyang, Gyeonggi, South Korea" and the summary six lines below says "I am based in Seoul".
+Both survive into the 2026-08-14 replacement, so the PDF disagrees with itself as well as with the site.
+Nothing was picked and nothing was changed: the site names no current place, per §21 and issue #35, and which of the two the résumé should say is Ted's call on his own document.
+
+**The résumé's name is "Ted Simonian Kordolia" and the site's is "Ted Simonian".**
+That is §21's standing correction and it is untouched: `profile.ts` is the one place either spelling is written down, and the difference is Ted's own presentation choice on his own name rather than a discrepancy to reconcile.
+
+**The résumé no longer carries the patent.**
+The version before it had a `Patents` rail reading "MEDICAL DEVICE FOR HEART STIMULATIONS"; the 2026-08-14 one has no such section.
+`roles.ts` still carries `patent` as an unrendered claim, and it was **not** deleted: the export's justification said "it is real, it is on the résumé", and only the second half of that has stopped being true.
+A two-page document that also drops four roles and a career break is trimming for space, and deleting a true credential on that reading would be the site disowning something Ted has not disowned.
+The comment is corrected and says what to do if he confirms otherwise.
+
+**The résumé carries three roles; the site carries eight and a career break.**
+Missing from the résumé: the 2021-2022 self-employed consultancy, the 2019 freelance stint, RingPlusMedia / Level Ads, Agreement Express, the 2013-2014 freelance work, and the relocation break.
+All six stay on `/work`, decoded from `linkedin-experience.md` as before.
+A résumé cut to two pages is not a disavowal, and §11 keeps the break on the site deliberately because omitting it reads worse.
+
+**The résumé's LottieFiles title is "Senior Full Stack Engineer"; the site's is "Senior Full Stack Engineer - Plugins Team".**
+The site's is the vault's, pinned field by field by `check-content.mjs` part 3.
+The résumé drops the team qualifier rather than contradicting it, which is the same trimming as everything above, so nothing was changed.
+If LinkedIn's own title has changed, the vault entry is what needs updating and the site follows from it.
+
+**The résumé adds specifics the site does not carry**, and none of them were adopted.
+Among them: a team of 4 reporting to the VP of Engineering, a Turborepo monorepo of 16 plugin apps, a 30% ticket-resolution velocity figure, a team of 3 maintaining the ecosystem, roughly 65 hours a week saved at CargoSprout, and operating costs cut from ~600 to ~140 CAD a month.
+Every one is a new checkable specific, `APPROVED_METRICS` is closed at §10's eight, and the ceiling in `AGENTS.md` says copy may develop what the record already asserts and may never introduce a new number.
+Adding any of these is a §10 decision and a ninth metric row, not an edit.
+None of them contradicts anything the site says.
 
 **`classedup.com` had repositioned to music theory practice** since the blurb on `/builds` was written, and that is now settled rather than open.
 Ted's call on 2026-08-04 was to rewrite the blurb and keep the link; dropping the link was the alternative and was not taken.

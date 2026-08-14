@@ -60,8 +60,18 @@ const CHANNEL_ICONS: Partial<
 }
 
 /**
- * The shell both kinds of row share: the channel's name as the thing you press,
- * and one line under it saying what it is.
+ * The shell both kinds of row share: the channel's name, as the thing you press.
+ *
+ * **A row is one line now.** It carried a description under the name until Ted
+ * read the page on 14 Aug 2026 and cut every one of them as useless, which
+ * `content/contact.ts` records in his words. The `<p>` went with the copy rather
+ * than being handed an empty string, so there is no way to render a row with a
+ * blank line under it, and `blurb` is off both halves of `ContactChannel`.
+ *
+ * The row's own `py-6` was left alone. It is vertical padding on a list item and
+ * says nothing about how tall the item is, so the list closed up by exactly the
+ * height of the line that went, which is the intended outcome rather than a
+ * spacing decision to redo. Checked by eye in both themes at 1440px and 320px.
  *
  * **The name and the control are one element, not two.** The first draft put the
  * name on the left and a control on the right, which rendered "LinkedIn" beside
@@ -81,11 +91,9 @@ const CHANNEL_ICONS: Partial<
  * this heading being made an exception for the one child that is a control.
  */
 function ChannelRow({
-  blurb,
   icon: Icon,
   children,
 }: {
-  blurb: string
   icon?: React.ComponentType<{ className?: string }>
   children: React.ReactNode
 }) {
@@ -95,17 +103,16 @@ function ChannelRow({
         {Icon ? <Icon className="h-5 w-5 shrink-0 fill-ink-faint" /> : null}
         {children}
       </h3>
-      <p className="mt-2 text-body text-ink-muted">{blurb}</p>
     </li>
   )
 }
 
 /** A row whose control leaves the site, or opens the resume. */
-function LinkChannel({ id, blurb }: { id: ContactLink['id']; blurb: string }) {
+function LinkChannel({ id }: { id: ContactLink['id'] }) {
   const link = contactLink(id)
 
   return (
-    <ChannelRow blurb={blurb} icon={CHANNEL_ICONS[id]}>
+    <ChannelRow icon={CHANNEL_ICONS[id]}>
       <DestinationLink
         destination={link}
         className="text-subheading text-accent transition-colors duration-(--duration-quick) ease-quest hover:text-accent-hover"
@@ -123,9 +130,9 @@ function LinkChannel({ id, blurb }: { id: ContactLink['id']; blurb: string }) {
  * other row hands the reader to somewhere else; this one opens something here,
  * and the site's one filled control is how it says so.
  */
-function BookingChannel({ label, blurb }: { label: string; blurb: string }) {
+function BookingChannel({ label }: { label: string }) {
   return (
-    <ChannelRow blurb={blurb}>
+    <ChannelRow>
       <BookingButton className="font-sans">{label}</BookingButton>
     </ChannelRow>
   )
@@ -134,9 +141,9 @@ function BookingChannel({ label, blurb }: { label: string; blurb: string }) {
 /** Dispatch, and the one place the union is taken apart. */
 function Channel({ channel }: { channel: ContactChannel }) {
   return channel.kind === 'booking' ? (
-    <BookingChannel label={channel.label} blurb={channel.blurb} />
+    <BookingChannel label={channel.label} />
   ) : (
-    <LinkChannel id={channel.id} blurb={channel.blurb} />
+    <LinkChannel id={channel.id} />
   )
 }
 

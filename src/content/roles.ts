@@ -135,7 +135,10 @@ export const timeline = [
     organization: 'LottieFiles',
     employmentType: 'Full-time',
     // "Present" on LinkedIn; §12 dates the role to Aug 2026 on the site, and
-    // Ted has confirmed LinkedIn has been updated to match.
+    // Ted has confirmed LinkedIn has been updated to match. The résumé he
+    // supplied on 14 Aug 2026 is that confirmation in writing: it prints
+    // "November 2024 - August 2026 (1 year 10 months)", which is these two
+    // dates and the duration `durationOf` derives from them.
     period: { start: '2024-11', end: '2026-08' },
     location: 'South Korea',
     arrangement: 'Remote',
@@ -462,11 +465,20 @@ export const education: readonly Education[] = [
  * Ted removed it on his read of that draft: "irrelevant to programming and what
  * I am trying to market". That reverses the ticket, which is his call to make.
  *
- * It stays here because it is real, it is on the résumé, and the résumé ticket
- * may still want it. Decoding it again from the vault later would be work
- * repeated for no reason, and deleting a true credential to satisfy a dead-code
- * report is the tail wagging the dog — hence the suppression rather than a
- * removal. If a later ticket renders it, delete the line below with it.
+ * **It is no longer on the résumé.** The one Ted supplied on 14 Aug 2026 has no
+ * Patents section, where the version before it did. That retires half of the
+ * reason this export was kept, and none of the reason it is true: `Patents` is
+ * a sidebar rail on a two-page document that also dropped four roles and a
+ * career break, so its absence is a decision about what fits rather than a
+ * disclaimer. Deleting a real credential on that reading would be the site
+ * quietly disowning something Ted has not disowned.
+ *
+ * So it stays, on the half of the argument that survives: it is real, it is
+ * decoded from the vault, and decoding it again later would be work repeated
+ * for no reason. Deleting a true credential to satisfy a dead-code report is
+ * the tail wagging the dog — hence the suppression rather than a removal. If a
+ * later ticket renders it, delete the line below with it. **If Ted confirms he
+ * has dropped the patent rather than trimmed it, delete both.**
  */
 // fallow-ignore-next-line unused-export
 export const patent: Claim<'linkedin'> = fromLinkedIn(

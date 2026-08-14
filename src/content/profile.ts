@@ -20,7 +20,10 @@
  * rather than by ours, and an address that does not exist 404s instead. That is
  * a correction to §21 rather than a departure from it, and
  * `scripts/check-content.mjs` part 5 pins the new address the way it pinned the
- * old one.
+ * old one. The résumé Ted supplied later the same day is the second witness:
+ * its contact rail prints `www.linkedin.com/in/ted-simonian`, where the version
+ * before it printed the id form. §21's spelling is superseded on the artifact
+ * §21 was quoting.
  *
  * **There is no `mailto:` here, and that is a decision.** The email link used to
  * carry one, which meant every surface rendering `profile.links` handed the
@@ -37,8 +40,11 @@
  * enforced by absence. `Profile` has no field for either, so adding one is a
  * change to the type rather than a change to the data — it cannot arrive as a
  * plausible-looking extra line in a config object, and it shows up in review as
- * a new property on a shared type. §21 removed the number from the résumé too;
- * the vaulted `resume-2026.pdf` is the v3 Ted supplied specifically for that.
+ * a new property on a shared type. §21 removed the number from the résumé too,
+ * and the vaulted `resume-2026.pdf` has stayed clear of one across both
+ * revisions: the v3 Ted supplied specifically for that, and the two-page
+ * version that replaced it on 14 Aug 2026, whose contact rail carries the
+ * address, the LinkedIn URL and this site and nothing else.
  *
  * The location field is gone as of issue #35, not merely unrendered. §21's
  * correction was that he is in Goyang rather than Vancouver, and being right
