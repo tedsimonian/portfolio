@@ -140,29 +140,53 @@ The other three routes animate nothing and never did.
 
 ## Keyboard
 
-All four routes traversed with real Tab presses, on 2026-08-04 and again on 2026-08-08.
+All five routes traversed with real Tab presses, on 2026-08-04, again on 2026-08-08 and again on 2026-08-14.
 **Every stop on every route shows a focus outline.** Nothing is skipped and nothing unreachable is reachable.
 
-The landing page is 16 stops: header, then the board, then the one section link, then the footer.
+The landing page is 19 stops, in five parts: the header, then the board, then the one section link, then the footer, then the booking button.
+The observed order is the header's 6 (Home, Work, Builds, About, Contact, then the theme toggle), the board's 6, the section link, the footer's 5 (Copy address, Contact, LinkedIn, GitHub, Resume), and the booking button last.
 The board is traversed clockwise from the top, matching how it is drawn: Work, Builds, GitHub, About, Resume, Contact.
 A focused tile carries four redundant indicators: the outline, a 2px offset, a 6px lift, and the hexagon stroke turning brand magenta.
 
-| Route     | Stops | Was | What changed                                            |
-| --------- | ----- | --- | ------------------------------------------------------- |
-| `/`       | 16    | 21  | four featured cards, and the strip's "see all" link     |
-| `/work`   | 9     | 13  | the four case-study rows                                |
-| `/builds` | 15    | 17  | the case-study link on the Wildermarch and plugin cards |
-| `/about`  | 14    | 14  | nothing                                                 |
+Three of the additions land on every route: Contact in the header nav, Contact in the footer rail, and the booking button, which is mounted from the layout and is therefore the last stop everywhere.
+Two other changes swapped a control without moving a count: the footer's email link became a Copy address button, and the About page's Elsewhere rail swapped its email link for a Contact link.
+That is why the arithmetic comes out even below.
+Every route gains exactly three, and `/work` and `/builds` then differ only by the two strip links that moved between them.
 
-Every removed stop is a link to a page that no longer exists, and no stop was added anywhere.
+| Route      | Stops | Was | What changed                                                           |
+| ---------- | ----- | --- | ---------------------------------------------------------------------- |
+| `/`        | 19    | 16  | the three site-wide additions                                          |
+| `/work`    | 14    | 9   | the three, plus the two links on the strip that arrived from `/builds` |
+| `/builds`  | 16    | 15  | the three, less the two strip links that left                          |
+| `/about`   | 17    | 14  | the three                                                              |
+| `/contact` | 17    | new | the route itself                                                       |
+
+Every stop the 2026-08-08 removal took out was a link to a page that no longer exists, and that round added no stop anywhere.
 The `each case study | 10` row is gone with the route it counted.
 
 On `/about` the tab order reaches the inline Wildermarch link before the Elsewhere rail, because the prose column precedes the sidebar in the DOM.
 That is the correct reading order for the page and is left alone.
 
+On `/contact` the order is the header's 6, then the page's own channels in content order (Copy address, Book a call, LinkedIn, GitHub, Resume), then the footer's 5, then the booking button.
+So the page offers the address twice, and LinkedIn, GitHub and the resume twice, once in the body and once in the footer, because the footer is on every route and this page is the long form of it.
+That is a second route to the same destination rather than a trap: every stop is reachable and every one is outlined, so it is left alone.
+
 **Not re-traversed on 2026-08-09.**
 The copy round added and removed no link, button or control anywhere, and the counts above were re-taken from the four rendered pages and still read 16, 9, 15 and 14.
 That is a count rather than a traversal, so it proves the stops are the same stops and not that each one still shows its outline; nothing in a copy change can move an outline, which is why the cheaper check is the right one here.
+
+**Re-traversed on 2026-08-14**, all five routes, against a `next start` build of the branch head driven through Chrome with real Tab presses.
+No number in the table above is derived from the markup and none is estimated.
+Focus was followed into the Cal floating button's shadow root, which is where its real `button` element lives, and each route was tabbed until focus wrapped back to that route's first stop, so each count is the whole cycle rather than the first run of stops.
+The counts were taken twice, before and after the focus-ring fix below, and were identical both times.
+
+The booking button needed that fix before the outline claim at the top of this section was true of it.
+Cal renders the button inside a shadow root and ships it with `outline: none`, and a selector stops at a shadow boundary, so `tailwind.css` §7's own `:focus-visible` rule could never reach it.
+Measured on the focused element: `outline-style` was `none`, with no box shadow, no border and no transform, and the only shadow present was the resting drop shadow the button also carries unfocused.
+Putting the ring on the host element instead does not work either, and that was measured too: the host's box is zero width and offset from the button it contains, so an outline there paints where the button is not.
+The ring is now installed inside the shadow root by `BookingWidget`, written against `--focus`, `--focus-ring-width` and `--focus-ring-offset`, because a custom property crosses a shadow boundary even though a selector does not.
+That is also why this one colour is not read off the page the way the booker's three are: there is no iframe in the way, so the token resolves and follows the theme on its own.
+After the fix all five routes were traversed again: the counts were unchanged at 19, 14, 16, 17 and 17, no stop was left without an outline, and the ring resolved to the light and the dark value of `--focus`, read off the focused element in each mode.
 
 ## External links
 
@@ -395,6 +419,7 @@ Two defects were found by looking rather than by reasoning, and both are fixed.
 Cal reuses a floating button it can find by id but does **not** refresh that element's `data-cal-config`, so the theme was pinned to whichever mode the page first loaded in; `BookingWidget` writes the attribute back after the instruction.
 The write-back waits for the button rather than testing for it, which review caught: `getCalApi()` resolves against the queueing stub Cal's loader installs, so an instruction issued before `embed.js` arrives is queued and no element exists on the next line, and a reader toggling the theme inside that window would have reached the same defect by another road.
 And React does not diff attributes while hydrating, so a `data-cal-config` rendered on the server could never be corrected on the client - `BookingButton` opens the booker from an event handler instead of wearing Cal's click attributes, which is the same evasion `Header.tsx` already uses for its own label.
+A third defect in the same widget, the floating button reaching keyboard focus with no visible ring, was found by the traversal instead and is recorded under Keyboard.
 
 **The floating button covers the copyright line.**
 At the bottom of any page, at 1440px and at 375px, the button's box overlaps `© 2026 Ted Simonian` in the footer's bottom-right corner and hides its last few characters.

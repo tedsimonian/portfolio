@@ -25,7 +25,7 @@ import { type BrandPalette, readBrandPalette } from '@/lib/brand-colors'
  * replaced here, because the sample is written to be pasted into any app and
  * this one has opinions the sample cannot know about.
  *
- * Three of those opinions are load-bearing:
+ * The opinions below are the load-bearing ones:
  *
  * **The widget follows the site's theme switch, not the operating system's.**
  * Ted's snippet asks for `theme: 'auto'`, which to Cal means "match the OS".
@@ -73,6 +73,13 @@ import { type BrandPalette, readBrandPalette } from '@/lib/brand-colors'
  * watches for the one Cal is going to append. The effect's cleanup calls the
  * watcher off, so a toggle mid-wait leaves one watcher holding the theme the
  * site is painting rather than two racing to write different ones.
+ *
+ * **The button gets the site's focus ring, from inside its own shadow root.**
+ * Cal ships it with `outline: none` and it is a keyboard stop on every page, so
+ * without that it is the one stop here a keyboard reader cannot see. It installs
+ * from the same write-back, because "the button exists now" is the condition
+ * both need. `installFocusRing()` has the measurements and the reason it takes a
+ * token rather than a colour read.
  *
  * **It loads after the page does.** `getCalApi()` fetches Cal's embed script,
  * and it is called from an effect, so nothing about the button is on the path to
@@ -176,13 +183,59 @@ function mountFloatingButton(
 }
 
 /**
+ * The id the focus ring's stylesheet is installed under, inside the button's
+ * shadow root.
+ *
+ * It is the guard as much as the name: the write-back below runs again on every
+ * theme change, and a root that already carries this element must not collect a
+ * second one.
+ */
+const FOCUS_RING_STYLE_ID = 'booking-focus-ring'
+
+/**
+ * The site's focus ring, put inside the shadow root Cal renders its button in.
+ *
+ * Cal ships that button with `outline: none`, and it is a keyboard stop on every
+ * page, so without this it is the one stop on the site a keyboard reader cannot
+ * see. The stylesheet's own `:focus-visible` rule cannot reach it, because a
+ * selector stops at a shadow boundary. Nor can the ring go on the host element
+ * instead: its box is zero width and offset from the button it contains, so an
+ * outline there paints somewhere the button is not.
+ *
+ * This is the one colour the widget does *not* read off the page, which is worth
+ * saying because the booker's three go the other way. Custom properties inherit
+ * *through* a shadow boundary even though selectors do not, so `var(--focus)`
+ * here resolves against the document's own token and follows the theme switch on
+ * its own. `readBrandPalette()` exists for the booker because that is a
+ * cross-origin iframe, which inherits nothing; there is no iframe here, so a
+ * colour read would only be a second copy of a value the stylesheet already
+ * delivers. The ring's width and offset are tokens for the same reason.
+ */
+function installFocusRing(host: HTMLElement): void {
+  const root = host.shadowRoot
+  if (!root || root.getElementById(FOCUS_RING_STYLE_ID)) return
+
+  const style = document.createElement('style')
+  style.id = FOCUS_RING_STYLE_ID
+  style.textContent = `button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus);
+  outline-offset: var(--focus-ring-offset);
+}`
+  root.append(style)
+}
+
+/**
  * The gap in Cal's reuse, closed: the config the button is opened with, put
  * back on the button after Cal has finished with it.
  *
- * See the doc block above for both halves of why this exists at all and why it
- * cannot be a single `getElementById` on the tick the instruction was issued.
- * Harmless when the instruction ran, where it writes what Cal just wrote, and
- * the whole of the fix when the instruction was only queued.
+ * See this file's opening doc block for both halves of why this exists at all
+ * and why it cannot be a single `getElementById` on the tick the instruction was
+ * issued. Harmless when the instruction ran, where it writes what Cal just
+ * wrote, and the whole of the fix when the instruction was only queued.
+ *
+ * The focus ring rides along on the same resolved element rather than bringing
+ * its own observer, because "the button exists now" is the one condition both
+ * need and finding it twice would mean waiting for it twice.
  *
  * Returns the watcher where one was needed, so the effect can call it off. A
  * `childList` observation is the narrowest thing that can see an element the
@@ -193,8 +246,9 @@ function mountFloatingButton(
 function writeBackBookerConfig(
   config: Record<string, string>,
 ): MutationObserver | undefined {
-  const write = (button: HTMLElement): void => {
-    button.dataset.calConfig = JSON.stringify(config)
+  const write = (host: HTMLElement): void => {
+    host.dataset.calConfig = JSON.stringify(config)
+    installFocusRing(host)
   }
 
   const existing = document.getElementById(FLOATING_BUTTON_ID)

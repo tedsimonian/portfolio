@@ -123,6 +123,15 @@
   --on-brand: var(--color-obsidian-975); /* 9.1:1 on brand */
   --focus: var(--color-magenta-600); /* 3.9:1 */
 
+  /* the ring's geometry, beside its colour because the three are one decision.
+     Unlike everything else in this section these two do not change between
+     modes, and they are named rather than written into §7's rule because a
+     second place needs the same ring: the booking button lives in a shadow
+     root that rule cannot reach, so `BookingWidget` installs its own copy from
+     these. Custom properties cross a shadow boundary; a selector does not. */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
   /* the hex field glowing under the dark ground; in light it is a warm shadow
      colour instead, so the same token stays meaningful in both modes */
   --glow: color-mix(in oklab, var(--color-ink-900) 12%, transparent);
@@ -565,8 +574,8 @@
     summary,
     [tabindex]
   ):focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
+    outline: var(--focus-ring-width) solid var(--focus);
+    outline-offset: var(--focus-ring-offset);
   }
 
   hr {

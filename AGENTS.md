@@ -132,10 +132,11 @@ The page lists exactly the channels this repository already knew about, and its 
 
 The Cal.com floating button is on every page, mounted from `src/components/Layout.tsx`.
 Every literal in Ted's own embed snippet lives in `src/content/booking.ts` and is marked as his; nothing else about the snippet survived.
-Two things are worth knowing before touching `src/components/BookingWidget.tsx`, because both were found by running it rather than by reading the docs.
+Three things are worth knowing before touching `src/components/BookingWidget.tsx`, because all three were found by running it rather than by reading the docs.
 Cal reuses a floating button it can find by id but never refreshes that element's `data-cal-config`, so the theme has to be written back after the instruction.
-And React does not diff attributes while hydrating, so anything theme-dependent must be produced by an effect or an event handler rather than by render - which is why `BookingButton` opens the booker itself instead of wearing Cal's click attributes, and why `Header.tsx` reaches for `useSyncExternalStore`.
-Colour is never typed: `src/lib/brand-colors.ts` reads the site's own tokens off the live document.
+React does not diff attributes while hydrating, so anything theme-dependent must be produced by an effect or an event handler rather than by render - which is why `BookingButton` opens the booker itself instead of wearing Cal's click attributes, and why `Header.tsx` reaches for `useSyncExternalStore`.
+And Cal's button lives in a shadow root with `outline: none`, so the stylesheet's focus rule cannot select it and the widget installs the site's own ring inside that root; `docs/verification.md` under Keyboard has the measurements.
+Colour is never typed: `src/lib/brand-colors.ts` reads the site's own tokens off the live document, except where a custom property already crosses the boundary on its own, which is why that ring reads `--focus` rather than a palette.
 
 ## Header navigation
 
