@@ -7,11 +7,33 @@
  * - the site name is **Ted Simonian**, not the "Ted Simonian Kordolia" that
  *   LinkedIn and the résumé carry;
  * - he works **remotely**, which is `worksRemotely` below;
- * - the LinkedIn URL is the **new** `/in/ted-simonian-kordolia-51426465`;
+ * - the LinkedIn URL is the vanity address `/in/ted-simonian`;
  * - **there is no phone number**;
  * - **there is no current location.**
  *
- * The last two are worth spelling out, because they are the rules in this module
+ * §21 wrote the LinkedIn URL down as the id form, `/in/ted-simonian-kordolia-51426465`.
+ * Ted has since claimed the vanity address, and supplied it on 14 Aug 2026. It
+ * was checked before it shipped rather than trusted: an unclaimed vanity address
+ * answers with somebody else's page or with nothing, which is worse than a long
+ * URL that works. LinkedIn's own answer settles it - the **id form now 301s onto
+ * the vanity form**, so the two are the same profile by LinkedIn's reckoning
+ * rather than by ours, and an address that does not exist 404s instead. That is
+ * a correction to §21 rather than a departure from it, and
+ * `scripts/check-content.mjs` part 5 pins the new address the way it pinned the
+ * old one.
+ *
+ * **There is no `mailto:` here, and that is a decision.** The email link used to
+ * carry one, which meant every surface rendering `profile.links` handed the
+ * reader off to whatever mail client their machine claims to own - and on a
+ * machine with none configured, to nothing at all. Ted removed it on 14 Aug
+ * 2026. The address itself has not gone anywhere: it is `email` below, rendered
+ * as text beside a copy control on `/contact` and in the footer, which is what
+ * §19 asked for in the first place. What replaced the link in `links` is
+ * `contact`, an internal route rather than a scheme, so the one entry that never
+ * behaved like the others no longer has to be special-cased. `src/lib/contact.ts`
+ * lost the rule that existed only to serve it.
+ *
+ * The last two of the identity corrections are worth spelling out, because they are the rules in this module
  * enforced by absence. `Profile` has no field for either, so adding one is a
  * change to the type rather than a change to the data — it cannot arrive as a
  * plausible-looking extra line in a config object, and it shows up in review as
@@ -30,7 +52,7 @@
  */
 
 export type ContactLink = {
-  readonly id: 'linkedin' | 'github' | 'email' | 'resume'
+  readonly id: 'linkedin' | 'github' | 'contact' | 'resume'
   /** The visible text. Also the accessible name where no icon carries one. */
   readonly label: string
   readonly href: string
@@ -43,6 +65,10 @@ export type Profile = {
   readonly name: string
   /** How he works, not where. A permanent fact — see the block above. */
   readonly worksRemotely: boolean
+  /**
+   * The address itself, not a link to it. Every surface that shows it renders
+   * it as text with a copy control beside it - see the `mailto:` note above.
+   */
   readonly email: string
   readonly links: readonly ContactLink[]
   readonly openToWork: {
@@ -61,21 +87,31 @@ const EMAIL = 'tedsimonian@gmail.com'
  */
 const RESUME_HREF = '/ted-simonian-resume.pdf'
 
+/**
+ * The contact page's route, and the one place it is written down.
+ *
+ * It is here rather than in `content/contact.ts` because `links` is what every
+ * surface reads to find its way to a channel, and a second literal in the module
+ * that only holds the page's *words* would be the header, the board and the
+ * footer all pointing at a path nothing owns.
+ */
+const CONTACT_PATH = '/contact'
+
 export const profile: Profile = {
   name: 'Ted Simonian',
   worksRemotely: true,
   email: EMAIL,
   links: [
     {
-      id: 'email',
-      label: EMAIL,
-      href: `mailto:${EMAIL}`,
-      external: true,
+      id: 'contact',
+      label: 'Contact',
+      href: CONTACT_PATH,
+      external: false,
     },
     {
       id: 'linkedin',
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/ted-simonian-kordolia-51426465',
+      href: 'https://www.linkedin.com/in/ted-simonian',
       external: true,
     },
     {

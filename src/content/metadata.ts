@@ -132,10 +132,11 @@ export const siteDescription: Claim<'ted'> = fromTed(
  * A page description is a signpost to a page, not an assertion beyond it. Each
  * one below restates what the page it describes already says at length, in the
  * words that page already uses, and introduces no specific a reader could check
- * that is not already on the site: `/work`'s two halves are the two sections
- * `work.ts` names, `/builds`'s two halves are §13's two tiers under their own
- * headings, and `/about`'s three clauses are the three the page runs in that
- * order. The oracle is the page underneath, not a source to cite.
+ * that is not already on the site: `/work`'s clauses are the sections `work.ts`
+ * names, `/builds` names the one tier §13 leaves on it, `/contact` lists the
+ * page's own rows in the page's own order, and `/about`'s three clauses are the
+ * three the page runs in that order. The oracle is the page underneath, not a
+ * source to cite.
  *
  * The consequence is that a description **may not go first**. If a sentence here
  * says something no page says, the fix is on the page, not here.
@@ -162,6 +163,11 @@ export const routeDescriptions = {
   about: `How ${profile.name} went from taking Lego apart as a kid to building software agents and a board game.`,
   // Promised "Four case studies, and the career timeline they came out of."
   // until the studies were removed on 8 Aug 2026. The timeline is the page now.
-  work: 'The career record: recent roles in full, and everything before them.',
-  builds: `The projects ${profile.name} owns, and the products he has shipped for other people.`,
+  // The strip of client products joined this page on 14 Aug 2026, so the
+  // sentence names three sections rather than two. `work.ts` has the argument.
+  work: 'The career record: recent roles in full, everything before them, and what those jobs shipped.',
+  builds: `The projects ${profile.name} owns, start to finish.`,
+  // The page's own four rows, in the page's own order, and no reply time: a
+  // turnaround is a commitment only Ted can make. `contact.ts` has that note.
+  contact: `Email, LinkedIn, a booking link and GitHub - every way to reach ${profile.name}.`,
 } as const satisfies Record<string, string>

@@ -1,13 +1,15 @@
 import { Container } from '@/components/Container'
+import { CopyAddress } from '@/components/CopyAddress'
+import { DestinationLink } from '@/components/DestinationLink'
 import { GitHubIcon, LinkedInIcon } from '@/components/SocialIcons'
 import {
   type ContactLink,
   contactLink,
+  contactPage,
   copyright,
   footer,
   profile,
 } from '@/content'
-import { newTabProps } from '@/lib/contact'
 
 /**
  * The end of every page, and `design-decisions.md` §19's contact block.
@@ -27,9 +29,26 @@ import { newTabProps } from '@/lib/contact'
  * And it carries the open-to-work status, which used to exist only in the
  * landing hero and is the first thing the reader this exists for wants to know.
  *
+ * **The address is no longer a link, as of 14 Aug 2026.** It carried a `mailto:`
+ * until Ted removed it; `content/profile.ts` carries the argument. §19's actual
+ * requirement is the one that survives that change untouched, because it always
+ * asked for the address *visible as plain text* and the `mailto:` was only ever
+ * a convenience laid over it. What replaces the convenience is `CopyAddress`,
+ * which is the same control `/contact` uses and does the one thing a reader
+ * wanted the link for. Leaving the address as inert text was the alternative and
+ * was not taken: the loudest element in the band would then be the only thing on
+ * the page that does nothing when you reach for it.
+ *
+ * The band gained a fourth link alongside for the same reason. `/contact` is now
+ * a page, it is an entry in `profile.links`, and a footer that offers three ways
+ * through while the page offering all of them goes unmentioned is the footer
+ * hiding its own better answer.
+ *
  * Not one string here is written in this file. The address, the URLs and the
  * labels come from `profile.links`; the lead-in and the legal line come from
- * `content/footer.ts`. Ted's phone number is in neither, and §21 is why.
+ * `content/footer.ts`, and the copy control's three states from
+ * `content/contact.ts`, so the button says the same thing in both places it
+ * appears. Ted's phone number is in none of them, and §21 is why.
  */
 
 /**
@@ -47,8 +66,20 @@ const FIELD_RADIUS = '2rem'
  */
 const FIELD_FADE = 'linear-gradient(to bottom, black 10%, transparent 90%)'
 
-/** LinkedIn, GitHub, résumé — the three that sit alongside the address (§19). */
-const ALONGSIDE: readonly ContactLink['id'][] = ['linkedin', 'github', 'resume']
+/**
+ * What sits alongside the address (§19): the two profiles, the résumé, and the
+ * contact page that arrived on 14 Aug 2026.
+ *
+ * `/contact` leads, because it is the only one of the four that is a page of
+ * this site and the only one that would take a reader somewhere they can act
+ * rather than somewhere they can read.
+ */
+const ALONGSIDE: readonly ContactLink['id'][] = [
+  'contact',
+  'linkedin',
+  'github',
+  'resume',
+]
 
 /**
  * The mark for a contact link, where one exists. Only the two profiles have
@@ -71,22 +102,19 @@ function AlongsideLink({ link }: { link: ContactLink }) {
   const Icon = CONTACT_ICONS[link.id]
 
   return (
-    <a
-      href={link.href}
-      {...newTabProps(link)}
+    <DestinationLink
+      destination={link}
       className="group flex items-center gap-2 font-medium transition-colors duration-(--duration-quick) ease-quest hover:text-ink"
     >
       {Icon ? (
         <Icon className="h-5 w-5 fill-ink-faint transition-colors duration-(--duration-quick) ease-quest group-hover:fill-ink" />
       ) : null}
       {link.label}
-    </a>
+    </DestinationLink>
   )
 }
 
 export function Footer() {
-  const email = contactLink('email')
-
   return (
     <footer className="relative mt-24 overflow-hidden border-t border-rule bg-surface-sunken text-small text-ink-muted">
       <div
@@ -123,18 +151,22 @@ export function Footer() {
               {footer.heading}
             </h2>
             {/* The address itself, and the loudest thing in the band — §19
-                wants it visible as plain text, so the mailto is a convenience
-                on top of the address rather than a substitute for it.
+                wants it visible as plain text, and `CopyAddress` sets it at
+                `text-subheading` for the reason that held when it was a link:
+                this is a sign-off rather than a destination, and `text-heading`
+                bottoms out at 1.625rem, which is a shade too wide for the
+                address inside a 320px viewport.
 
-                `text-subheading` and no larger: this is a sign-off rather than
-                a destination, and `text-heading` bottoms out at 1.625rem, which
-                is a shade too wide for the address inside a 320px viewport. */}
-            <a
-              href={email.href}
-              className="mt-4 inline-block text-subheading break-all text-accent transition-colors duration-(--duration-quick) ease-quest hover:text-accent-hover"
-            >
-              {email.label}
-            </a>
+                The block is a column, so `items-end` above `lg` puts the
+                address and its button against the same right edge the rest of
+                this half already sits on. */}
+            <CopyAddress
+              className="mt-4 items-start lg:items-end"
+              address={profile.email}
+              copyAction={contactPage.email.copyAction}
+              copiedAction={contactPage.email.copiedAction}
+              copyFailed={contactPage.email.copyFailed}
+            />
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 lg:justify-end">
               {ALONGSIDE.map((id) => (
                 <AlongsideLink key={id} link={contactLink(id)} />

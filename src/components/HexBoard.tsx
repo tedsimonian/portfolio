@@ -1,5 +1,6 @@
 import Image from 'next/image'
 
+import { DestinationLink } from '@/components/DestinationLink'
 import { type BoardRing, type BoardTile, boardTiles } from '@/content'
 import portrait from '@/images/ted-portrait.png'
 import { HEX_TILE_PATH, HEX_VIEW_BOX } from '@/lib/hex'
@@ -13,10 +14,20 @@ import { HEX_TILE_PATH, HEX_VIEW_BOX } from '@/lib/hex'
  * and §5's escape hatch holds: the page keeps scrolling into conventional
  * sections underneath and nothing is gated behind decoding the board.
  *
- * No client JavaScript. The scale is one `clamp()` rather than a breakpoint,
- * which is what lets the whole thing be a server component — and means the
- * board never shifts under the reader at hydration. On a phone the tiles come
- * out *bigger* relative to the viewport, not smaller.
+ * Nothing here is driven from script. The scale is one `clamp()` rather than a
+ * breakpoint, which is what lets the whole thing be a server component — and
+ * means the board never shifts under the reader at hydration. On a phone the
+ * tiles come out *bigger* relative to the viewport, not smaller.
+ *
+ * The one exception is the tiles themselves, and it is the router's script
+ * rather than this file's. They go through `DestinationLink`, so the four that
+ * stay on the site are `next/link` and route on the client while the two that
+ * leave are plain anchors. An anchor pointed at `/about` reloads the document,
+ * which drops the prefetch and re-fetches Cal's embed script - the cost
+ * `Layout` mounts the booking widget once rather than per route to avoid. The
+ * same component is what spares this file the hand-rolled `target`/`rel` pair
+ * it used to spell out for the two off-site tiles, which is the copy of
+ * `newTabProps` that `lib/contact.ts` exists to prevent.
  *
  * Every duration, distance, easing and stagger comes from the tokens in
  * `styles/tailwind.css` §6. That is not a style preference: the reduced-motion
@@ -89,9 +100,8 @@ function Tile({ index, tile }: { index: number; tile: BoardTile }) {
             animationDelay: `calc(var(--duration-drift) * ${-(index / RING.length)})`,
           }}
         >
-          <a
-            href={tile.href}
-            {...(tile.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+          <DestinationLink
+            destination={tile}
             className="group relative block aspect-(--hex-aspect) rounded-lg transition-transform duration-(--duration-base) ease-lift hover:-translate-y-(--lift-tile) hover:drop-shadow-hex-glow focus-visible:-translate-y-(--lift-tile) focus-visible:drop-shadow-hex-glow"
           >
             <svg
@@ -116,7 +126,7 @@ function Tile({ index, tile }: { index: number; tile: BoardTile }) {
                 {tile.hint}
               </span>
             </span>
-          </a>
+          </DestinationLink>
         </div>
       </div>
     </li>

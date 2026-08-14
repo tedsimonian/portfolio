@@ -128,19 +128,25 @@ export function Header() {
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 text-small font-medium">
           {/* Home rather than the name: it repeated against the hero eyebrow
               and against the About page, both of which say it better. It is a
-              `NavLink` like the three on the right, so exactly one link in this
+              `NavLink` like the four on the right, so exactly one link in this
               header is lit at a time — see the root case in `NavLink` — and it
               stays outside the `nav` on the left, where the row's
               `justify-between` needs something to push against. */}
           <NavLink href="/">Home</NavLink>
           <nav className="flex items-center gap-3 sm:gap-6">
-            {/* The routes that exist, in `boardTiles` order. GitHub, the
-                résumé and the inbox are the three tiles that leave the site,
-                and they belong to the board and the contact block rather than
-                to a text nav. */}
+            {/* The routes that exist, in `boardTiles` order. GitHub and the
+                résumé are the two tiles that leave the site, and they belong to
+                the board and the footer rather than to a text nav.
+
+                Contact is a route as of 14 Aug 2026, and it joins the nav
+                rather than staying a board tile alone: it is the one page a
+                reader goes looking for from wherever they happen to be, and
+                the board only exists on `/`. That is the same argument that
+                moved §19's block into the footer on every page. */}
             <NavLink href="/work">Work</NavLink>
             <NavLink href="/builds">Builds</NavLink>
             <NavLink href="/about">About</NavLink>
+            <NavLink href="/contact">Contact</NavLink>
             <ThemeToggle />
           </nav>
         </div>

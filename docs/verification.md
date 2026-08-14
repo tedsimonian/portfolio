@@ -7,26 +7,31 @@ Re-run on 2026-08-08 against the case-study removal, locally only.
 Re-run again on 2026-08-09 against the second copy round, locally only.
 Re-run once more on 2026-08-09 against the restored part 7, locally only.
 Re-run on 2026-08-10 against the 404 page's copy move, locally only.
+Re-run on 2026-08-14 against the contact page, the booking widget, the builds/work split and the LinkedIn address, locally only.
 Local checks ran on the production build served by `next start`, not the dev server, so what was inspected is what deploys.
 
 Re-run this file's checks after any change that touches copy, routing, dependencies or the motion tokens.
 
 ## Gates
 
-Re-run repo-wide on 2026-08-10, after the 404 page's copy moved into the content layer.
+Re-run repo-wide on 2026-08-14, after the contact page, the booking widget and the builds/work split.
 
 | Gate                | Result                                  |
 | ------------------- | --------------------------------------- |
-| `pnpm build`        | clean, 17 static pages                  |
+| `pnpm build`        | clean, 18 static pages                  |
 | `pnpm typecheck`    | clean                                   |
 | `pnpm lint`         | clean                                   |
 | `pnpm format:check` | clean                                   |
-| `pnpm test`         | 13 modules checked, 3 icons matched     |
+| `pnpm test`         | 15 modules checked, 3 icons matched     |
 | `fallow audit`      | no introduced findings                  |
-| `pnpm audit`        | **0 vulnerabilities**, as of 2026-08-04 |
+| `pnpm audit`        | **0 vulnerabilities**, as of 2026-08-14 |
 
-`fallow audit` reports no introduced findings against `12b2f50` and excludes three inherited ones: the unused `motion` dependency, and `puppeteer-core` and `tailwindcss` used in production from `devDependencies`.
+The module count went from 13 to 15 with `booking.ts` and `contact.ts`, and the page count from 17 to 18 with `/contact`; both are covered by the parts already there rather than by a part written for them.
+`@calcom/embed-react` is the run's one new dependency and `pnpm audit` was re-run because of it.
+
+`fallow audit` reports no introduced findings against `f3d2fdd` and excludes four inherited ones: the unused `projects` export, the unused `motion` dependency, and `puppeteer-core` and `tailwindcss` used in production from `devDependencies`.
 The advisory `/styleguide` styling finding the 2026-08-09 run had to explain away does not arise here, because this change leaves that page alone.
+Two advisory `css-token-drift` lines in `HexBoard.tsx` do come back as introduced rather than inherited, and neither is new: both are byte-identical to `f3d2fdd` and moved ten lines down when the doc block above them grew, which the line-shift heuristic reads as drift.
 
 `pnpm typecheck` fails in a worktree that has never been built, on two unresolved imports of `@/images/ted-portrait.png`.
 That is `next-env.d.ts` missing rather than a type error: the file declares the image modules, Next generates it, and `.gitignore` keeps it out of the tree.
@@ -50,21 +55,25 @@ The string `PixiJS` survives only as prose, in Wildermarch's stack list on `/bui
 
 ## Every route, three ways
 
-Four routes, each in light parchment, dark ink, and at 320px.
-No route overflows horizontally at any width: `documentElement.scrollWidth` equals the viewport on all 12 combinations, in both themes.
+Five routes, each in light parchment, dark ink, and at 320px.
+No route overflows horizontally at any width: `documentElement.scrollWidth` equals the viewport on all 15 combinations, in both themes.
 
-| Route     | Light | Dark | 320px | Page height, 1440x900 / 320px |
-| --------- | ----- | ---- | ----- | ----------------------------- |
-| `/`       | ok    | ok   | ok    | 2317 / 3368                   |
-| `/work`   | ok    | ok   | ok    | 3185 / 5043                   |
-| `/builds` | ok    | ok   | ok    | 3027 / 4578                   |
-| `/about`  | ok    | ok   | ok    | 1764 / 3494                   |
+| Route      | Light | Dark | 320px |
+| ---------- | ----- | ---- | ----- |
+| `/`        | ok    | ok   | ok    |
+| `/work`    | ok    | ok   | ok    |
+| `/builds`  | ok    | ok   | ok    |
+| `/about`   | ok    | ok   | ok    |
+| `/contact` | ok    | ok   | ok    |
+
+`/contact` is the fifth, as of 2026-08-14, and the page-height column is dropped rather than left stale: three of the five moved in the same change and the numbers were a record of one run rather than a budget anything is held to.
+The header's four-link nav wraps to its own line at 320px, as `Header.tsx` says it should.
 
 The four `/work/[slug]` rows are gone with the route.
 `/work/wildermarch` and its three siblings answer 404 through the site's own not-found page, which carries the header, the footer and a link home.
-Nothing on the site links to them, and the sitemap no longer offers them: it is four URLs, and the four are the rows above.
+Nothing on the site links to them, and the sitemap no longer offers them: it is five URLs, and the five are the rows above.
 
-`/styleguide` and `/og/[card]` are internal and out of the four on purpose.
+`/styleguide` and `/og/[card]` are internal and out of the five on purpose.
 Both carry `noindex, nofollow` and neither is in the sitemap.
 
 `/` and `/work` are shorter than they were after the case-study removal: `/` lost the featured strip under the timeline, and `/work` lost the study index above the career section.
@@ -131,48 +140,79 @@ The other three routes animate nothing and never did.
 
 ## Keyboard
 
-All four routes traversed with real Tab presses, on 2026-08-04 and again on 2026-08-08.
+All five routes traversed with real Tab presses, on 2026-08-04, again on 2026-08-08 and again on 2026-08-14.
 **Every stop on every route shows a focus outline.** Nothing is skipped and nothing unreachable is reachable.
 
-The landing page is 16 stops: header, then the board, then the one section link, then the footer.
+The landing page is 19 stops, in five parts: the header, then the board, then the one section link, then the footer, then the booking button.
+The observed order is the header's 6 (Home, Work, Builds, About, Contact, then the theme toggle), the board's 6, the section link, the footer's 5 (Copy address, Contact, LinkedIn, GitHub, Resume), and the booking button last.
 The board is traversed clockwise from the top, matching how it is drawn: Work, Builds, GitHub, About, Resume, Contact.
 A focused tile carries four redundant indicators: the outline, a 2px offset, a 6px lift, and the hexagon stroke turning brand magenta.
 
-| Route     | Stops | Was | What changed                                            |
-| --------- | ----- | --- | ------------------------------------------------------- |
-| `/`       | 16    | 21  | four featured cards, and the strip's "see all" link     |
-| `/work`   | 9     | 13  | the four case-study rows                                |
-| `/builds` | 15    | 17  | the case-study link on the Wildermarch and plugin cards |
-| `/about`  | 14    | 14  | nothing                                                 |
+Three of the additions land on every route: Contact in the header nav, Contact in the footer rail, and the booking button, which is mounted from the layout and is therefore the last stop everywhere.
+Two other changes swapped a control without moving a count: the footer's email link became a Copy address button, and the About page's Elsewhere rail swapped its email link for a Contact link.
+That is why the arithmetic comes out even below.
+Every route gains exactly three, and `/work` and `/builds` then differ only by the two strip links that moved between them.
 
-Every removed stop is a link to a page that no longer exists, and no stop was added anywhere.
+| Route      | Stops | Was | What changed                                                           |
+| ---------- | ----- | --- | ---------------------------------------------------------------------- |
+| `/`        | 19    | 16  | the three site-wide additions                                          |
+| `/work`    | 14    | 9   | the three, plus the two links on the strip that arrived from `/builds` |
+| `/builds`  | 16    | 15  | the three, less the two strip links that left                          |
+| `/about`   | 17    | 14  | the three                                                              |
+| `/contact` | 17    | new | the route itself                                                       |
+
+Every stop the 2026-08-08 removal took out was a link to a page that no longer exists, and that round added no stop anywhere.
 The `each case study | 10` row is gone with the route it counted.
 
 On `/about` the tab order reaches the inline Wildermarch link before the Elsewhere rail, because the prose column precedes the sidebar in the DOM.
 That is the correct reading order for the page and is left alone.
 
+On `/contact` the order is the header's 6, then the page's own channels in content order (Copy address, Book a call, LinkedIn, GitHub, Resume), then the footer's 5, then the booking button.
+So the page offers the address twice, and LinkedIn, GitHub and the resume twice, once in the body and once in the footer, because the footer is on every route and this page is the long form of it.
+That is a second route to the same destination rather than a trap: every stop is reachable and every one is outlined, so it is left alone.
+
 **Not re-traversed on 2026-08-09.**
 The copy round added and removed no link, button or control anywhere, and the counts above were re-taken from the four rendered pages and still read 16, 9, 15 and 14.
 That is a count rather than a traversal, so it proves the stops are the same stops and not that each one still shows its outline; nothing in a copy change can move an outline, which is why the cheaper check is the right one here.
+
+**Re-traversed on 2026-08-14**, all five routes, against a `next start` build of the branch head driven through Chrome with real Tab presses.
+No number in the table above is derived from the markup and none is estimated.
+Focus was followed into the Cal floating button's shadow root, which is where its real `button` element lives, and each route was tabbed until focus wrapped back to that route's first stop, so each count is the whole cycle rather than the first run of stops.
+The counts were taken twice, before and after the focus-ring fix below, and were identical both times.
+
+The booking button needed that fix before the outline claim at the top of this section was true of it.
+Cal renders the button inside a shadow root and ships it with `outline: none`, and a selector stops at a shadow boundary, so `tailwind.css` §7's own `:focus-visible` rule could never reach it.
+Measured on the focused element: `outline-style` was `none`, with no box shadow, no border and no transform, and the only shadow present was the resting drop shadow the button also carries unfocused.
+Putting the ring on the host element instead does not work either, and that was measured too: the host's box is zero width and offset from the button it contains, so an outline there paints where the button is not.
+The ring is now installed inside the shadow root by `BookingWidget`, written against `--focus`, `--focus-ring-width` and `--focus-ring-offset`, because a custom property crosses a shadow boundary even though a selector does not.
+That is also why this one colour is not read off the page the way the booker's three are: there is no iframe in the way, so the token resolves and follows the theme on its own.
+After the fix all five routes were traversed again: the counts were unchanged at 19, 14, 16, 17 and 17, no stop was left without an outline, and the ring resolved to the light and the dark value of `--focus`, read off the focused element in each mode.
 
 ## External links
 
 Every destination was opened in a real browser, not status-checked.
 
-| Destination                                      | Result                                                                                                |
-| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| `github.com/tedsimonian`                         | real profile                                                                                          |
-| `github.com/tedsimonian/equity-agent`            | real, and marked **Public**                                                                           |
-| `wildermarch.vercel.app`                         | the live demo, a working game lobby                                                                   |
-| `racingedge.com`                                 | real marketplace                                                                                      |
-| `www.classedup.com`                              | real, and a music theory practice app since the rescued blurb was captured                            |
-| Adobe Exchange, LottieFiles publisher            | real publisher page listing the After Effects and Premiere Pro extensions                             |
-| Figma Community, LottieFiles plugin              | real plugin page, and it independently shows 1m users                                                 |
-| `linkedin.com/in/ted-simonian-kordolia-51426465` | sign-in wall that preserves the profile path in its redirect, which is the expected logged-out result |
+| Destination                           | Result                                                                          |
+| ------------------------------------- | ------------------------------------------------------------------------------- |
+| `github.com/tedsimonian`              | real profile                                                                    |
+| `github.com/tedsimonian/equity-agent` | real, and marked **Public**                                                     |
+| `wildermarch.vercel.app`              | the live demo, a working game lobby                                             |
+| `racingedge.com`                      | real marketplace                                                                |
+| `www.classedup.com`                   | real, and a music theory practice app since the rescued blurb was captured      |
+| Adobe Exchange, LottieFiles publisher | real publisher page listing the After Effects and Premiere Pro extensions       |
+| Figma Community, LottieFiles plugin   | real plugin page, and it independently shows 1m users                           |
+| `linkedin.com/in/ted-simonian`        | Ted's profile, reached through the expected logged-out sign-in wall. See below. |
 
 **No link to a private repository.**
 Wildermarch links its demo and nothing else.
 Necromaster and Fractured Isles appear nowhere on the site.
+
+**The LinkedIn address changed on 2026-08-14** and was checked before it shipped, because an unclaimed vanity address answers with somebody else's page or with nothing.
+The logged-out sign-in wall LinkedIn serves is identical for a real profile, for a profile that does not exist and for Ted's old id-form URL, so it proves nothing on its own and was not treated as proof.
+What settles it is LinkedIn's own redirect: `linkedin.com/in/ted-simonian-kordolia-51426465`, the address this site carried and which is known to be Ted's, now answers `301` to `kr.linkedin.com/in/ted-simonian`, and the new address answers the same `301` to the same target.
+A vanity address that is not claimed answers `404` instead, which was confirmed against a made-up one as a control.
+So the two spellings are the same profile by LinkedIn's own reckoning rather than by ours.
+All three responses were read with an ordinary link-preview user agent; a browser and a plain `curl` both get the wall or a `999`, which is the same class of trap the Figma link below sets.
 
 The Figma Community link is worth a note for whoever checks these next.
 It returns `403 Request blocked` from CloudFront to a headless browser and `200` with the real plugin page to an ordinary user agent.
@@ -187,7 +227,8 @@ Swept across the source, the built output and the live HTML.
 | Vancouver as a current location | none; it survives only as the employment location on four historic roles, which is what `roles.ts` keeps it for |
 | Yudae Labs                      | absent                                                                                                          |
 | Fundmeister                     | absent                                                                                                          |
-| Old LinkedIn URL                | absent; only the new URL appears                                                                                |
+| Old LinkedIn URLs               | both absent; only `in/ted-simonian` appears. `check-content.mjs` part 5 pins all three spellings                |
+| `mailto:`                       | **nowhere in `src/`**; the address is text with a copy control on `/contact` and in the footer                  |
 | Old CargoSprout end date        | absent; the site says Nov 2023                                                                                  |
 | A current place name            | none; the site never says where Ted is now                                                                      |
 | Ted's phone number              | **nowhere**, including inside the PDF                                                                           |
@@ -349,15 +390,53 @@ Part 11 still passes, which is the sharing cards agreeing they are unaffected: t
 The page itself is unchanged in every other respect, and the route note above still holds: it carries the header, the footer and a link home.
 
 **Two components still write strings of their own**, and moving them is a separate call.
-`Header.tsx` types the nav labels "Home", "Work", "Builds" and "About", three of which already exist as `boardTiles` labels, and its theme toggle builds its own `aria-label`, "Switch to light theme" once hydrated and "Toggle theme" before that.
+`Header.tsx` types the nav labels "Home", "Work", "Builds", "About" and "Contact", four of which already exist as `boardTiles` labels, and its theme toggle builds its own `aria-label`, "Switch to light theme" once hydrated and "Toggle theme" before that.
 `HexBoard.tsx` types `alt="Ted Simonian"` where `profile.name` holds it, and labels the tile list `aria-label="Sections"`.
 Only the nav labels are visible; the alt text and the two `aria-label`s surface to a screen reader and nowhere else, which is how they stayed out of a copy pass that read the page.
-`/styleguide` types its panel titles too and is left out of the list on purpose: it is internal, out of the four routes above and `noindex` besides.
+`/styleguide` types its panel titles too and is left out of the list on purpose: it is internal, out of the five routes above and `noindex` besides.
 They are recorded here so the move above is not read as the rule now being kept everywhere.
+
+## The 2026-08-14 run: contact, booking, and the builds split
+
+Four changes Ted asked for, in one branch.
+
+**`/contact` exists, and `mailto:` does not.**
+The address is text with a copy control on the new page and in the footer; `src/` contains no `mailto:` anywhere, and `src/lib/contact.ts` lost the `SAME_TAB_SCHEME` rule that existed only to serve one.
+That rule was traced before it was deleted: it had one reader, `opensInNewTab`, and `mailto:` appeared in exactly one href on the site.
+The page offers email, a booking button, LinkedIn, GitHub and the resume, and deliberately offers nothing else - no handle for any other channel exists in this repository, and a contact page is the worst place to guess at one.
+`profile.links` lost its `email` entry and gained `contact`, so the board tile, the footer rail and the About rail all reach the page rather than a scheme.
+That is also the first internal entry the array has held, so every surface rendering a destination now goes through `src/components/DestinationLink.tsx`, which picks `next/link` for a page of this site and an anchor for everything else.
+An anchor pointed at `/contact` reloaded the document, which dropped the prefetch and re-fetched Cal's embed script, and the copy control's failure message stayed up for two seconds rather than until the next attempt; both were found in review and both are fixed.
+The prerendered markup was read back to confirm the first: `/work`, `/builds`, `/about` and `/contact` come out as same-tab links on the board, in the footer and on both rails, while GitHub, LinkedIn and the resume keep `target="_blank"` and `rel="noreferrer"`.
+Contact joined the header nav as well: it is the one page a reader goes looking for from wherever they are, and the board only exists on `/`.
+
+**The booking widget follows the site's theme, in both directions.**
+Ted's snippet asks Cal for `theme: "auto"`, which means "follow the OS"; this site has its own toggle, so the widget is handed `next-themes`' resolved value instead, with `auto` kept as the answer for the moment before that resolves.
+Verified by opening the booker from both controls in both modes: the panel is dark over the dark site and white over the light one, and the selected date is the site's magenta in both.
+The colours are read off the live stylesheet rather than typed: `src/lib/brand-colors.ts` reads `--brand`, `--brand-hover` and `--on-brand` and converts them through a canvas pixel, which resolved to `#ff7bf9` on brand and `#06070a` on text - `magenta-400` and `obsidian-975`, which is what `tailwind.css` §2 assigns.
+
+Two defects were found by looking rather than by reasoning, and both are fixed.
+Cal reuses a floating button it can find by id but does **not** refresh that element's `data-cal-config`, so the theme was pinned to whichever mode the page first loaded in; `BookingWidget` writes the attribute back after the instruction.
+The write-back waits for the button rather than testing for it, which review caught: `getCalApi()` resolves against the queueing stub Cal's loader installs, so an instruction issued before `embed.js` arrives is queued and no element exists on the next line, and a reader toggling the theme inside that window would have reached the same defect by another road.
+And React does not diff attributes while hydrating, so a `data-cal-config` rendered on the server could never be corrected on the client - `BookingButton` opens the booker from an event handler instead of wearing Cal's click attributes, which is the same evasion `Header.tsx` already uses for its own label.
+A third defect in the same widget, the floating button reaching keyboard focus with no visible ring, was found by the traversal instead and is recorded under Keyboard.
+
+**The floating button covers the copyright line.**
+At the bottom of any page, at 1440px and at 375px, the button's box overlaps `© 2026 Ted Simonian` in the footer's bottom-right corner and hides its last few characters.
+Nothing interactive is covered: the overlap was measured against every link, button, heading and paragraph in the footer and in `main`, and the copyright is the only hit.
+**It has not been moved**, because bottom-right is Ted's own choice and the position is his to change, not ours.
+If he wants it fixed, the cheap answers are extra bottom padding on the footer's last row or moving the copyright off the right edge; both are edits to the footer rather than to the widget.
+
+**The client-work strip moved from `/builds` to `/work`.**
+`content/work.ts` carries the argument in full, and the short version is that the strip is not what was removed from `/work` on 8 Aug 2026: that was four pieces of long-form writing in a voice Ted judged not good enough to publish, and this is four product names with one line each in the timeline's own register, every one of them an employer already named in `roles.ts`.
+`ProjectCard.tsx` has described tier 2 as "a list of employers, not a gallery" since it was built, which is a description of the career record.
+A route of its own was the alternative and was rejected: it would be a four-row page absent from every nav, splitting the employment record across two URLs.
 
 ## Open for Ted
 
 Nothing here is a defect, and none of it was changed unilaterally.
+
+**The floating booking button overlaps the footer's copyright line.** See the run above. The position is Ted's choice and was left alone.
 
 **A number of exports are exported but never imported**, in `roles.ts`, `projects.ts`, `claims.ts`, `fonts.ts` and elsewhere.
 Each was traced and the finding holds, but several look like deliberate API surface rather than accidents: `src/content/index.ts` describes itself as the barrel a page imports from, so `timeline` and `projects` being exported and not yet consumed may be the design.

@@ -8,9 +8,18 @@ import {
 /**
  * The things Ted has built — `design-decisions.md` §13, two tiers.
  *
- * **Tier 1** gets a full card: Equity Agent, Wildermarch, and the LottieFiles
- * plugin ecosystem. **Tier 2** is the compact credibility strip: CargoSprout,
- * Racing Edge, Agreement Express, Classed Up.
+ * **Tier 1** gets a full card on `/builds`: Equity Agent, Wildermarch, and the
+ * LottieFiles plugin ecosystem. **Tier 2** is the compact credibility strip:
+ * CargoSprout, Racing Edge, Agreement Express, Classed Up.
+ *
+ * **The two tiers are read on different pages as of 14 Aug 2026**, and this array
+ * is deliberately not split to match. Ted ruled that `/builds` carries his own
+ * projects and nothing else, so tier 2 moved to `/work`; `content/work.ts`
+ * argues for that destination. The tier is a property of a project rather than
+ * of a route, so it stays one array in §13's order, and each page filters for
+ * the tier it renders through the two exports at the bottom of this file. A
+ * project changing tier is then a one-word edit that moves it between pages,
+ * which is the behaviour §13 describes.
  *
  * **Fundmeister is removed** by §13 and is not a gap. It was the last link on
  * the site pointing at the Yudae Labs domain, which §11 removes entirely.
@@ -78,10 +87,11 @@ import {
  * still have them. Restoring a dash to a claim is a regression, not a fidelity
  * fix.
  *
- * The array is in §13's order, which is also the order `/builds` reads in:
- * Ted's own two projects, then the employer work. Order is a content decision
- * and lives here rather than in a `sort` inside a page, so the one page that
- * shows the tier and the doc block above it cannot disagree.
+ * The array is in §13's order: Ted's own two projects, then the employer work.
+ * Order is a content decision and lives here rather than in a `sort` inside a
+ * page, so a page that shows a tier and the doc block above it cannot disagree.
+ * It is no longer also the reading order of one page, since the two tiers are
+ * now read on two, but it is still the order within each of them.
  *
  * `description` and `pullQuote` land on `/builds`, beside the card rather than
  * inside it — issue #6 chose a card with no room for them at a third of the

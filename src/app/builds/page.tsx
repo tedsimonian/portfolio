@@ -3,10 +3,7 @@ import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
 import { Section } from '@/components/Section'
-import {
-  CredibilityStrip,
-  ProjectCard,
-} from '@/components/projects/ProjectCard'
+import { ProjectCard } from '@/components/projects/ProjectCard'
 import {
   type Project,
   buildsPage,
@@ -16,8 +13,13 @@ import {
 import { pageMetadata } from '@/lib/site'
 
 /**
- * `/builds` — `design-decisions.md` §13's two tiers, and the first page to
- * render either.
+ * `/builds` — `design-decisions.md` §13's tier 1: the projects Ted owns.
+ *
+ * **The page held both of §13's tiers until 14 Aug 2026.** Ted ruled that it
+ * should hold his own projects and nothing else, so the credibility strip of
+ * client products moved to `/work`, which is the page about employment.
+ * `content/builds.ts` records the ruling and `content/work.ts` argues for the
+ * destination.
  *
  * The card was settled on issue #6, out of three treatments built and compared
  * on this content; the strip came with it. Nothing about either is decided
@@ -147,9 +149,6 @@ export default function Builds() {
         <h1 className="text-title text-ink">{buildsPage.title}</h1>
       </Container>
       <Projects />
-      <Section heading={buildsPage.sections.shipped.heading}>
-        <CredibilityStrip />
-      </Section>
     </>
   )
 }

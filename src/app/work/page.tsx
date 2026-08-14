@@ -3,6 +3,7 @@ import { type Metadata } from 'next'
 import { Container } from '@/components/Container'
 import { Section } from '@/components/Section'
 import { TimelineRow } from '@/components/TimelineRow'
+import { CredibilityStrip } from '@/components/projects/ProjectCard'
 import {
   CAREER_ANCHOR,
   type Role,
@@ -17,7 +18,15 @@ import {
 import { pageMetadata } from '@/lib/site'
 
 /**
- * `/work` — the career record: the whole tiered timeline, and nothing else.
+ * `/work` — the career record: the whole tiered timeline, and what those jobs
+ * shipped.
+ *
+ * **The third section arrived on 14 Aug 2026**, when Ted ruled that `/builds`
+ * carries his own projects and nothing else. §13's tier 2 is four products he
+ * shipped for employers already named in the timeline above it, one line each,
+ * in the timeline's own register — `content/work.ts` carries the argument for
+ * why that is the career record rather than a return of what was removed from
+ * this page, and it is worth reading before moving it again.
  *
  * **This is the page the case studies used to sit on top of.** An index of the
  * four studies ran above the timeline until Ted removed the studies on 8 Aug
@@ -147,6 +156,11 @@ export default function Work() {
       </Container>
       <Career />
       <Earlier />
+      {/* Last, because it is the only section that is not a list of jobs: the
+          two above it are the record, and this is what came out of it. */}
+      <Section heading={workPage.sections.shipped.heading}>
+        <CredibilityStrip />
+      </Section>
     </>
   )
 }

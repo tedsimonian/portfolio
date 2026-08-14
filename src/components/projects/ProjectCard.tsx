@@ -217,7 +217,9 @@ export function CredibilityStrip() {
             className="flex flex-col gap-3 py-5 sm:flex-row sm:items-start sm:gap-5"
           >
             {/* Bare, on the page ground: no panel, no texture, no elevation.
-                Tier 2 is a list of employers, not a gallery. */}
+                Tier 2 is a list of employers, not a gallery — which is also the
+                reason it reads correctly under the timeline on `/work`, where
+                it moved on 14 Aug 2026. */}
             <div className="size-11 shrink-0">
               <HexDiagram motif={CREDIBILITY_GLYPH} />
             </div>
