@@ -1069,13 +1069,24 @@ check(
 
 check(!/Yudae/.test(contentData), 'Yudae Labs is absent (§11)')
 check(!/Fundmeister/.test(contentData), 'Fundmeister is absent (§13)')
+// §21 corrected the URL from `/in/ted-simonian-51426465` to the longer id form
+// that carried Ted's full LinkedIn name. Both are superseded now: he claimed the
+// vanity address and supplied it on 14 Aug 2026, and LinkedIn itself 301s the id
+// form onto it, which is how it was checked before it shipped. So all three
+// spellings are pinned rather than the newest one replacing the check: the two
+// dead ones must stay gone, and the live one must stay present. `profile.ts`
+// carries the argument and the verification.
 check(
   !/in\/ted-simonian-51426465/.test(contentData),
-  'the superseded LinkedIn URL is absent (§21)',
+  'the first superseded LinkedIn URL is absent (§21)',
 )
 check(
-  /in\/ted-simonian-kordolia-51426465/.test(contentData),
-  'the current LinkedIn URL is present (§21)',
+  !/in\/ted-simonian-kordolia-51426465/.test(contentData),
+  'the id-form LinkedIn URL is absent, superseded by the vanity address',
+)
+check(
+  /in\/ted-simonian'/.test(contentData),
+  'the current LinkedIn URL is present (§21, corrected 14 Aug 2026)',
 )
 // §21 removed the number from the site and from the résumé. Any long run of
 // digits and separators in the *prose* is worth a human look.

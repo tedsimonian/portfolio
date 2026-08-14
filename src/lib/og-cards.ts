@@ -1,6 +1,7 @@
 import {
   about,
   buildsPage,
+  contactPage,
   hero,
   profile,
   routeDescriptions,
@@ -29,8 +30,9 @@ import {
  * else, and a route falling back to the home card would tell a reader the wrong
  * thing about the page they are about to open. Four of those cards were the case
  * studies, derived from their slugs; Ted removed the studies on 8 Aug 2026 and
- * the cards and their PNGs went with them, which leaves the four routes that
- * remain.
+ * the cards and their PNGs went with them. `/contact` arrived on 14 Aug 2026 and
+ * got a card by the same rule as every other route, which is what "one entry
+ * below and nothing else" is supposed to buy.
  *
  * ## Where the words come from
  *
@@ -108,6 +110,13 @@ const sectionCards: readonly OgCard[] = [
     eyebrow: hero.eyebrow,
     headline: about.title,
     standfirst: routeDescriptions.about,
+  },
+  {
+    id: 'contact',
+    path: '/contact',
+    eyebrow: hero.eyebrow,
+    headline: contactPage.title,
+    standfirst: routeDescriptions.contact,
   },
 ]
 

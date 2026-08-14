@@ -278,9 +278,13 @@ export const boardTiles: BoardRing<BoardTile> = [
     external: true,
   },
   {
+    // A route as of 14 Aug 2026 rather than a `mailto:`, so the tile no longer
+    // leaves the site and the hint no longer promises an inbox it cannot open.
+    // Half the ring left the site while this tile was one of the three; it is
+    // two now, which changes nothing structural — `HexBoard` reads `external`
+    // per tile and always has.
     label: 'Contact',
-    hint: 'straight to my inbox',
-    href: contactLink('email').href,
-    external: true,
+    hint: 'every way through',
+    href: contactLink('contact').href,
   },
 ]

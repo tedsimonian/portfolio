@@ -21,6 +21,9 @@
  *   with the two exceptions that module accounts for where they are declared:
  *   the section headings, and the strip's second paragraph, which Ted
  *   re-settled on 9 Aug 2026.
+ * - `contact.ts` — `/contact`: the address, and the one line each other channel
+ *   gets. `booking.ts` sits behind it, holding the Cal.com account Ted supplied
+ *   and the words on the two controls that reach it.
  * - `footer.ts` — the sign-off that sits under every page: the lead-in above
  *   the contact block, and the legal line.
  * - `work.ts` / `builds.ts` — the titles and section headings for the two long
@@ -41,7 +44,9 @@
  */
 
 export * from '@/content/about'
+export * from '@/content/booking'
 export * from '@/content/builds'
+export * from '@/content/contact'
 export * from '@/content/claims'
 export * from '@/content/footer'
 export * from '@/content/landing'

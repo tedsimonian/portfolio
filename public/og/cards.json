@@ -15,14 +15,14 @@
       "path": "/work",
       "eyebrow": "Ted Simonian · remote",
       "headline": "Work",
-      "standfirst": "The career record: recent roles in full, and everything before them."
+      "standfirst": "The career record: recent roles in full, everything before them, and what those jobs shipped."
     },
     {
       "id": "builds",
       "path": "/builds",
       "eyebrow": "Ted Simonian · remote",
       "headline": "Builds",
-      "standfirst": "The projects Ted Simonian owns, and the products he has shipped for other people."
+      "standfirst": "The projects Ted Simonian owns, start to finish."
     },
     {
       "id": "about",
@@ -30,6 +30,13 @@
       "eyebrow": "Ted Simonian · remote",
       "headline": "About",
       "standfirst": "How Ted Simonian went from taking Lego apart as a kid to building software agents and a board game."
+    },
+    {
+      "id": "contact",
+      "path": "/contact",
+      "eyebrow": "Ted Simonian · remote",
+      "headline": "Contact",
+      "standfirst": "Email, LinkedIn, a booking link and GitHub - every way to reach Ted Simonian."
     }
   ]
 }

@@ -7,7 +7,7 @@ import { absoluteUrl } from '@/lib/site'
  *
  * ## What is in it
  *
- * The home page and the three section routes. Nothing else. They are a literal
+ * The home page and the four section routes. Nothing else. They are a literal
  * list, because there is nothing to derive them from that would not be a worse
  * oracle than the list itself.
  *
@@ -49,7 +49,7 @@ import { absoluteUrl } from '@/lib/site'
  */
 
 /** Every page of the site, ordered as the header lists them. */
-const PATHS = ['/', '/work', '/builds', '/about'] as const
+const PATHS = ['/', '/work', '/builds', '/about', '/contact'] as const
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PATHS.map((path) => ({ url: absoluteUrl(path) }))

@@ -1,23 +1,35 @@
 /**
- * `/builds`'s own furniture — the page title and the two tier headings.
+ * `/builds`'s own furniture — the page title and its one section heading.
  *
- * Everything else on the page is `projects.ts`: §13's two tiers, their taglines,
- * their descriptions and every link. What is left is the labels holding the
- * tiers apart, and they live here rather than in the JSX for the reason
- * `src/content` exists at all.
+ * Everything else on the page is `projects.ts`: §13's tier 1, its taglines, its
+ * descriptions and every link. What is left is the label over them, and it lives
+ * here rather than in the JSX for the reason `src/content` exists at all.
  *
  * **There is no lead paragraph**, on the same precedent `work.ts` sets out at
  * length: a sentence under the title would be the first voice on the page, and
- * voice is settled by the whole-site copy pass issue #1 has waiting. The two
- * headings are flat labels rather than register for the same reason.
+ * voice is settled by the whole-site copy pass issue #1 has waiting. The heading
+ * is a flat label rather than register for the same reason.
  *
- * `Projects` and `Shipped for others` are what the tiers actually differ by, and
- * the difference is the whole point of §13 splitting them. The second heading
- * carries the distinction because the first is the default: a reader who has
- * scrolled past three cards under `Projects` and reaches `Shipped for others`
- * knows without being told that the rows underneath belong to someone else's
- * product. Naming tier 1 for its ownership as well would say the same thing
- * twice on one page.
+ * ## The page is one tier now
+ *
+ * It carried both of §13's tiers until 14 Aug 2026, when Ted ruled that `/builds`
+ * should hold his own projects and nothing else: *"the Builds section shouldn't
+ * have Work stuff in it. I would keep them separate."* The `Shipped for others`
+ * heading and the credibility strip under it moved to `/work`, which is the page
+ * about employment, and `work.ts` carries the argument for why that page is the
+ * right home rather than a third one.
+ *
+ * §13 is untouched by the move. It split the two tiers on ownership and gave each
+ * its own treatment, and both of those still hold; what changed is which page
+ * each tier is read on, which §13 never fixed. `projects.ts` still holds both
+ * tiers in one array in §13's order, because the tier is a property of a project
+ * rather than of a route.
+ *
+ * The heading that stayed is the one that used to be the default. `Projects` was
+ * worth having when a second tier followed it and needed telling apart; with the
+ * page down to one tier it is a section label over the only section, and it
+ * stays because the rhythm of a `Section` is what makes this page read like
+ * `/work` and the landing page rather than like a document that lost a heading.
  */
 
 export type BuildsSection = {
@@ -29,10 +41,8 @@ export type BuildsPage = {
   /** The `h1`. */
   readonly title: string
   readonly sections: {
-    /** §13's tier 1, as full cards. */
+    /** §13's tier 1, as full cards. Tier 2 is on `/work`. */
     readonly projects: BuildsSection
-    /** §13's tier 2, as the compact credibility strip. */
-    readonly shipped: BuildsSection
   }
 }
 
@@ -45,6 +55,5 @@ export const buildsPage: BuildsPage = {
   title: 'Builds',
   sections: {
     projects: { heading: 'Projects' },
-    shipped: { heading: 'Shipped for others' },
   },
 }

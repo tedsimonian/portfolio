@@ -75,6 +75,7 @@ Out with them went the MDX bodies, `src/content/case-studies.ts`, the `/work/[sl
 `check-content.mjs` part 7 went too and should not have: only its five-part-shape check was about the studies, and the figure rules were the one thing reading a file outside `src/content/`.
 It is back, widened to all of `src/`, and its header records what the removal got wrong.
 `/work` stays and is the career record; only the per-study pages under it were removed.
+Do not read that removal as "nothing may be added to `/work`": §13's tier-2 strip of client products moved there from `/builds` on 14 Aug 2026, when Ted ruled that `/builds` holds his own projects and nothing else, and `src/content/work.ts` argues why a list of employers in the timeline's register is the career record rather than a return of what was removed.
 Nothing is commented out or feature-flagged - `git show 3484827` is where the old copy lives, and bringing a study back means bringing all of the above back with it.
 
 The four URLs they had (`/work/owning-the-plugin-ecosystem`, `/work/agentic-development-infrastructure`, `/work/after-effects-render-crisis` and `/work/wildermarch`) answer 404 on purpose, and are out of the sitemap on purpose too, for the reason `src/app/sitemap.ts` gives.
@@ -120,10 +121,27 @@ Read that before concluding §19 was dropped, and do not add a contact section b
 The About page's "Elsewhere" rail is a different thing on a different page and stays.
 Every address, URL and label comes from `profile.links`, the new-tab rule from `src/lib/contact.ts`, and the lead-in and legal line from `src/content/footer.ts`; nothing about reaching Ted is written into a component.
 
+**There is no `mailto:` on this site, and `/contact` is the page that replaced it.**
+Ted removed the scheme on 14 Aug 2026; `src/content/profile.ts` carries the argument and `src/content/contact.ts` carries the page.
+The address is rendered as text beside `CopyAddress` on `/contact` and in the footer, which is what §19 asked for in the first place.
+`profile.links` has no `email` entry any more, it has `contact`, so every surface reaching a channel reaches a route rather than a scheme; `src/lib/contact.ts` lost the exemption that existed only for `mailto:`.
+The page lists exactly the channels this repository already knew about, and its doc block says which ones were deliberately left out.
+`design-decisions.md` §21's LinkedIn URL is superseded too: Ted supplied the vanity address `/in/ted-simonian` on the same day, `docs/verification.md` records how it was checked against LinkedIn's own redirect, and `check-content.mjs` part 5 pins all three spellings.
+
+## Booking a call
+
+The Cal.com floating button is on every page, mounted from `src/components/Layout.tsx`.
+Every literal in Ted's own embed snippet lives in `src/content/booking.ts` and is marked as his; nothing else about the snippet survived.
+Two things are worth knowing before touching `src/components/BookingWidget.tsx`, because both were found by running it rather than by reading the docs.
+Cal reuses a floating button it can find by id but never refreshes that element's `data-cal-config`, so the theme has to be written back after the instruction.
+And React does not diff attributes while hydrating, so anything theme-dependent must be produced by an effect or an event handler rather than by render - which is why `BookingButton` opens the booker itself instead of wearing Cal's click attributes, and why `Header.tsx` reaches for `useSyncExternalStore`.
+Colour is never typed: `src/lib/brand-colors.ts` reads the site's own tokens off the live document.
+
 ## Header navigation
 
 `src/components/Header.tsx` carries the routes that exist, in `boardTiles` order, and each new route's ticket adds its own link.
-The nav is the routes only: three of `boardTiles`' six destinations leave the site and none of them belongs here.
+The nav is the routes only: two of `boardTiles`' six destinations leave the site and neither belongs here.
+Contact joined on 14 Aug 2026 when it became a route, making four.
 The row no longer has a width to run out of: the nav wraps to its own line when it stops fitting beside the wordmark, so a fifth and sixth destination need no spacing decision.
 Check 320px anyway when you add one.
 
