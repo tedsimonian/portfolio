@@ -16,7 +16,7 @@ import { absoluteUrl } from '@/lib/site'
  * an empty `map`: a sitemap offering a crawler a URL that answers 404 is worse
  * than a shorter sitemap.
  *
- * The three off-site destinations on the board are not routes and are not here.
+ * The two off-site destinations on the board are not routes and are not here.
  * A sitemap describes pages of this site.
  *
  * ## What is deliberately out, and how that stays deliberate
@@ -44,7 +44,7 @@ import { absoluteUrl } from '@/lib/site'
  * `changeFrequency` and `priority` are both in the sitemap spec and both ignored
  * by every major crawler, and `lastModified` would have to be invented: a build
  * timestamp says the whole site changed on every deploy, which is a claim about
- * freshness that is false on three pages out of four. A URL is the part the
+ * freshness that is false on four pages out of five. A URL is the part the
  * file exists to carry, so a URL is what it carries.
  */
 

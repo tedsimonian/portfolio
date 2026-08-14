@@ -137,7 +137,7 @@ export type PageMetadataInput = {
  * studies on 8 Aug 2026: a study was the one `article`, and the four studies
  * were the only callers that ever passed it. An optional parameter no caller
  * passes is a claim that some page might be something else, which is not true
- * of the four routes that remain.
+ * of any of the five routes the site has now.
  */
 const OPEN_GRAPH_TYPE = 'website'
 

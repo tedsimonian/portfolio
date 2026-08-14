@@ -29,8 +29,9 @@ Re-run repo-wide on 2026-08-14, after the contact page, the booking widget and t
 The module count went from 13 to 15 with `booking.ts` and `contact.ts`, and the page count from 17 to 18 with `/contact`; both are covered by the parts already there rather than by a part written for them.
 `@calcom/embed-react` is the run's one new dependency and `pnpm audit` was re-run because of it.
 
-`fallow audit` reports no introduced findings against `12b2f50` and excludes three inherited ones: the unused `motion` dependency, and `puppeteer-core` and `tailwindcss` used in production from `devDependencies`.
+`fallow audit` reports no introduced findings against `f3d2fdd` and excludes four inherited ones: the unused `projects` export, the unused `motion` dependency, and `puppeteer-core` and `tailwindcss` used in production from `devDependencies`.
 The advisory `/styleguide` styling finding the 2026-08-09 run had to explain away does not arise here, because this change leaves that page alone.
+Two advisory `css-token-drift` lines in `HexBoard.tsx` do come back as introduced rather than inherited, and neither is new: both are byte-identical to `f3d2fdd` and moved ten lines down when the doc block above them grew, which the line-shift heuristic reads as drift.
 
 `pnpm typecheck` fails in a worktree that has never been built, on two unresolved imports of `@/images/ted-portrait.png`.
 That is `next-env.d.ts` missing rather than a type error: the file declares the image modules, Next generates it, and `.gitignore` keeps it out of the tree.
@@ -54,8 +55,8 @@ The string `PixiJS` survives only as prose, in Wildermarch's stack list on `/bui
 
 ## Every route, three ways
 
-Four routes, each in light parchment, dark ink, and at 320px.
-No route overflows horizontally at any width: `documentElement.scrollWidth` equals the viewport on all 12 combinations, in both themes.
+Five routes, each in light parchment, dark ink, and at 320px.
+No route overflows horizontally at any width: `documentElement.scrollWidth` equals the viewport on all 15 combinations, in both themes.
 
 | Route      | Light | Dark | 320px |
 | ---------- | ----- | ---- | ----- |
@@ -65,14 +66,14 @@ No route overflows horizontally at any width: `documentElement.scrollWidth` equa
 | `/about`   | ok    | ok   | ok    |
 | `/contact` | ok    | ok   | ok    |
 
-Five routes as of 2026-08-14, and the page-height column is dropped rather than left stale: three of the five moved in the same change and the numbers were a record of one run rather than a budget anything is held to.
-`documentElement.scrollWidth` still equals the viewport on every route in both themes at 320px, the new one included, and the header's four-link nav wraps to its own line there as `Header.tsx` says it should.
+`/contact` is the fifth, as of 2026-08-14, and the page-height column is dropped rather than left stale: three of the five moved in the same change and the numbers were a record of one run rather than a budget anything is held to.
+The header's four-link nav wraps to its own line at 320px, as `Header.tsx` says it should.
 
 The four `/work/[slug]` rows are gone with the route.
 `/work/wildermarch` and its three siblings answer 404 through the site's own not-found page, which carries the header, the footer and a link home.
-Nothing on the site links to them, and the sitemap no longer offers them: it is four URLs, and the four are the rows above.
+Nothing on the site links to them, and the sitemap no longer offers them: it is five URLs, and the five are the rows above.
 
-`/styleguide` and `/og/[card]` are internal and out of the four on purpose.
+`/styleguide` and `/og/[card]` are internal and out of the five on purpose.
 Both carry `noindex, nofollow` and neither is in the sitemap.
 
 `/` and `/work` are shorter than they were after the case-study removal: `/` lost the featured strip under the timeline, and `/work` lost the study index above the career section.
@@ -365,10 +366,10 @@ Part 11 still passes, which is the sharing cards agreeing they are unaffected: t
 The page itself is unchanged in every other respect, and the route note above still holds: it carries the header, the footer and a link home.
 
 **Two components still write strings of their own**, and moving them is a separate call.
-`Header.tsx` types the nav labels "Home", "Work", "Builds" and "About", three of which already exist as `boardTiles` labels, and its theme toggle builds its own `aria-label`, "Switch to light theme" once hydrated and "Toggle theme" before that.
+`Header.tsx` types the nav labels "Home", "Work", "Builds", "About" and "Contact", four of which already exist as `boardTiles` labels, and its theme toggle builds its own `aria-label`, "Switch to light theme" once hydrated and "Toggle theme" before that.
 `HexBoard.tsx` types `alt="Ted Simonian"` where `profile.name` holds it, and labels the tile list `aria-label="Sections"`.
 Only the nav labels are visible; the alt text and the two `aria-label`s surface to a screen reader and nowhere else, which is how they stayed out of a copy pass that read the page.
-`/styleguide` types its panel titles too and is left out of the list on purpose: it is internal, out of the four routes above and `noindex` besides.
+`/styleguide` types its panel titles too and is left out of the list on purpose: it is internal, out of the five routes above and `noindex` besides.
 They are recorded here so the move above is not read as the rule now being kept everywhere.
 
 ## The 2026-08-14 run: contact, booking, and the builds split

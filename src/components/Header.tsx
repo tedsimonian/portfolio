@@ -128,7 +128,7 @@ export function Header() {
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 text-small font-medium">
           {/* Home rather than the name: it repeated against the hero eyebrow
               and against the About page, both of which say it better. It is a
-              `NavLink` like the three on the right, so exactly one link in this
+              `NavLink` like the four on the right, so exactly one link in this
               header is lit at a time — see the root case in `NavLink` — and it
               stays outside the `nav` on the left, where the row's
               `justify-between` needs something to push against. */}
