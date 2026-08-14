@@ -1,6 +1,6 @@
-import Link from 'next/link'
 import clsx from 'clsx'
 
+import { DestinationLink } from '@/components/DestinationLink'
 import { type Project } from '@/content/projects'
 
 /**
@@ -17,9 +17,12 @@ import { type Project } from '@/content/projects'
  * **Every destination is now off-site.** Two cards used to offer a case study as
  * well, which was the one internal destination and the reason `external` is a
  * field rather than a constant. Ted removed the studies on 8 Aug 2026. The field
- * stays, and so does `ProjectLink`'s internal branch below: a project pointing
- * at a page of this site is a normal thing for `/builds` to want back, and
- * collapsing both to an anchor tag now would be a rewrite to undo later.
+ * stays, and so does the branch it decides, which is `DestinationLink`'s now
+ * rather than this file's: a project pointing at a page of this site is a normal
+ * thing for `/builds` to want back, and collapsing both to an anchor tag would
+ * be a rewrite to undo later. The branch outgrew this module on 14 Aug 2026,
+ * when `/contact` gave `profile.links` an internal entry and the four surfaces
+ * rendering that array needed the answer this one already had.
  */
 
 export type ProjectDestination = {
@@ -66,18 +69,9 @@ export function ProjectLink({
     </>
   )
 
-  return destination.external ? (
-    <a
-      href={destination.href}
-      target="_blank"
-      rel="noreferrer"
-      className={classes}
-    >
+  return (
+    <DestinationLink destination={destination} className={classes}>
       {label}
-    </a>
-  ) : (
-    <Link href={destination.href} className={classes}>
-      {label}
-    </Link>
+    </DestinationLink>
   )
 }

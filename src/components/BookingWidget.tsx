@@ -60,6 +60,20 @@ import { type BrandPalette, readBrandPalette } from '@/lib/brand-colors'
  * It is Cal's own attribute in Cal's own format, written with `bookerConfig`,
  * which is also what the button on `/contact` passes.
  *
+ * **That rewrite cannot assume the element is there yet.** `getCalApi()`
+ * resolves against the queueing stub Cal's own loader installs synchronously, so
+ * until `embed.js` has arrived an instruction is pushed onto a queue rather than
+ * executed and there is no button to write to on the next line. A reader who
+ * toggles the theme inside that window - a few hundred milliseconds, and longer
+ * on a cold connection - queues two instructions, and the drain then creates the
+ * button from the first and refreshes everything except the config from the
+ * second. That is the same defect reached by a different road, and testing for
+ * the element rather than waiting for it left it reachable. So the write-back
+ * waits: it writes at once when the button is already there, and otherwise
+ * watches for the one Cal is going to append. The effect's cleanup calls the
+ * watcher off, so a toggle mid-wait leaves one watcher holding the theme the
+ * site is painting rather than two racing to write different ones.
+ *
  * **It loads after the page does.** `getCalApi()` fetches Cal's embed script,
  * and it is called from an effect, so nothing about the button is on the path to
  * first paint. There is deliberately no `<Script>` tag and no preload: this is a
@@ -143,12 +157,6 @@ function applyBookerUi(
 /**
  * The button itself, created on the first call and refreshed on every one
  * after it.
- *
- * The write-back on the last line is the gap in Cal's reuse, closed. See the
- * doc block above: on a second call Cal keeps whatever config the first one
- * left on the element, so the theme has to be put back or the booker opens in
- * yesterday's mode. Harmless on the first call, where it writes what Cal just
- * wrote.
  */
 function mountFloatingButton(
   cal: CalApi,
@@ -165,9 +173,46 @@ function mountFloatingButton(
       : {}),
     config,
   })
+}
 
-  const button = document.getElementById(FLOATING_BUTTON_ID)
-  if (button) button.dataset.calConfig = JSON.stringify(config)
+/**
+ * The gap in Cal's reuse, closed: the config the button is opened with, put
+ * back on the button after Cal has finished with it.
+ *
+ * See the doc block above for both halves of why this exists at all and why it
+ * cannot be a single `getElementById` on the tick the instruction was issued.
+ * Harmless when the instruction ran, where it writes what Cal just wrote, and
+ * the whole of the fix when the instruction was only queued.
+ *
+ * Returns the watcher where one was needed, so the effect can call it off. A
+ * `childList` observation is the narrowest thing that can see an element the
+ * embed script appends whenever its own network request happens to finish;
+ * polling would have to guess an interval, and there is no event to listen for
+ * because the queue is drained inside Cal's script rather than announced.
+ */
+function writeBackBookerConfig(
+  config: Record<string, string>,
+): MutationObserver | undefined {
+  const write = (button: HTMLElement): void => {
+    button.dataset.calConfig = JSON.stringify(config)
+  }
+
+  const existing = document.getElementById(FLOATING_BUTTON_ID)
+  if (existing) {
+    write(existing)
+    return undefined
+  }
+
+  const watcher = new MutationObserver(() => {
+    const appended = document.getElementById(FLOATING_BUTTON_ID)
+    if (!appended) return
+
+    write(appended)
+    watcher.disconnect()
+  })
+  watcher.observe(document.body, { childList: true, subtree: true })
+
+  return watcher
 }
 
 export function BookingWidget() {
@@ -175,6 +220,7 @@ export function BookingWidget() {
 
   useEffect(() => {
     let cancelled = false
+    let watcher: MutationObserver | undefined
 
     async function configure(): Promise<void> {
       const cal = await getCalApi({ namespace: calAccount.namespace })
@@ -184,15 +230,18 @@ export function BookingWidget() {
       // the narrowing and the argument for what happens before it resolves.
       const theme = resolveBookerTheme(resolvedTheme)
       const palette = readBrandPalette()
+      const config = bookerConfig(theme)
 
       applyBookerUi(cal, theme, palette)
-      mountFloatingButton(cal, bookerConfig(theme), palette)
+      mountFloatingButton(cal, config, palette)
+      watcher = writeBackBookerConfig(config)
     }
 
     void configure()
 
     return () => {
       cancelled = true
+      watcher?.disconnect()
     }
   }, [resolvedTheme])
 

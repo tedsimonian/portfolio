@@ -380,6 +380,9 @@ The address is text with a copy control on the new page and in the footer; `src/
 That rule was traced before it was deleted: it had one reader, `opensInNewTab`, and `mailto:` appeared in exactly one href on the site.
 The page offers email, a booking button, LinkedIn, GitHub and the resume, and deliberately offers nothing else - no handle for any other channel exists in this repository, and a contact page is the worst place to guess at one.
 `profile.links` lost its `email` entry and gained `contact`, so the board tile, the footer rail and the About rail all reach the page rather than a scheme.
+That is also the first internal entry the array has held, so every surface rendering a destination now goes through `src/components/DestinationLink.tsx`, which picks `next/link` for a page of this site and an anchor for everything else.
+An anchor pointed at `/contact` reloaded the document, which dropped the prefetch and re-fetched Cal's embed script, and the copy control's failure message stayed up for two seconds rather than until the next attempt; both were found in review and both are fixed.
+The prerendered markup was read back to confirm the first: `/work`, `/builds`, `/about` and `/contact` come out as same-tab links on the board, in the footer and on both rails, while GitHub, LinkedIn and the resume keep `target="_blank"` and `rel="noreferrer"`.
 Contact joined the header nav as well: it is the one page a reader goes looking for from wherever they are, and the board only exists on `/`.
 
 **The booking widget follows the site's theme, in both directions.**
@@ -389,6 +392,7 @@ The colours are read off the live stylesheet rather than typed: `src/lib/brand-c
 
 Two defects were found by looking rather than by reasoning, and both are fixed.
 Cal reuses a floating button it can find by id but does **not** refresh that element's `data-cal-config`, so the theme was pinned to whichever mode the page first loaded in; `BookingWidget` writes the attribute back after the instruction.
+The write-back waits for the button rather than testing for it, which review caught: `getCalApi()` resolves against the queueing stub Cal's loader installs, so an instruction issued before `embed.js` arrives is queued and no element exists on the next line, and a reader toggling the theme inside that window would have reached the same defect by another road.
 And React does not diff attributes while hydrating, so a `data-cal-config` rendered on the server could never be corrected on the client - `BookingButton` opens the booker from an event handler instead of wearing Cal's click attributes, which is the same evasion `Header.tsx` already uses for its own label.
 
 **The floating button covers the copyright line.**

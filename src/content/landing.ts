@@ -248,12 +248,14 @@ export type BoardRing<T> = readonly [T, T, T, T, T, T]
  *
  * The third position was `/play` until Ted removed that route on 2026-08-04, on
  * the grounds that the games are better reached through the demo link `/builds`
- * already carries than through a page of their own. Half the ring's positions
- * now leave the site, which is a change of proportion rather than of kind:
- * `HexBoard` has always marked an external tile from `external` below, so
- * nothing about the ring had to move to take a third one. Rebuilding the ring
- * around five was considered and rejected — §15's geometry *is* six, which is
- * also why `BoardRing` is a tuple.
+ * already carries than through a page of their own. Two of the six positions
+ * leave the site as this stands - GitHub and the resume - and the count has
+ * moved twice without anything about the ring moving with it: up to three when
+ * the Email tile's `mailto:` joined them, back to two when that tile became
+ * `/contact` on 14 Aug 2026. `HexBoard` reads `external` below per tile and
+ * always has, so the proportion is free to change and the shape is not.
+ * Rebuilding the ring around five was considered and rejected — §15's geometry
+ * *is* six, which is also why `BoardRing` is a tuple.
  */
 export const boardTiles: BoardRing<BoardTile> = [
   // The hint used to promise "four case studies". They were removed on 8 Aug
@@ -280,9 +282,6 @@ export const boardTiles: BoardRing<BoardTile> = [
   {
     // A route as of 14 Aug 2026 rather than a `mailto:`, so the tile no longer
     // leaves the site and the hint no longer promises an inbox it cannot open.
-    // Half the ring left the site while this tile was one of the three; it is
-    // two now, which changes nothing structural — `HexBoard` reads `external`
-    // per tile and always has.
     label: 'Contact',
     hint: 'every way through',
     href: contactLink('contact').href,

@@ -3,6 +3,7 @@ import { type Metadata } from 'next'
 import { BookingButton } from '@/components/BookingButton'
 import { Container } from '@/components/Container'
 import { CopyAddress } from '@/components/CopyAddress'
+import { DestinationLink } from '@/components/DestinationLink'
 import { Section } from '@/components/Section'
 import { GitHubIcon, LinkedInIcon } from '@/components/SocialIcons'
 import {
@@ -13,7 +14,6 @@ import {
   profile,
   routeDescriptions,
 } from '@/content'
-import { newTabProps } from '@/lib/contact'
 import { pageMetadata } from '@/lib/site'
 
 /**
@@ -106,13 +106,12 @@ function LinkChannel({ id, blurb }: { id: ContactLink['id']; blurb: string }) {
 
   return (
     <ChannelRow blurb={blurb} icon={CHANNEL_ICONS[id]}>
-      <a
-        href={link.href}
-        {...newTabProps(link)}
+      <DestinationLink
+        destination={link}
         className="text-subheading text-accent transition-colors duration-(--duration-quick) ease-quest hover:text-accent-hover"
       >
         {link.label}
-      </a>
+      </DestinationLink>
     </ChannelRow>
   )
 }

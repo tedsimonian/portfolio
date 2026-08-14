@@ -1,5 +1,6 @@
 import { Container } from '@/components/Container'
 import { CopyAddress } from '@/components/CopyAddress'
+import { DestinationLink } from '@/components/DestinationLink'
 import { GitHubIcon, LinkedInIcon } from '@/components/SocialIcons'
 import {
   type ContactLink,
@@ -9,7 +10,6 @@ import {
   footer,
   profile,
 } from '@/content'
-import { newTabProps } from '@/lib/contact'
 
 /**
  * The end of every page, and `design-decisions.md` §19's contact block.
@@ -102,16 +102,15 @@ function AlongsideLink({ link }: { link: ContactLink }) {
   const Icon = CONTACT_ICONS[link.id]
 
   return (
-    <a
-      href={link.href}
-      {...newTabProps(link)}
+    <DestinationLink
+      destination={link}
       className="group flex items-center gap-2 font-medium transition-colors duration-(--duration-quick) ease-quest hover:text-ink"
     >
       {Icon ? (
         <Icon className="h-5 w-5 fill-ink-faint transition-colors duration-(--duration-quick) ease-quest group-hover:fill-ink" />
       ) : null}
       {link.label}
-    </a>
+    </DestinationLink>
   )
 }
 

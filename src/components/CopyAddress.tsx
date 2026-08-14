@@ -31,9 +31,19 @@ import { Button } from '@/components/Button'
  * while the address it was going to copy is on screen a few pixels away. All
  * three strings come from `content/contact.ts`.
  *
- * The copied state reverts on a timer rather than on the next interaction,
- * because there may not be a next interaction: the reader's next move is
- * usually to leave for their mail client.
+ * **Only the copied state is on a timer, and the asymmetry is the point.**
+ * "Copied" reverts on its own because there may not be a next interaction to
+ * revert it on: the reader's next move is usually to leave for their mail
+ * client, and a control still reading "Copied" a minute later is a control that
+ * looks spent. The failed state does the opposite and stays up until the next
+ * attempt at a copy, which is the only event that can honestly clear it. It is
+ * not a receipt, it is the recovery instruction - it names the address on screen
+ * as the way through - and the whole reason it has to be reachable is that Ted
+ * removed the `mailto:` so this site would hand nobody off to a mail client it
+ * cannot see. An instruction that erases itself two seconds after appearing,
+ * while the reader is still working out why the button did nothing, does not
+ * deliver that. So both states clear on the next attempt and only one of them
+ * clears on its own.
  */
 
 /**
@@ -81,14 +91,15 @@ export function CopyAddress({
 
     try {
       await navigator.clipboard.writeText(address)
-      setState('copied')
     } catch {
       // Deliberately not logged. A refused clipboard write is the reader's
       // browser enforcing its own policy, not a fault of this site, and the
-      // failed state below is the whole of the response it warrants.
+      // failed state is the whole of the response it warrants.
       setState('failed')
+      return
     }
 
+    setState('copied')
     revertTimer.current = setTimeout(() => {
       setState('idle')
     }, COPIED_MESSAGE_MS)

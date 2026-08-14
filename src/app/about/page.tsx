@@ -2,6 +2,7 @@ import { type Metadata } from 'next'
 import Image from 'next/image'
 
 import { Container } from '@/components/Container'
+import { DestinationLink } from '@/components/DestinationLink'
 import {
   about,
   education,
@@ -10,7 +11,6 @@ import {
   routeDescriptions,
 } from '@/content'
 import portrait from '@/images/ted-portrait.png'
-import { newTabProps } from '@/lib/contact'
 import { pageMetadata } from '@/lib/site'
 
 /**
@@ -125,13 +125,12 @@ export default function About() {
             <ul className="mt-4 space-y-3">
               {profile.links.map((link) => (
                 <li key={link.id}>
-                  <a
-                    href={link.href}
-                    {...newTabProps(link)}
+                  <DestinationLink
+                    destination={link}
                     className="text-small font-medium text-accent transition-colors duration-(--duration-quick) ease-quest hover:text-accent-hover"
                   >
                     {link.label}
-                  </a>
+                  </DestinationLink>
                 </li>
               ))}
             </ul>
