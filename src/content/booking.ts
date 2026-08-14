@@ -53,6 +53,15 @@ export const calAccount = {
   hideEventTypeDetails: false,
 } as const
 
+/**
+ * There used to be a `blurb` here as well, the line `/contact` set under the
+ * button. Ted stripped the descriptions off that page on 14 Aug 2026 - *"lets
+ * remove all descriptions in the contact page, they are useless"* - which left
+ * this field with no reader anywhere. It was traced before it went: `contact.ts`
+ * was its only consumer, and `BookingWidget.tsx` takes `action` and nothing
+ * else. A string kept for a surface that no longer draws it is copy nobody
+ * maintains and everybody trusts, so it is gone rather than orphaned.
+ */
 export type BookingCopy = {
   /**
    * The floating button's text, and the contact page's button, deliberately the
@@ -60,12 +69,8 @@ export type BookingCopy = {
    * the corner of every page should recognise the other as the same offer.
    */
   readonly action: string
-  /** What `/contact` says under that button. One line, like its neighbours. */
-  readonly blurb: string
 }
 
 export const booking: BookingCopy = {
   action: 'Book a call',
-  blurb:
-    'A short intro call, straight into my calendar. Pick a slot that suits.',
 }

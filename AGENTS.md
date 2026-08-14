@@ -127,6 +127,28 @@ The address is rendered as text beside `CopyAddress` on `/contact` and in the fo
 `profile.links` has no `email` entry any more, it has `contact`, so every surface reaching a channel reaches a route rather than a scheme; `src/lib/contact.ts` lost the exemption that existed only for `mailto:`.
 The page lists exactly the channels this repository already knew about, and its doc block says which ones were deliberately left out.
 `design-decisions.md` §21's LinkedIn URL is superseded too: Ted supplied the vanity address `/in/ted-simonian` on the same day, `docs/verification.md` records how it was checked against LinkedIn's own redirect, and `check-content.mjs` part 5 pins all three spellings.
+The résumé Ted supplied later that day prints the same vanity address, which is §21's own artifact agreeing with the correction.
+
+**The rows under "Elsewhere" on `/contact` are names and nothing else.**
+Ted cut every per-row description on 14 Aug 2026 as useless, so `ContactChannel` has no `blurb` field and `app/contact/page.tsx` renders no line under a row; `booking.blurb` went with them at the source, having had no other reader.
+The address keeps its one line, which is his wording, and the page keeps its lead.
+Adding a description back means adding the field, the rendering and a decision, in that order.
+
+## The résumé
+
+`public/ted-simonian-resume.pdf` keeps that filename forever, so links already in the wild keep working; `src/content/profile.ts` has the argument.
+`.wayfinder/assets/resume-2026.pdf` is the same bytes, with `resume-2026.txt` beside it as the decoded text, and both are replaced together whenever Ted supplies a new one.
+Read the PDF's own content streams rather than trusting a supplied text file: it is ASCII85 then Flate, and the streams are the source of truth.
+
+**The site never says how long it is.**
+Ted removed "one page, PDF" from the board tile and `/contact` on 14 Aug 2026, when the résumé went to two pages, and his instruction was to drop the claim rather than to correct it.
+Do not write a page count, a file size or a reading time anywhere.
+
+The résumé is **not** a claim source: `ClaimSource` in `claims.ts` is closed at four, and every timeline string is still decoded from `linkedin-experience.md` and pinned by `check-content.mjs` parts 1 and 3.
+What the résumé is good for is corroboration and contradiction.
+Where it contradicts the site unambiguously the site is wrong; where it is silent, ambiguous or disagrees with itself, nothing changes and the difference is reported to Ted.
+It is trimmed to two pages, so it carries three roles against the timeline's eight and drops the patent, and none of that is a disavowal.
+`docs/verification.md`'s "Open for Ted" holds the current list of what it leaves open.
 
 ## Booking a call
 

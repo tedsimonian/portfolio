@@ -178,8 +178,18 @@ export const about: AboutContent = {
     //
     // `careerYears` is derived and rendered with a plus, never bare: Ted's
     // instruction, and it matches the "over 12 years" his résumé already
-    // claims. The two years at LottieFiles is a literal, and "acting" is not
-    // optional — he never held the title, and the landing page says the same.
+    // claims. "Acting" is not optional — he never held the title, and the
+    // landing page says the same.
+    //
+    // The sentence used to read "I spent two years acting technical lead". The
+    // résumé Ted supplied on 14 Aug 2026 closes the role at Nov 2024 to Aug
+    // 2026, so it ran 1 yr 10 mos and never reached two years. The duration
+    // came out rather than being corrected to a derived one: `careerYears`
+    // above earns its place because the page is *about* the length of the
+    // career, while this clause only ever needed the role to be the recent one,
+    // and `/work` prints the dates and the duration for anyone who wants them.
+    // `period.ts` floors for the same reason this deletes — rounding a tenure
+    // up adds work that did not happen.
     //
     // The opening sentence is the reorder's first join, and it is Ted's own
     // wording from his read of the draft. It used to read "That taste followed
@@ -192,7 +202,7 @@ export const about: AboutContent = {
     // echoed "iterating". That was his call. Do not add a connective to
     // compensate.
     fromTed(
-      `Getting paid to build and make things better turned out to suit me. In ${careerYears}+ years that has meant building features for an enterprise CRM that handled merchant onboarding for banks, leading the development of a racing marketplace with a real-time auction house, and spearheading an AI automation platform for freight logistics. Most recently I spent two years acting technical lead for LottieFiles' plugins team.`,
+      `Getting paid to build and make things better turned out to suit me. In ${careerYears}+ years that has meant building features for an enterprise CRM that handled merchant onboarding for banks, leading the development of a racing marketplace with a real-time auction house, and spearheading an AI automation platform for freight logistics. Most recently I acted as technical lead for LottieFiles' plugins team.`,
     ),
     // This paragraph used to open "These days I work remotely". Ted cut the
     // phase, and the reason is a hiring signal rather than a style preference:
@@ -206,8 +216,10 @@ export const about: AboutContent = {
     // paragraph.**
     //
     // It would be wrong anyway. `roles.ts` carries three `Hybrid` arrangements
-    // in the timeline this site renders on `/work` and in the résumé, so an
-    // "always" or a "for years" here would contradict the page two clicks over.
+    // in the timeline this site renders on `/work`, so an "always" or a "for
+    // years" here would contradict the page two clicks over. The résumé used to
+    // be the second witness to that and no longer is: the one Ted supplied on
+    // 14 Aug 2026 carries three roles and labels no arrangement on any of them.
     fromTed(
       'I work remotely, and most of my attention goes to agent infrastructure: instruction architecture, skills libraries, and the autonomous loops that let a team hand real work to an agent and get back something worth reviewing.',
     ),

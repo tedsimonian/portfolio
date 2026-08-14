@@ -1,66 +1,115 @@
-pages=1
+pages=2
 
 
 Contact
 tedsimonian@gmail.com
-www.linkedin.com/in/ted-si
-monian-kordolia-51426465
-(LinkedIn)
+www.linkedin.com/in/
+ted-simonian (LinkedIn)
+tedsimonian.dev (Portfolio)
 Top Skills
 Agentic AI Development
+Technical Leadership
 Full-Stack Development
 Software Architecture
+System Design
+Solution Architecture
+Containerized Development
+Stakeholder Communication
+Team Mentorship
+Cross-Team Collaboration
+Cross-Functional Collaboration
+Tech Stack
+Languages
+TypeScript/JavaScript, Java,
+Python, C#, PowerShell
+Frontend
+Next.js, React, jQuery, Three.js,
+Vue, Svelte, Flutter
+Backend
+GraphQL, Express, Prisma,
+Drizzle, Server Components,
+Convex, Spring Boot, Django,
+FastAPI
+Data
+Postgres, MySQL, Redis,
+SpacetimeDB, Pandas
+Tools
+Docker, FFmpeg, MCP, Vitest,
+Playwright, Puppeteer
 Languages
 English (Native)
-Patents
-MEDICAL DEVICE FOR
-HEART STIMULATIONS
+Korean (Basic)
 Ted Simonian Kordolia
 Senior Full Stack Engineer · Technical Lead · Agentic AI Development
 Goyang, Gyeonggi, South Korea
 Summary
 Figma announced Figma Motion on a Wednesday. I had a working Figma Motion-to-Lottie
-converter running 48 hours later. That's the level of dedication I bring to every project, and the
-standard I hold my work to. I am a full-stack engineer with over 12 years of experience. Most
-recently, I led the plugin engineering team at LottieFiles, where I owned the architecture,
-roadmap, and delivery of an extension ecosystem across more than ten platforms. I have been
-building with LLMs since 2022, well before it was a resume line. I am based in Seoul, and work
-remotely across time zones.
+converter running 48 hours later. That's the level of dedication I bring to every project, and
+the standard I hold my work to. I am a full-stack engineer with over 12 years of experience.
+Most recently, I led the plugin engineering team at LottieFiles, where I owned the
+architecture, roadmap, and delivery of an extension ecosystem across more than ten
+platforms. I have been building with LLMs since 2022, well before it was a resume line. I am
+based in Seoul, and work remotely across time zones.
 Experience
 LottieFiles
-Senior Full Stack Engineer - Plugins Team
-November 2024 - Present (1 year 9 months)
+Senior Full Stack Engineer
+November 2024 - August 2026 (1 year 10 months)
 South Korea
-•Acted as the technical lead for the Plugins team. Owned roadmap, prioritization, architecture,
-code review, and every production release.
+•Provided technical leadership for a team of 4 focused on 10+ plugins, reporting to the VP
+of Engineering. Owned roadmap, prioritization, architecture, code review, and the delivery
+of 200+ production releases.
+•Partnered with stakeholders, including PMs and the Support team, to shape priorities and
+turn recurring support issues into product improvements.
 •Contributed to significant growth in Figma plugin installs to over 1M+ during my tenure.
-•Owned engineering across 10+ plugin surfaces, shipping 200+ production releases combined.
-•Built the agentic development infrastructure the team worked inside: instruction architecture, a
-custom skills library, autonomous development loops, and AI-in-the-loop render verification.
-Adopted by engineers and designers.
-•Worked closely with support to develop the Figma export validation system that transformed
-Lottie export failures into user-friendly, self-diagnosing guidance.
-•Designed and launched the Figma Motion to Lottie export engine within 48 hours of
-announcement.
-•Reduced After Effects render error rate from ~4% to ~0.3% by isolating failure classes.
+•Architected a Turborepo monorepo consolidating 16 plugin apps under shared tooling,
+with automated CI/CD release pipelines.
+•Built the agentic development infrastructure the team worked inside using Claude Code
+and MCP, increasing ticket resolution velocity by 30% and enabling a team of 3 engineers
+to maintain the entire plugin ecosystem. Adopted by engineers and designers.
+-Integrated dead-code, hotspot, code complexity, and code duplication analysis into our
+workflows to reduce and guard against AI slop.
+-Introduced guardrails for AI changes to the animation render pipelines: pixel-perfect
+checks across multiple before/after screenshots and byte differences.
+-Added custom skills specific to each plugin's ecosystem, covering how communication
+works between the platform and the plugin, and how to test e2e for each.
+-Added lifecycle hooks to ensure specific instructions execute before commits and new
+feature branches: git commit standards, changesets for feature branches, lint runs and
+fixes before commit, and PR template compliance.
+•Developed the Figma export validation system, transforming Lottie export failures into
+user-friendly, self-diagnosing guidance.
+•Successfully delivered the Figma Motion to Lottie export engine within 48 hours of
+announcement, verified by a purpose-built vision-diff render fidelity harness comparing
+Figma's rendered pixels against the converted output.
+•Reduced After Effects render error rate from ~4% to ~0.3% by isolating failure classes
+across an Adobe host application, a WASM rendering runtime, and the Lottie serialization
+layer.
+Stack: TypeScript, React, GraphQL (Apollo), Zustand, Vite, Tailwind, Turborepo, WASM
+(ThorVG, FFmpeg, harfbuzz), Figma Plugin API, Adobe CEP/UXP, Canva Apps SDK, Framer
+and VS Code extension APIs
 CargoSprout
 Senior Full Stack Engineer Lead
 November 2022 - November 2023 (1 year 1 month)
 Vancouver, BC
-•Spearheaded the development of an AI automation platform, integrating GPT-4 API to optimize
-logistics management for 3PLs and Freight Forwarding companies.
-•Developed an AI negotiation tool that cross-referenced transportation companies to negotiate
-fair prices for delivery jobs.
-•Led the hiring and training of junior developers.
-•Utilized Next.js, Node.js, and AWS to build a multi-tenant application with an organizational
-RBAC system.
+•Spearheaded the development of an AI automation platform, integrating GPT-4 API to
+optimize logistics management for 3PLs and Freight Forwarding companies, saving
+roughly 65 hours of manual work per week.
+•Developed an AI negotiation tool that cross-referenced transportation companies to
+negotiate fair prices for delivery jobs without human intervention.
+•Reduced operating costs from ~600 CAD to ~140 CAD per month by replacing paid
+third-party services with internal tooling.
+•Hired and trained 2 junior engineers.
+•Utilized Next.js, Node.js, and AWS to build a multi-tenant application with an
+organizational RBAC system, deployed with Docker.
+Stack: TypeScript, Next.js, Node.js, Postgres, Prisma, Docker, AWS, GPT-4 API
 Wildbunch Software
 Tech Lead
 April 2019 - March 2021 (2 years)
 Vancouver, British Columbia, Canada
-•Led the development and maintenance of the RacingEdge.com web application using React.js,
-Node.js, and MySQL.
-•Designed and implemented a real-time auction house utilizing socket.js.
+•Led the development and maintenance of the RacingEdge.com web application using
+React.js, Node.js, and MySQL.
+•Designed and implemented a low latency real-time auction house.
+Stack: React, Node.js, TypeScript, MySQL, WebSockets, socket.js, AWS Amplify, Algolia,
+Coinbase
 Education
 British Columbia Institute of Technology / BCIT
 Diploma, Computer Technology/Computer Systems Technology · (2010 - 2012)
