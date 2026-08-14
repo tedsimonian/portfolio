@@ -28,14 +28,17 @@ Re-run repo-wide on 2026-08-14, after the contact page, the booking widget and t
 | `pnpm audit`        | **0 vulnerabilities**, as of 2026-08-14 |
 
 The résumé run added no dependency and no route, so `pnpm audit` was not re-run for it and the route list is unchanged.
-The static-page count in the table is what `next build` reported on that run.
+The static-page count moved anyway, from 18 to 19, because the 18 was an undercount rather than a different route set: `/contact` brought its own `/og/contact` sharing card and the run that added it recorded only the route.
+19 is what `next build` prerenders for the route set both runs share, counted off the build's own manifest.
 
-The module count went from 13 to 15 with `booking.ts` and `contact.ts`, and the page count from 17 to 18 with `/contact`; both are covered by the parts already there rather than by a part written for them.
+The module count went from 13 to 15 with `booking.ts` and `contact.ts`, and the page count from 17 to 19 with `/contact` and its sharing card; both are covered by the parts already there rather than by a part written for them.
 `@calcom/embed-react` is the run's one new dependency and `pnpm audit` was re-run because of it.
 
 `fallow audit` reports no introduced findings against `f3d2fdd` and excludes four inherited ones: the unused `projects` export, the unused `motion` dependency, and `puppeteer-core` and `tailwindcss` used in production from `devDependencies`.
 The advisory `/styleguide` styling finding the 2026-08-09 run had to explain away does not arise here, because this change leaves that page alone.
 Two advisory `css-token-drift` lines in `HexBoard.tsx` do come back as introduced rather than inherited, and neither is new: both are byte-identical to `f3d2fdd` and moved ten lines down when the doc block above them grew, which the line-shift heuristic reads as drift.
+That exclusion list belongs to the `f3d2fdd` run and is not the current one.
+The résumé run was audited against `5fe5cd8` and reports no introduced findings in its twelve changed files, over eight inherited ones rather than four: five in `roles.ts`, on the `timeline` and `detailedRoles` exports plus the type export and private type leaks beside them, and the three dependency findings already named above.
 
 `pnpm typecheck` fails in a worktree that has never been built, on two unresolved imports of `@/images/ted-portrait.png`.
 That is `next-env.d.ts` missing rather than a type error: the file declares the image modules, Next generates it, and `.gitignore` keeps it out of the tree.

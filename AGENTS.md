@@ -140,7 +140,8 @@ Adding a description back means adding the field, the rendering and a decision, 
 `.wayfinder/assets/resume-2026.pdf` is the same bytes, with `resume-2026.txt` beside it as the decoded text, and both are replaced together whenever Ted supplies a new one.
 Read the PDF's own content streams rather than trusting a supplied text file: it is ASCII85 then Flate, and the streams are the source of truth.
 
-**The site never says how long it is.** Ted removed "one page, PDF" from the board tile and `/contact` on 14 Aug 2026, when the résumé went to two pages, and his instruction was to drop the claim rather than to correct it.
+**The site never says how long it is.**
+Ted removed "one page, PDF" from the board tile and `/contact` on 14 Aug 2026, when the résumé went to two pages, and his instruction was to drop the claim rather than to correct it.
 Do not write a page count, a file size or a reading time anywhere.
 
 The résumé is **not** a claim source: `ClaimSource` in `claims.ts` is closed at four, and every timeline string is still decoded from `linkedin-experience.md` and pinned by `check-content.mjs` parts 1 and 3.
