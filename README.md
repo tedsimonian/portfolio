@@ -1,80 +1,60 @@
-# Portfolio
+# tedsimonian.dev
 
-[tedsimonian.dev](https://tedsimonian.dev) — Next.js App Router, Tailwind CSS, deployed on Vercel.
+My personal site.
+The landing page is a board of hexagonal tiles, and each tile goes somewhere: my career history, the things I have built, who I am, and how to reach me.
 
-The rebuild is planned as a wayfinder map: [Rebuild tedsimonian.dev as a hex quest board](https://github.com/tedsimonian/portfolio/issues/1).
-Its locked design decisions and source assets live in `.wayfinder/assets/`.
+Built with Next.js (App Router), React and Tailwind CSS, and deployed on Vercel.
 
-> This repo began life as the Tailwind UI _Spotlight_ template. No Spotlight code remains
-> in the working tree — it was removed in [Strip Spotlight to a bare shell and install the
-> new assets](https://github.com/tedsimonian/portfolio/issues/3).
+## What is on it
 
-## Getting started
+- `/` the tile board and a short introduction
+- `/work` the career timeline, and the products I shipped for other people
+- `/builds` my own projects
+- `/about` the longer version
+- `/contact` the ways to reach me, plus a Cal.com booking widget
+- `/styleguide` the type, colour and motion specimens the site is built from
 
-Install dependencies with pnpm — it is the only supported package manager and the only
-lockfile in the repo:
+Sharing cards, `sitemap.xml` and `robots.txt` are generated at build time.
+The sharing card PNGs under `public/og/` are committed, and `pnpm og` is what regenerates them.
+
+## Running it
+
+You need [pnpm](https://pnpm.io).
+It is the only supported package manager and the only lockfile here.
+I run it on Node 24; there is no `engines` pin, so older LTS versions are untested.
+
+1. `pnpm install`
+2. `pnpm dev`
+3. Open <http://localhost:3000>
+
+No environment variables are needed.
+The site's origin is a literal in `src/lib/site.ts`, and a Vercel preview resolves its own hostname.
+`.env.example` documents the one optional override, which only matters if the domain changes or a copy of the site runs somewhere else.
+
+`pnpm build` then `pnpm start` serves the production build.
+
+## Checks
 
 ```bash
-pnpm install
+pnpm typecheck    # tsc --noEmit
+pnpm lint         # eslint
+pnpm format:check # prettier
+pnpm test         # content and icon checks
 ```
 
-Create a `.env.local` and set the site's public URL:
+There is no test runner here.
+`pnpm test` runs two plain Node scripts instead: one proves the site's copy still matches the sources it was written from, the other proves the generated icons still match the stylesheet.
 
-```
-NEXT_PUBLIC_SITE_URL=https://tedsimonian.dev
-```
+[fallow](https://github.com/fallow-rs/fallow) checks the branch for dead code and structural problems, configured by `.fallowrc.jsonc`.
+It runs with the checks above once over a branch before it merges; `AGENTS.md` has the policy.
+There is an optional git hook that runs it per commit, not tracked in git, installed with `fallow hooks install --target git`.
 
-Then run the dev server and open [http://localhost:3000](http://localhost:3000):
+## Before you change any copy
 
-```bash
-pnpm dev
-```
+Every published string lives in `src/content/`, and it is not free text.
+The site's claims are bounded by what I have said publicly elsewhere, and `pnpm test` fails when a string drifts from its source.
 
-### Commit gate
+**Read `AGENTS.md` before editing anything in `src/content/`.**
+It is the contract: what may be claimed, where each string comes from, and what the checks enforce.
 
-[fallow](https://github.com/fallow-rs/fallow) is this repo's pre-commit gate, configured by `.fallowrc.jsonc` at the repo root.
-
-The hook is not tracked in git and `pnpm install` does not install it, so a fresh clone has no gate until you run this once:
-
-```bash
-fallow hooks install --target git
-```
-
-On commit the hook runs `fallow audit` against the merge-base and fails the commit when the change introduces an error-severity finding.
-
-Four structural rules were advisory for the duration of the rebuild, because the site was built foundation-first and a forward-declared export is not a bug.
-They went back to blocking at [Verify the whole site](https://github.com/tedsimonian/portfolio/issues/18), now that every route exists.
-The comments in `.fallowrc.jsonc` name those rules and carry the reasoning.
-
-The gate only fails on findings a change _introduces_; it excludes the ones it inherits.
-Run `fallow dead-code` for the repo-wide picture, which is broader than what the gate enforces.
-
-The hook is a convenience, not the bar this repo is held to: the audit, the typecheck and the lint and format checks are required once over the whole branch before it merges, per `AGENTS.md` under "Gate policy".
-
-## Scripts
-
-| Script               | What it does                                                                                                        |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`           | Dev server                                                                                                          |
-| `pnpm build`         | Production build                                                                                                    |
-| `pnpm start`         | Serve the production build                                                                                          |
-| `pnpm lint`          | ESLint 9 flat config (`eslint .`)                                                                                   |
-| `pnpm format`        | Rewrite the repo with Prettier                                                                                      |
-| `pnpm format:check`  | Fail if anything is unformatted                                                                                     |
-| `pnpm typecheck`     | `tsc --noEmit`                                                                                                      |
-| `pnpm check:content` | Checks the decode in `src/content/`, the figures written outside it, and the hex numbers shared with the stylesheet |
-| `pnpm check:icons`   | Fails if the generated icons drift from the stylesheet and `src/lib/hex.ts`                                         |
-| `pnpm og`            | Rebuilds the sharing cards under `public/og/` by screenshotting `/og/[card]`                                        |
-| `pnpm test`          | `check:content` then `check:icons`, in that order                                                                   |
-
-Prettier is not wired into the commit hook or CI, so `pnpm format:check` is the check to run yourself.
-What it skips, and why, is listed in `.prettierignore`.
-
-There is no test runner in this repo.
-The site's copy lives in `src/content/`, decoded from the source assets in `.wayfinder/assets/`, and `pnpm check:content` is what proves that decode is still faithful.
-It also holds `src/lib/hex.ts` to the two hex measurements it copies out of the stylesheet, and `src/lib/motion.ts` to the motion tokens it mirrors, since nothing else in the toolchain reads both files of either pair.
-It reads the rest of `src/` as well, so a figure about Ted's record cannot be typed into a component instead of going through the content layer; the rule and its one pinned exception are in `AGENTS.md` under "Claim ceiling".
-`pnpm check:icons` does the same job for the generated icons.
-Both are plain Node with no dependencies, which is why `pnpm test` is just the two of them in sequence.
-
-`docs/verification.md` records the last whole-site verification, per route and per gate.
+`docs/verification.md` records the last whole-site verification, route by route.
